@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polavaram Village - Complaint Registration</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f1f7f0;
+      color: #243424;
+    }
+    .container {
+      max-width: 720px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.09);
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #dcebd9;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    .header h1 {
+      color: #176b35;
+      margin: 0 0 10px;
+      font-size: 25px;
+    }
+    .header p {
+      margin: 6px 0;
+      color: #526452;
+      line-height: 1.5;
+    }
+    h2 {
+      text-align: center;
+      color: #176b35;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .intro {
+      text-align: center;
+      color: #647264;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+    .form-group { margin-bottom: 19px; }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      line-height: 1.5;
+      color: #263c2b;
+    }
+    .required { color: #d32222; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd8cb;
+      border-radius: 7px;
+      font-size: 15px;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #218447;
+      box-shadow: 0 0 0 2px rgba(33,132,71,.12);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .hint {
+      display: block;
+      color: #687668;
+      font-size: 13px;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .voice-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .voice-button {
+      border: none;
+      background: #e3f2e5;
+      color: #176b35;
+      padding: 9px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 25px;
+    }
+    button {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      border-radius: 7px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .submit-button { background: #19733b; color: white; }
+    .submit-button:hover { background: #125c2e; }
+    .cancel-button { background: #e8eee8; color: #344534; }
+    .message {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 7px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    .success {
+      display: block;
+      background: #e5f5e8;
+      border: 1px solid #9bcba5;
+      color: #155d2b;
+    }
+    .error {
+      display: block;
+      background: #fff0f0;
+      border: 1px solid #e5aaaa;
+      color: #a32020;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      color: #718071;
+      font-size: 13px;
+    }
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .container { padding: 18px; margin: 10px auto; }
+      .header h1 { font-size: 21px; }
+      .buttons { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>పోలవరం గ్రామ పంచాయతీ</h1>
+      <h1>Polavaram Village Panchayat</h1>
+      <p>మన గ్రామం – మన స్వరం – మన అభివృద్ధి</p>
+      <p>Our Village – Our Voice – Our Development</p>
+    </header>
+
+    <h2>సమస్య నమోదు</h2>
+    <h2>Complaint Registration</h2>
+
+    <p class="intro">
+      మీ సమస్యను క్రింది ఫారమ్‌లో నమోదు చేయండి.<br>
+      Please submit your complaint using the form below.
+    </p>
+
+    <form id="complaintForm">
+      <div class="form-group">
+        <label for="requestType">నమోదు రకం / Request Type <span class="required">*</span></label>
+        <select id="requestType" name="requestType" required>
+          <option value="Complaint" selected>సమస్య / Complaint</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="name">మీ పేరు / Your Name <span class="required">*</span></label>
+        <input type="text" id="name" name="name"
+          placeholder="మీ పూర్తి పేరు నమోదు చేయండి / Enter your full name"
+          maxlength="120" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">ఫోన్ నంబర్ / Contact Number <span class="required">*</span></label>
+        <input type="tel" id="phone" name="phone"
+          placeholder="Enter your 10-digit mobile number"
+          inputmode="numeric" pattern="[0-9]{10}"
+          minlength="10" maxlength="10" required>
+        <span class="hint">10 digits / 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="ward">వార్డు నంబర్ / Ward Number <span class="required">*</span></label>
+        <select id="ward" name="ward" required>
+          <option value="">Select Ward / వార్డు ఎంచుకోండి</option>
+          <option value="1">Ward 1</option>
+          <option value="2">Ward 2</option>
+          <option value="3">Ward 3</option>
+          <option value="4">Ward 4</option>
+          <option value="5">Ward 5</option>
+          <option value="6">Ward 6</option>
+          <option value="7">Ward 7</option>
+          <option value="8">Ward 8</option>
+          <option value="9">Ward 9</option>
+          <option value="10">Ward 10</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="category">సమస్య వర్గం / Problem Category <span class="required">*</span></label>
+        <select id="category" name="category" required>
+          <option value="">Select Category / వర్గం ఎంచుకోండి</option>
+          <option value="Roads and Drainage">రోడ్లు మరియు డ్రైనేజీ / Roads & Drainage</option>
+          <option value="Drinking Water">తాగునీరు / Drinking Water</option>
+          <option value="Street Lights">వీధి దీపాలు / Street Lights</option>
+          <option value="Electricity">విద్యుత్ / Electricity</option>
+          <option value="Garbage and Sanitation">చెత్త మరియు పారిశుధ్యం / Garbage & Sanitation</option>
+          <option value="Pension Issues">పెన్షన్ సమస్యలు / Pension Issues</option>
+          <option value="Government Schemes">ప్రభుత్వ పథకాలు / Government Schemes</option>
+          <option value="100 Days Scheme">100 రోజుల పథకం / 100 Days Scheme</option>
+          <option value="Public Facilities">ప్రజా సౌకర్యాలు / Public Facilities</option>
+          <option value="Transportation">రవాణా / Transportation</option>
+          <option value="Other">ఇతర సమస్యలు / Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="description">సమస్య వివరణ / Problem Description <span class="required">*</span></label>
+        <textarea id="description" name="description"
+          placeholder="మీ సమస్యను వివరంగా రాయండి / Describe your problem"
+          maxlength="3000" required></textarea>
+        <div class="voice-row">
+          <button type="button" class="voice-button" onclick="startVoice('description')">
+            🎤 Speak / మాట్లాడండి
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="photo">సమస్యకు సంబంధించిన ఫోటో / Photo of the Problem <span class="required">*</span></label>
+        <input type="file" id="photo" name="photo"
+          accept="image/jpeg,image/png,image/webp" required>
+        <span class="hint">
+          ఫోటో తప్పనిసరిగా జత చేయాలి / Photo attachment is mandatory.
+          Maximum 5 MB. Accepted: JPG, PNG, WEBP.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="location">ఖచ్చితమైన ప్రదేశం / Exact Location <span class="required">*</span></label>
+        <textarea id="location" name="location"
+          placeholder="సమస్య ఉన్న ప్రదేశాన్ని వివరించండి / Describe the exact location"
+          maxlength="1000" required></textarea>
+        <div class="voice-row">
+          <button type="button" class="voice-button" onclick="startVoice('location')">
+            🎤 Speak / మాట్లాడండి
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="suggestions">అభివృద్ధి సూచనలు / Development Suggestions</label>
+        <textarea id="suggestions" name="suggestions"
+          placeholder="మీ అభివృద్ధి సూచనలను ఇక్కడ నమోదు చేయండి / Share your suggestions"
+          maxlength="2000"></textarea>
+        <div class="voice-row">
+          <button type="button" class="voice-button" onclick="startVoice('suggestions')">
+            🎤 Speak / మాట్లాడండి
+          </button>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button type="reset" class="cancel-button">రద్దు చేయండి / Clear</button>
+        <button type="submit" id="submitButton" class="submit-button">
+          సమర్పించండి / Submit
+        </button>
+      </div>
+    </form>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      Polavaram Village Panchayat | Public Grievance Portal
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("complaintForm");
+    const submitButton = document.getElementById("submitButton");
+    const messageBox = document.getElementById("message");
+
+    function showMessage(message, type) {
+      messageBox.className = "message " + type;
+      messageBox.textContent = message;
+      messageBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Unable to read the selected photo."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function submitUsingAppsScript(payload) {
+      return new Promise((resolve, reject) => {
+        if (!window.google || !google.script || !google.script.run) {
+          reject(new Error(
+            "This form must be opened through the Apps Script web app for submission. Local Live Server submission is not connected yet."
+          ));
+          return;
+        }
+
+        google.script.run
+          .withSuccessHandler(resolve)
+          .withFailureHandler(error => {
+            reject(new Error(error && error.message
+              ? error.message
+              : "Complaint submission failed."));
+          })
+          .submitComplaint(payload);
+      });
+    }
+
+    form.addEventListener("reset", () => {
+      messageBox.className = "message";
+      messageBox.textContent = "";
+    });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const photo = document.getElementById("photo").files[0];
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+      if (!photo) {
+        showMessage("Please select a problem photo / దయచేసి ఫోటోను జత చేయండి.", "error");
+        return;
+      }
+
+      if (!allowedTypes.includes(photo.type)) {
+        showMessage("Please select a JPG, PNG or WEBP image.", "error");
+        return;
+      }
+
+      if (photo.size > 5 * 1024 * 1024) {
+        showMessage("Photo size must not exceed 5 MB.", "error");
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting... / సమర్పిస్తోంది";
+
+      try {
+        const photoDataUrl = await fileToDataUrl(photo);
+
+        const payload = {
+          requestType: "Complaint",
+          name: document.getElementById("name").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          ward: document.getElementById("ward").value,
+          category: document.getElementById("category").value,
+          description: document.getElementById("description").value.trim(),
+          location: document.getElementById("location").value.trim(),
+          suggestions: document.getElementById("suggestions").value.trim(),
+          photoData: photoDataUrl,
+          photoName: photo.name,
+          photoMimeType: photo.type
+        };
+
+        const result = await submitUsingAppsScript(payload);
+
+        if (!result || !result.success || !result.complaintId) {
+          throw new Error(result && result.message
+            ? result.message
+            : "The server did not confirm the complaint.");
+        }
+
+        showMessage(
+          "ధన్యవాదాలు! మీ ఫిర్యాదు విజయవంతంగా నమోదు చేయబడింది.\n" +
+          "మీ Complaint ID: " + result.complaintId +
+          "\nPlease save this reference number.",
+          "success"
+        );
+
+        form.reset();
+
+      } catch (error) {
+        console.error("Complaint submission error:", error);
+        showMessage(
+          "Submission failed / ఫిర్యాదు నమోదు కాలేదు: " + error.message,
+          "error"
+        );
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "సమర్పించండి / Submit";
+      }
+    });
+
+    function startVoice(fieldId) {
+      const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        alert("Voice input is not supported in this browser. Please type your text.");
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = "te-IN";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onresult = event => {
+        const spokenText = event.results[0][0].transcript;
+        const field = document.getElementById(fieldId);
+        field.value = field.value
+          ? field.value + " " + spokenText
+          : spokenText;
+      };
+
+      recognition.onerror = () => {
+        alert("Voice input could not be captured. Please try again or type your text.");
+      };
+
+      recognition.start();
+    }
+  </script>
+</body>
+</html>
