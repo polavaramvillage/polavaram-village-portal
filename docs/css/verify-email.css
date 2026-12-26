@@ -1,0 +1,771 @@
+
+/* ==========================================
+   POLAVARAM VILLAGE
+   COMPACT PREMIUM EMAIL VERIFICATION
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #eaf3e5;
+    color: #173d29;
+    overflow-x: hidden;
+}
+
+/* MAIN PAGE */
+
+.verification-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 18px 15px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #d9eacc,
+        #f4f5e9,
+        #e2edd5
+    );
+
+    isolation: isolate;
+}
+
+/* BACKGROUND */
+
+.background-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(112, 174, 83, 0.20),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(148, 187, 102, 0.20),
+            transparent 40%
+        );
+
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* AMBIENT LIGHT */
+
+.ambient-glow {
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(36, 137, 75, 0.12),
+        transparent 70%
+    );
+
+    filter: blur(30px);
+
+    animation: ambient-pulse 7s ease-in-out infinite alternate;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes ambient-pulse {
+    from {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.08);
+    }
+}
+
+/* ==========================================
+   COMPACT VERIFICATION CARD
+========================================== */
+
+.verification-card {
+    position: relative;
+
+    width: 100%;
+    max-width: 470px;
+
+    padding: 34px 38px 24px;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+
+    border-radius: 27px;
+
+    box-shadow:
+        0 20px 50px rgba(38, 75, 48, 0.12),
+        0 5px 15px rgba(38, 75, 48, 0.05);
+
+    text-align: center;
+
+    z-index: 5;
+
+    animation: card-appear 0.8s ease-out both;
+}
+
+@keyframes card-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MAIN ICON */
+
+.verification-icon {
+    position: relative;
+
+    width: 82px;
+    height: 82px;
+
+    margin: 0 auto 19px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #f1faee,
+        #e2f2e4
+    );
+
+    border: 2px solid #c5e1c7;
+
+    box-shadow:
+        0 7px 17px rgba(31, 125, 68, 0.08),
+        inset 0 3px 8px rgba(255, 255, 255, 0.9);
+}
+
+.envelope {
+    font-size: 39px;
+    color: #188348;
+
+    text-shadow:
+        1px 3px 3px rgba(0, 0, 0, 0.10);
+}
+
+.checkmark {
+    position: absolute;
+
+    right: -3px;
+    bottom: -1px;
+
+    width: 29px;
+    height: 29px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: white;
+
+    background: linear-gradient(
+        145deg,
+        #249b55,
+        #08743c
+    );
+
+    border: 3px solid white;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    box-shadow:
+        0 4px 10px rgba(18, 116, 60, 0.25);
+}
+
+/* BRAND */
+
+.brand {
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+
+    color: #557264;
+
+    margin-bottom: 12px;
+}
+
+/* HEADING */
+
+.verification-card h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+
+    font-size: 36px;
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    color: #16462e;
+
+    margin-bottom: 13px;
+}
+
+/* MESSAGE */
+
+.message {
+    max-width: 390px;
+
+    margin: 0 auto 20px;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: #777f79;
+}
+
+/* EMAIL DISPLAY */
+
+.email-display {
+    width: 100%;
+    min-height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px;
+
+    margin-bottom: 20px;
+
+    background: #f6f9f3;
+
+    border: 1px solid #dce6d7;
+    border-radius: 12px;
+
+    color: #506b58;
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+/* CONTINUE BUTTON */
+
+.continue-button {
+    width: 100%;
+    min-height: 55px;
+
+    padding: 12px 18px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        110deg,
+        #08703a,
+        #15934c
+    );
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 18px rgba(20, 129, 66, 0.18);
+
+    transition: all 0.3s ease;
+}
+
+.continue-button span {
+    font-size: 21px;
+    transition: transform 0.3s ease;
+}
+
+.continue-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 23px rgba(20, 129, 66, 0.24);
+}
+
+.continue-button:hover span {
+    transform: translateX(4px);
+}
+
+.continue-button:active {
+    transform: scale(0.98);
+}
+
+/* RESEND BUTTON */
+
+.resend-button {
+    margin-top: 19px;
+
+    padding: 6px 12px;
+
+    border: none;
+    background: transparent;
+
+    color: #41634c;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: color 0.3s ease;
+}
+
+.resend-button span {
+    display: inline-block;
+
+    margin-right: 4px;
+
+    font-size: 19px;
+    vertical-align: -2px;
+}
+
+.resend-button:hover {
+    color: #118244;
+}
+
+/* DIVIDER */
+
+.divider {
+    width: 100%;
+    height: 1px;
+
+    margin: 20px 0 16px;
+
+    background: #dce2da;
+}
+
+/* HELP TEXT */
+
+.help-text {
+    font-size: 12px;
+    color: #929991;
+
+    line-height: 1.5;
+
+    margin-bottom: 16px;
+}
+
+/* BACK LINK */
+
+.back-link {
+    display: inline-block;
+
+    color: #176b3d;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #0b9349;
+}
+
+/* FOOTER */
+
+.footer-note {
+    margin-top: 23px;
+
+    font-size: 12px;
+    color: #a0a59f;
+}
+
+/* ==========================================
+   FLOATING 3D OBJECTS
+========================================== */
+
+.floating-elements {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+    z-index: 1;
+
+    perspective: 800px;
+}
+
+/* ENVELOPES */
+
+.floating-envelope {
+    position: absolute;
+
+    width: 46px;
+    height: 33px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 7px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #dcefe0
+    );
+
+    border: 1px solid rgba(46, 135, 77, 0.22);
+
+    box-shadow:
+        0 9px 20px rgba(39, 94, 54, 0.13),
+        inset 0 2px 5px rgba(255, 255, 255, 0.9);
+
+    animation: envelope-float 7s ease-in-out infinite;
+}
+
+.floating-envelope span {
+    font-size: 25px;
+    color: #19814a;
+}
+
+.envelope-one {
+    top: 16%;
+    left: 13%;
+}
+
+.envelope-two {
+    top: 65%;
+    right: 12%;
+    animation-delay: 2s;
+}
+
+.envelope-three {
+    top: 78%;
+    left: 18%;
+    transform: scale(0.7);
+    animation-delay: 4s;
+}
+
+@keyframes envelope-float {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translate3d(12px, -20px, 25px) rotate(9deg);
+    }
+}
+
+/* VERIFICATION SHIELDS */
+
+.floating-shield {
+    position: absolute;
+
+    width: 39px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    clip-path: polygon(
+        50% 0,
+        94% 17%,
+        88% 68%,
+        50% 100%,
+        12% 68%,
+        6% 17%
+    );
+
+    background: linear-gradient(
+        145deg,
+        #5fba7b,
+        #087640
+    );
+
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+
+    filter:
+        drop-shadow(0 7px 6px rgba(20, 112, 54, 0.2));
+
+    animation: shield-float 8s ease-in-out infinite;
+}
+
+.shield-one {
+    top: 27%;
+    right: 16%;
+}
+
+.shield-two {
+    top: 48%;
+    left: 9%;
+    animation-delay: 3s;
+}
+
+@keyframes shield-float {
+    0%, 100% {
+        transform: translateY(0) rotateY(0deg);
+    }
+
+    50% {
+        transform: translateY(-19px) rotateY(22deg);
+    }
+}
+
+/* GOLDEN SPARKLES */
+
+.sparkle {
+    position: absolute;
+
+    color: #c99b35;
+
+    font-size: 18px;
+
+    text-shadow:
+        0 0 8px rgba(232, 187, 78, 0.45);
+
+    animation: sparkle-glow 4s ease-in-out infinite;
+}
+
+.sparkle-one {
+    top: 19%;
+    left: 34%;
+}
+
+.sparkle-two {
+    top: 36%;
+    right: 28%;
+    animation-delay: 1s;
+}
+
+.sparkle-three {
+    top: 70%;
+    left: 31%;
+    animation-delay: 2s;
+}
+
+.sparkle-four {
+    top: 82%;
+    right: 31%;
+    animation-delay: 1.5s;
+}
+
+.sparkle-five {
+    top: 43%;
+    right: 10%;
+    animation-delay: 2.5s;
+}
+
+.sparkle-six {
+    top: 55%;
+    left: 22%;
+    animation-delay: 3s;
+}
+
+@keyframes sparkle-glow {
+    0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.7) rotate(0deg);
+    }
+
+    50% {
+        opacity: 0.95;
+        transform: scale(1.2) rotate(45deg);
+    }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media screen and (max-width: 900px) {
+
+    .floating-envelope {
+        transform: scale(0.8);
+    }
+
+    .envelope-one {
+        left: 5%;
+    }
+
+    .envelope-two {
+        right: 5%;
+    }
+
+    .shield-one {
+        right: 6%;
+    }
+
+    .shield-two {
+        left: 4%;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+    .verification-page {
+        padding: 20px 15px;
+    }
+
+    .verification-card {
+        max-width: 420px;
+
+        padding: 30px 22px 23px;
+
+        border-radius: 23px;
+    }
+
+    .verification-icon {
+        width: 75px;
+        height: 75px;
+        margin-bottom: 17px;
+    }
+
+    .envelope {
+        font-size: 35px;
+    }
+
+    .checkmark {
+        width: 26px;
+        height: 26px;
+        font-size: 16px;
+    }
+
+    .brand {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .verification-card h1 {
+        font-size: 29px;
+    }
+
+    .message {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .email-display {
+        min-height: 44px;
+        font-size: 12px;
+    }
+
+    .continue-button {
+        min-height: 52px;
+        font-size: 14px;
+    }
+
+    .resend-button {
+        margin-top: 17px;
+    }
+
+    .floating-envelope {
+        width: 34px;
+        height: 27px;
+    }
+
+    .floating-envelope span {
+        font-size: 20px;
+    }
+
+    .floating-shield {
+        width: 30px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .envelope-one {
+        top: 5%;
+        left: 3%;
+    }
+
+    .envelope-two {
+        top: 78%;
+        right: 2%;
+    }
+
+    .envelope-three {
+        display: none;
+    }
+
+    .shield-one {
+        top: 10%;
+        right: 4%;
+    }
+
+    .shield-two {
+        top: 72%;
+        left: 3%;
+    }
+
+    .sparkle {
+        font-size: 14px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

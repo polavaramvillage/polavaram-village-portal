@@ -1,0 +1,546 @@
+
+/* ==========================================
+   POLAVARAM VILLAGE
+   PREMIUM 3D KITE WELCOME SCREEN
+========================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   BASE SETTINGS
+========================================== */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #073b20;
+}
+
+/* ==========================================
+   MAIN PAGE
+========================================== */
+
+.welcome-page {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    overflow: hidden;
+
+    background: #073b20;
+}
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.welcome-container {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* ==========================================
+   PREMIUM EMERALD BACKGROUND
+========================================== */
+
+.welcome-container::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 12% 20%,
+            rgba(34, 125, 70, 0.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 88% 75%,
+            rgba(26, 105, 60, 0.3),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #052c19,
+            #07502b,
+            #06351e
+        );
+
+    z-index: 0;
+}
+
+/* ==========================================
+   SIDE DECORATIONS
+========================================== */
+
+.side-decorations {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+/* ==========================================
+   COLORFUL 3D KITES
+========================================== */
+
+.kite {
+    position: absolute;
+
+    width: 38px;
+    height: 38px;
+
+    transform: rotate(45deg);
+
+    border-radius: 3px 8px 3px 8px;
+
+    box-shadow:
+        inset 4px 4px 8px rgba(255,255,255,0.45),
+        inset -5px -5px 9px rgba(0,0,0,0.3),
+        0 8px 16px rgba(0,0,0,0.4);
+
+    animation: kite-float 6s ease-in-out infinite;
+}
+
+/* Kite central pattern */
+
+.kite::before {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 0;
+
+    width: 1px;
+    height: 100%;
+
+    background: rgba(255,255,255,0.7);
+
+    transform: translateX(-50%);
+}
+
+.kite::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 50%;
+
+    width: 100%;
+    height: 1px;
+
+    background: rgba(255,255,255,0.7);
+
+    transform: translateY(-50%);
+}
+
+/* Individual kite colours */
+
+.kite-one {
+    left: 7%;
+    top: 15%;
+
+    background: linear-gradient(
+        135deg,
+        #ffeb3b,
+        #ff9800 50%,
+        #e65100
+    );
+
+    animation-delay: 0s;
+}
+
+.kite-two {
+    right: 8%;
+    top: 18%;
+
+    width: 30px;
+    height: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #ff5252,
+        #d50000 55%,
+        #880e4f
+    );
+
+    animation-delay: 1.5s;
+}
+
+.kite-three {
+    left: 13%;
+    top: 65%;
+
+    width: 28px;
+    height: 28px;
+
+    background: linear-gradient(
+        135deg,
+        #40c4ff,
+        #1565c0 60%,
+        #0d47a1
+    );
+
+    animation-delay: 2s;
+}
+
+.kite-four {
+    right: 13%;
+    top: 72%;
+
+    background: linear-gradient(
+        135deg,
+        #ea80fc,
+        #8e24aa 55%,
+        #4a148c
+    );
+
+    animation-delay: 0.8s;
+}
+
+.kite-five {
+    left: 5%;
+    top: 43%;
+
+    width: 23px;
+    height: 23px;
+
+    background: linear-gradient(
+        135deg,
+        #69f0ae,
+        #00a152 60%,
+        #004d40
+    );
+
+    animation-delay: 3s;
+}
+
+.kite-six {
+    right: 5%;
+    top: 45%;
+
+    width: 25px;
+    height: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #fff176,
+        #f9a825 55%,
+        #e65100
+    );
+
+    animation-delay: 2.5s;
+}
+
+/* ==========================================
+   KITE TAILS
+========================================== */
+
+.kite {
+    transform-style: preserve-3d;
+}
+
+.kite-tail {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+
+    width: 2px;
+    height: 35px;
+
+    background: linear-gradient(
+        to bottom,
+        #f8d77b,
+        rgba(255,255,255,0.1)
+    );
+
+    transform: translateX(-50%);
+}
+
+/* ==========================================
+   KITE FLOATING ANIMATION
+========================================== */
+
+@keyframes kite-float {
+
+    0%, 100% {
+        transform:
+            translateY(0)
+            rotate(45deg)
+            rotateY(0deg);
+    }
+
+    50% {
+        transform:
+            translateY(-20px)
+            rotate(65deg)
+            rotateY(35deg);
+    }
+}
+
+/* ==========================================
+   GOLDEN FIREFLIES
+========================================== */
+
+.firefly {
+    position: absolute;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #ffe78a;
+
+    box-shadow:
+        0 0 6px #fff3a6,
+        0 0 14px #ffbf35,
+        0 0 25px #ff9d00;
+
+    animation: firefly-glow 3s ease-in-out infinite alternate;
+}
+
+/* Firefly positions */
+
+.firefly-one {
+    left: 18%;
+    top: 25%;
+}
+
+.firefly-two {
+    right: 18%;
+    top: 30%;
+    animation-delay: 1s;
+}
+
+.firefly-three {
+    left: 9%;
+    top: 55%;
+    animation-delay: 2s;
+}
+
+.firefly-four {
+    right: 9%;
+    top: 58%;
+    animation-delay: 1.5s;
+}
+
+.firefly-five {
+    left: 21%;
+    top: 82%;
+    animation-delay: 2.5s;
+}
+
+.firefly-six {
+    right: 22%;
+    top: 85%;
+    animation-delay: 0.8s;
+}
+
+.firefly-seven {
+    left: 4%;
+    top: 32%;
+    animation-delay: 1.8s;
+}
+
+.firefly-eight {
+    right: 4%;
+    top: 38%;
+    animation-delay: 2.2s;
+}
+
+/* ==========================================
+   FIREFLY ANIMATION
+========================================== */
+
+@keyframes firefly-glow {
+
+    0% {
+        opacity: 0.2;
+        transform: scale(0.7) translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5) translateY(-10px);
+    }
+
+    100% {
+        opacity: 0.35;
+        transform: scale(0.8) translateY(5px);
+    }
+}
+
+/* ==========================================
+   CENTERED POSTER FRAME
+========================================== */
+
+.poster-frame {
+    position: relative;
+
+    display: inline-block;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    line-height: 0;
+
+    overflow: hidden;
+
+    z-index: 2;
+}
+
+/* ==========================================
+   COMPLETE POSTER IMAGE
+========================================== */
+
+.welcome-image {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100vw;
+    max-height: 100dvh;
+
+    object-fit: contain;
+    object-position: center;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* ==========================================
+   ORIGINAL POSTER FORWARD ARROW
+========================================== */
+
+.continue-link {
+    position: absolute;
+
+    left: 68%;
+    top: 85%;
+
+    width: 19%;
+    height: 9%;
+
+    display: block;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    z-index: 10;
+
+    text-decoration: none;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.continue-link:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+    border-radius: 50%;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+    .welcome-page {
+        width: 100%;
+        height: 100dvh;
+    }
+
+    .welcome-container {
+        width: 100%;
+        height: 100%;
+    }
+
+    .welcome-image {
+        max-width: 100vw;
+        max-height: 100dvh;
+    }
+
+    /* Smaller decorations on mobile */
+
+    .kite {
+        width: 20px;
+        height: 20px;
+    }
+
+    .kite-two,
+    .kite-three,
+    .kite-four,
+    .kite-five,
+    .kite-six {
+        width: 17px;
+        height: 17px;
+    }
+
+    .firefly {
+        width: 4px;
+        height: 4px;
+    }
+
+    .continue-link {
+        left: 68%;
+        top: 85%;
+        width: 19%;
+        height: 9%;
+    }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+    .kite {
+        transform: scale(0.85) rotate(45deg);
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .kite,
+    .firefly {
+        animation: none !important;
+    }
+}

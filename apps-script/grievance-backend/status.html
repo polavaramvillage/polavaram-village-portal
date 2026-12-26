@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check Complaint Status | Polavaram Village</title>
+  <style>
+    *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f2f7f1;margin:0;padding:20px;color:#263b2b}.container{max-width:620px;margin:35px auto;background:#fff;padding:28px;border-radius:14px;box-shadow:0 3px 15px #00000015}h2{text-align:center;color:#176b35;margin:0 0 12px}p{text-align:center;line-height:1.6}.hint{color:#52645a;font-size:14px;margin-bottom:18px}input{width:100%;padding:14px;margin:12px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}button{width:100%;padding:14px;background:#176b35;color:#fff;border:0;border-radius:7px;font-size:16px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}#result{margin-top:22px;line-height:1.6}.details{width:100%;border-collapse:collapse;margin-top:12px}.details th,.details td{text-align:left;padding:11px 9px;border-bottom:1px solid #e5e7eb;vertical-align:top;overflow-wrap:anywhere}.details th{width:42%;color:#52645a}.status{font-weight:bold;color:#176b35}.error{color:#b42318;font-weight:bold}.section{margin-top:18px;padding:14px;background:#f6faf6;border-radius:9px}.section h3{margin:0 0 8px;color:#176b35;font-size:16px}@media(max-width:480px){body{padding:12px}.container{margin:12px auto;padding:20px}.details th{width:40%}}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h2>Polavaram Village Panchayat</h2>
+    <p>ఫిర్యాదు స్థితిని తెలుసుకోండి</p>
+    <p class="hint">Check your complaint status using your Complaint ID.</p>
+    <input type="text" id="complaintId" placeholder="Enter Complaint ID" maxlength="40" autocomplete="off">
+    <button id="checkButton" type="button" onclick="checkStatus()">Check Status</button>
+    <div id="result" aria-live="polite"></div>
+  </main>
+<script>
+function addRow(table,label,value,extraClass){const tr=document.createElement("tr");const th=document.createElement("th");th.textContent=label;const td=document.createElement("td");td.textContent=value||"-";if(extraClass)td.className=extraClass;tr.append(th,td);table.appendChild(tr)}
+function checkStatus(){const id=document.getElementById("complaintId").value.trim();const result=document.getElementById("result");const button=document.getElementById("checkButton");result.textContent="";if(!id){const p=document.createElement("p");p.className="error";p.textContent="Please enter your Complaint ID.";result.appendChild(p);return}button.disabled=true;button.textContent="Checking...";result.textContent="Checking complaint status...";google.script.run.withSuccessHandler(function(data){button.disabled=false;button.textContent="Check Status";result.textContent="";if(!data||!data.success){const p=document.createElement("p");p.className="error";p.textContent="Complaint ID not found. Please check the ID and try again.";result.appendChild(p);return}const heading=document.createElement("h3");heading.textContent="Complaint Details";result.appendChild(heading);const table=document.createElement("table");table.className="details";addRow(table,"Complaint ID",data.complaintId);addRow(table,"Submitted Date",data.submittedDate);addRow(table,"Ward",data.ward);addRow(table,"Category",data.category);addRow(table,"President Complaint Status",data.status,"status");addRow(table,"President Remarks",data.adminRemarks);result.appendChild(table);const work=document.createElement("section");work.className="section";const title=document.createElement("h3");title.textContent="Ward Member Work Progress";work.appendChild(title);const workTable=document.createElement("table");workTable.className="details";addRow(workTable,"Work Status",data.workStatus||"Not Started","status");addRow(workTable,"Work Remarks",data.workRemarks);addRow(workTable,"Last Updated",data.lastUpdated);work.appendChild(workTable);result.appendChild(work)},function(error){button.disabled=false;button.textContent="Check Status";result.textContent="Unable to check status: "+(error&&error.message?error.message:"Please try again.")}).checkComplaintStatus(id)}
+document.getElementById("complaintId").addEventListener("keydown",function(event){if(event.key==="Enter")checkStatus()});
+</script>
+</body>
+</html>

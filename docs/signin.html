@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f6eb">
+
+    <title>Sign In | Polavaram Village</title>
+
+    <link rel="stylesheet" href="css/signin.css">
+</head>
+
+<body>
+
+    <main class="signin-page">
+
+        <!-- VILLAGE BANNER -->
+        <section class="village-side" aria-label="Polavaram Village scenery">
+            <div class="scene-overlay"></div>
+        </section>
+
+        <!-- SIGN IN FORM -->
+        <section class="form-side">
+
+            <div class="login-card">
+
+                <div class="leaf-mark" aria-hidden="true">
+                    <span>❧</span>
+                </div>
+
+                <p class="card-kicker">
+                    POLAVARAM VILLAGE PORTAL
+                </p>
+
+                <h2>Sign In</h2>
+
+                <p class="intro">
+                    Welcome back. Please sign in to continue.
+                </p>
+
+                <form id="signinForm">
+
+                    <label class="field-label" for="email">
+                        Email address
+                    </label>
+
+                    <div class="input-wrap">
+                        <span class="field-icon" aria-hidden="true">✉</span>
+
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <label class="field-label" for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrap">
+                        <span class="field-icon" aria-hidden="true">♙</span>
+
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            class="show-password"
+                            type="button"
+                            id="togglePassword"
+                            aria-label="Show password">
+                            Show
+                        </button>
+                    </div>
+
+                    <div class="form-options">
+
+                        <label class="remember">
+                            <input
+                                type="checkbox"
+                                id="remember"
+                                name="remember">
+                            <span>Remember me</span>
+                        </label>
+
+                        <a href="forgot-password.html">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+                    <button class="signin-button" type="submit">
+                        Sign In
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </form>
+
+                <div class="signup-prompt">
+                    <span>New to Polavaram?</span>
+
+                    <a href="signup.html">
+                        Create an Account
+                    </a>
+                </div>
+
+                <p class="secure-note">
+                    <span aria-hidden="true">✦</span>
+                    A community space for our village
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        // SHOW / HIDE PASSWORD
+
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", () => {
+
+            const isPassword = passwordInput.type === "password";
+
+            passwordInput.type = isPassword ? "text" : "password";
+
+            togglePassword.textContent = isPassword ? "Hide" : "Show";
+
+            togglePassword.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
+
+        });
+
+
+        // TEMPORARY SIGN IN NAVIGATION
+
+        const signinForm = document.getElementById("signinForm");
+
+        signinForm.addEventListener("submit", (event) => {
+
+            event.preventDefault();
+
+            if (!signinForm.checkValidity()) {
+                signinForm.reportValidity();
+                return;
+            }
+
+            window.location.assign("./sacred-tree.html");
+
+        });
+
+    </script>
+
+</body>
+</html>

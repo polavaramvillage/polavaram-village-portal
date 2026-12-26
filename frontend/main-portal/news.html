@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075b25">
+  <meta name="description" content="Official news, announcements, public notices and events from Polavaram Village Panchayat.">
+
+  <title>News & Announcements | Polavaram Village Panchayat</title>
+
+  <!-- Telugu Font Support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared Website CSS -->
+  <link rel="stylesheet" href="css/home.css">
+
+  <!-- News Page CSS -->
+  <link rel="stylesheet" href="css/news.css">
+
+  <style>
+    /* Dynamically loaded official announcement cards */
+    .news-card { background:#fff; border:1px solid #e3ebe3; border-radius:16px; padding:22px; margin:0 0 16px; box-shadow:0 8px 24px rgba(20,70,35,.055); }
+    .news-card[hidden] { display:none !important; }
+    .news-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+    .news-card h3 { margin:0 0 9px; color:#174b2b; font-size:19px; line-height:1.45; }
+    .news-card-meta { color:#718076; font-size:12px; line-height:1.6; }
+    .news-card-category { display:inline-block; padding:6px 11px; border-radius:30px; background:#edf5ee; color:#245c32; font-size:11px; font-weight:700; }
+    .news-card-description { margin:15px 0; color:#405247; font-size:14px; line-height:1.8; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .news-card-attachment { display:inline-flex; align-items:center; gap:7px; padding:9px 13px; border-radius:8px; background:#f7f1e3; color:#73551b; font-size:12px; font-weight:700; text-decoration:none; }
+    .news-card-attachment:hover { background:#efe3c5; }
+    .news-loading, .news-error { padding:24px; border:1px solid #e3ebe3; border-radius:14px; text-align:center; color:#647469; background:#fff; line-height:1.7; }
+    .news-error { color:#8d3434; background:#fff7f7; border-color:#f0dddd; }
+    .news-section-heading { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .news-admin-link { display:inline-flex; align-items:center; justify-content:center; gap:9px; flex:0 0 auto; padding:14px 22px; border:1px solid #087a35; border-radius:12px; background:linear-gradient(135deg,#087a35,#159447); color:#fff; font-size:15px; font-weight:800; text-decoration:none; box-shadow:0 7px 18px rgba(8,122,53,.18); transition:transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .news-admin-link:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(8,122,53,.24); background:linear-gradient(135deg,#06652c,#087a35); }
+    .news-admin-link:focus-visible { outline:3px solid #d6a83d; outline-offset:3px; }
+    @media (max-width:600px) { .news-card { padding:17px; } .news-card h3 { font-size:16px; } .news-section-heading { align-items:flex-start; flex-direction:column; } .news-admin-link { width:100%; box-sizing:border-box; } }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- =========================================
+       SHARED WEBSITE HEADER
+  ========================================== -->
+
+  <header class="main-header">
+
+    <div class="header-top">
+
+      <a href="home.html"
+         class="village-brand"
+         aria-label="Polavaram Village Panchayat Home">
+
+        <img src="assets/polavaram-logo.png"
+             alt="Polavaram Village Panchayat"
+             class="brand-logo">
+      </a>
+
+      <div class="header-devotional">
+        <span>జై పాసిపోలమ్మ తల్లి</span>
+      </div>
+
+      <div class="header-tools">
+
+        <a href="budget.html"
+           class="header-budget-btn"
+           data-en="Polavaram Budget Section"
+           data-te="పోలవరం బడ్జెట్ విభాగం">
+          Polavaram Budget Section
+        </a>
+
+        <div class="language-control">
+          <span aria-hidden="true">🌐</span>
+
+          <select id="languageSelect"
+                  aria-label="Select language"
+                  data-aria-en="Select language"
+                  data-aria-te="భాషను ఎంచుకోండి">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="president-profile">
+        <img src="assets/panchayat-president.jpeg"
+             alt="Village Panchayat President"
+             class="president-photo">
+      </div>
+
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+
+    <nav class="main-navigation" aria-label="Main navigation">
+
+      <a href="home.html" class="nav-item">
+        <span class="nav-icon">⌂</span>
+        <span data-en="Home" data-te="హోమ్">Home</span>
+      </a>
+
+      <a href="about-village.html" class="nav-item">
+        <span class="nav-icon">ⓘ</span>
+        <span data-en="About Our Village" data-te="మన గ్రామం గురించి">About Our Village</span>
+      </a>
+
+      <a href="gallery.html" class="nav-item">
+        <span class="nav-icon">▧</span>
+        <span data-en="Gallery" data-te="గ్యాలరీ">Gallery</span>
+      </a>
+
+      <a href="achievements.html" class="nav-item">
+        <span class="nav-icon">🏆</span>
+        <span data-en="Achievements & Awards" data-te="విజయాలు మరియు పురస్కారాలు">Achievements & Awards</span>
+      </a>
+
+      <a href="village-development.html" class="nav-item">
+        <span class="nav-icon">📈</span>
+        <span data-en="Village Development" data-te="గ్రామ అభివృద్ధి">Village Development</span>
+      </a>
+
+      <a href="news.html"
+         class="nav-item active"
+         aria-current="page">
+        <span class="nav-icon">📢</span>
+        <span data-en="News & Announcements" data-te="వార్తలు మరియు ప్రకటనలు">News & Announcements</span>
+      </a>
+
+      <a href="village-map.html" class="nav-item">
+        <span class="nav-icon">🗺️</span>
+        <span data-en="Village Map" data-te="గ్రామ పటం">Village Map</span>
+      </a>
+
+      <a href="grievance.html" class="nav-item">
+        <span class="nav-icon">📋</span>
+        <span data-en="Grievance / Complaint" data-te="ఫిర్యాదు">Grievance / Complaint</span>
+      </a>
+
+      <a href="contact.html" class="nav-item">
+        <span class="nav-icon">👥</span>
+        <span data-en="Point of Contact" data-te="సంప్రదింపు వివరాలు">Point of Contact</span>
+      </a>
+
+    </nav>
+
+  </header>
+
+
+  <!-- =========================================
+       NEWS PAGE
+  ========================================== -->
+
+  <main class="news-page">
+
+    <!-- PAGE BANNER -->
+
+    <section class="news-banner">
+
+      <div class="news-banner-content">
+
+        <span class="news-overline"
+              data-en="POLAVARAM VILLAGE PANCHAYAT"
+              data-te="పోలవరం గ్రామ పంచాయతీ">
+          POLAVARAM VILLAGE PANCHAYAT
+        </span>
+
+        <h1 data-en="News & Announcements"
+            data-te="వార్తలు మరియు ప్రకటనలు">
+          News & Announcements
+        </h1>
+
+        <p data-en="Stay informed about the latest updates, public notices and activities in our village."
+           data-te="మన గ్రామంలోని తాజా సమాచారం, ప్రజా ప్రకటనలు మరియు కార్యక్రమాల గురించి తెలుసుకోండి.">
+          Stay informed about the latest updates, public notices and activities in our village.
+        </p>
+
+        <div class="news-banner-decoration" aria-hidden="true">
+          <span>📢</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- NEWS INTRODUCTION -->
+
+    <section class="news-intro">
+
+      <div class="news-intro-icon" aria-hidden="true">
+        <span>📰</span>
+      </div>
+
+      <div class="news-intro-text">
+
+        <h2 data-en="Village Information Centre"
+            data-te="గ్రామ సమాచార కేంద్రం">
+          Village Information Centre
+        </h2>
+
+        <p data-en="Official information published by the authorised Village Panchayat administration."
+           data-te="అధీకృత గ్రామ పంచాయతీ పరిపాలన ద్వారా ప్రచురించబడిన అధికారిక సమాచారం.">
+          Official information published by the authorised Village Panchayat administration.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- CATEGORY FILTERS -->
+
+    <section class="news-category-section"
+             aria-labelledby="categoryHeading">
+
+      <div class="news-section-heading">
+
+        <div>
+          <span class="news-small-label"
+                data-en="EXPLORE INFORMATION"
+                data-te="సమాచారాన్ని చూడండి">
+            EXPLORE INFORMATION
+          </span>
+
+          <h2 id="categoryHeading"
+              data-en="Browse by Category"
+              data-te="వర్గం వారీగా చూడండి">
+            Browse by Category
+          </h2>
+        </div>
+
+        <a class="news-admin-link"
+           href="https://script.google.com/macros/s/AKfycbwFgJP0yfQ1icCvavDXX4aLhfsqdWzE_MA04BDtC2wD9Cb43cEVc_LK1RcsCwFQB5-I8Q/exec"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Open authorised announcement management dashboard">
+          <span aria-hidden="true">＋</span>
+          <span data-en="Add Announcements"
+                data-te="ప్రకటనలను జోడించండి">Add Announcements</span>
+        </a>
+
+      </div>
+
+
+      <div class="news-category-grid">
+
+        <button type="button"
+                class="news-category active"
+                data-category="all"
+                aria-pressed="true">
+
+          <span class="category-icon">📋</span>
+
+          <span data-en="All Updates"
+                data-te="అన్ని నవీకరణలు">
+            All Updates
+          </span>
+
+        </button>
+
+
+        <button type="button"
+                class="news-category"
+                data-category="latest"
+                aria-pressed="false">
+
+          <span class="category-icon">🔔</span>
+
+          <span data-en="Latest Announcements"
+                data-te="తాజా ప్రకటనలు">
+            Latest Announcements
+          </span>
+
+        </button>
+
+
+        <button type="button"
+                class="news-category"
+                data-category="gram-sabha"
+                aria-pressed="false">
+
+          <span class="category-icon">🏛️</span>
+
+          <span data-en="Gram Sabha Meetings"
+                data-te="గ్రామ సభ సమావేశాలు">
+            Gram Sabha Meetings
+          </span>
+
+        </button>
+
+
+        <button type="button"
+                class="news-category"
+                data-category="public-notices"
+                aria-pressed="false">
+
+          <span class="category-icon">📌</span>
+
+          <span data-en="Public Notices"
+                data-te="ప్రజా ప్రకటనలు">
+            Public Notices
+          </span>
+
+        </button>
+
+
+        <button type="button"
+                class="news-category"
+                data-category="schemes"
+                aria-pressed="false">
+
+          <span class="category-icon">🏡</span>
+
+          <span data-en="Government Schemes"
+                data-te="ప్రభుత్వ పథకాలు">
+            Government Schemes
+          </span>
+
+        </button>
+
+
+        <button type="button"
+                class="news-category"
+                data-category="events"
+                aria-pressed="false">
+
+          <span class="category-icon">🎉</span>
+
+          <span data-en="Events & Programmes"
+                data-te="కార్యక్రమాలు మరియు వేడుకలు">
+            Events & Programmes
+          </span>
+
+        </button>
+
+
+        <button type="button"
+                class="news-category"
+                data-category="tenders"
+                aria-pressed="false">
+
+          <span class="category-icon">📄</span>
+
+          <span data-en="Tenders & Quotations"
+                data-te="టెండర్లు మరియు కొటేషన్లు">
+            Tenders & Quotations
+          </span>
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- SEARCH AND ANNOUNCEMENT LIST -->
+
+    <section class="news-list-section"
+             aria-labelledby="newsListHeading">
+
+      <div class="news-list-heading">
+
+        <div>
+
+          <span class="news-small-label"
+                data-en="OFFICIAL UPDATES"
+                data-te="అధికారిక సమాచారం">
+            OFFICIAL UPDATES
+          </span>
+
+          <h2 id="newsListHeading"
+              data-en="Latest News & Updates"
+              data-te="తాజా వార్తలు మరియు సమాచారం">
+            Latest News & Updates
+          </h2>
+
+        </div>
+
+        <div class="news-count" id="newsCount">
+          0 Updates
+        </div>
+
+      </div>
+
+
+      <!-- SEARCH -->
+
+      <div class="news-search-area">
+
+        <div class="news-search-box">
+
+          <span class="search-icon" aria-hidden="true">⌕</span>
+
+          <input type="search"
+                 id="newsSearch"
+                 placeholder="Search announcements..."
+                 aria-label="Search announcements"
+                 data-placeholder-en="Search announcements..."
+                 data-placeholder-te="ప్రకటనలను వెతకండి...">
+
+          <button type="button"
+                  id="clearSearch"
+                  class="clear-search"
+                  aria-label="Clear search"
+                  title="Clear search">
+            ×
+          </button>
+
+        </div>
+
+        <p class="search-hint"
+           data-en="Search by announcement title or details."
+           data-te="ప్రకటన శీర్షిక లేదా వివరాల ద్వారా వెతకండి.">
+          Search by announcement title or details.
+        </p>
+
+      </div>
+
+
+      <!-- ANNOUNCEMENTS WILL BE LOADED HERE -->
+
+      <div class="news-results"
+           id="newsResults"
+           aria-live="polite">
+
+        <!--
+          Published announcements from the Admin/President
+          dashboard will appear here after backend integration.
+        -->
+
+        <div class="news-empty-state"
+             id="newsEmptyState">
+
+          <div class="empty-news-icon" aria-hidden="true">
+            📭
+          </div>
+
+          <h3 data-en="No Announcements Yet"
+              data-te="ప్రస్తుతం ప్రకటనలు లేవు">
+            No Announcements Yet
+          </h3>
+
+          <p data-en="New announcements and official updates will appear here once published by the Village Panchayat administration."
+             data-te="గ్రామ పంచాయతీ పరిపాలన ద్వారా కొత్త ప్రకటనలు ప్రచురించబడిన తర్వాత అవి ఇక్కడ కనిపిస్తాయి.">
+            New announcements and official updates will appear here once published by the Village Panchayat administration.
+          </p>
+
+          <span class="empty-news-note"
+                data-en="Please check again later."
+                data-te="దయచేసి తర్వాత మళ్లీ చూడండి.">
+            Please check again later.
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- INFORMATION NOTE -->
+
+    <section class="news-information-note">
+
+      <div class="information-note-icon" aria-hidden="true">
+        ℹ️
+      </div>
+
+      <div>
+
+        <h3 data-en="Official Information"
+            data-te="అధికారిక సమాచారం">
+          Official Information
+        </h3>
+
+        <p data-en="Announcements displayed on this page are intended to provide information to the residents of Polavaram Village. Please refer to the attached official documents wherever provided."
+           data-te="ఈ పేజీలో ప్రదర్శించబడే ప్రకటనలు పోలవరం గ్రామ నివాసితులకు సమాచారం అందించడానికి ఉద్దేశించబడ్డాయి. అధికారిక పత్రాలు జతచేయబడినప్పుడు వాటిని పరిశీలించండి.">
+          Announcements displayed on this page are intended to provide information to the residents of Polavaram Village. Please refer to the attached official documents wherever provided.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================================
+       SHARED WEBSITE FOOTER
+  ========================================== -->
+
+  <footer class="main-footer">
+
+    <div class="footer-contact">
+
+      <div class="footer-item">
+
+        <span class="footer-icon">☎</span>
+
+        <div>
+          <strong data-en="Contact" data-te="ఫోన్">Contact</strong>
+          <a href="tel:7509782579">7509782579</a>
+        </div>
+
+      </div>
+
+
+      <div class="footer-item">
+
+        <span class="footer-icon">✉</span>
+
+        <div>
+          <strong data-en="Email" data-te="ఇమెయిల్">Email</strong>
+          <a href="mailto:pvmadmin6@gmail.com">
+            pvmadmin6@gmail.com
+          </a>
+        </div>
+
+      </div>
+
+
+      <div class="footer-item">
+
+        <span class="footer-icon">📍</span>
+
+        <div>
+
+          <strong data-en="Office Address"
+                  data-te="కార్యాలయ చిరునామా">
+            Office Address
+          </strong>
+
+          <span
+            data-en="Polavaram Village, Tekkali Mandal, Srikakulam District, 532201"
+            data-te="పోలవరం గ్రామం, టెక్కలి మండలం, శ్రీకాకుళం జిల్లా, 532201">
+            Polavaram Village, Tekkali Mandal, Srikakulam District, 532201
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      © <span id="footerYear"></span>
+
+      <span
+        data-en="Polavaram Village Panchayat. All Rights Reserved."
+        data-te="పోలవరం గ్రామ పంచాయతీ. సర్వ హక్కులు ప్రత్యేకించబడినవి.">
+        Polavaram Village Panchayat. All Rights Reserved.
+      </span>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =========================================
+       JAVASCRIPT
+  ========================================== -->
+
+  <script src="js/site-language.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Public read-only News & Announcements Apps Script endpoint.
+      const NEWS_API_URL = "https://script.google.com/macros/s/AKfycbwFgJP0yfQ1icCvavDXX4aLhfsqdWzE_MA04BDtC2wD9Cb43cEVc_LK1RcsCwFQB5-I8Q/exec";
+
+      const searchInput = document.getElementById("newsSearch");
+      const clearSearch = document.getElementById("clearSearch");
+      const categoryButtons = document.querySelectorAll(".news-category");
+      const newsCount = document.getElementById("newsCount");
+      const newsResults = document.getElementById("newsResults");
+      let selectedCategory = "all";
+      let announcements = [];
+
+      const categoryLabels = {
+        "latest": "Latest Announcements",
+        "gram-sabha": "Gram Sabha Meetings",
+        "public-notices": "Public Notices",
+        "schemes": "Government Schemes",
+        "events": "Events & Programmes",
+        "tenders": "Tenders & Quotations"
+      };
+
+      const footerYear = document.getElementById("footerYear");
+      if (footerYear) footerYear.textContent = new Date().getFullYear();
+
+      function formatDate(value) {
+        if (!value) return "";
+        const parts = String(value).split("-");
+        if (parts.length === 3) return parts[2] + "/" + parts[1] + "/" + parts[0];
+        return String(value);
+      }
+
+      function showLoading() {
+        newsResults.replaceChildren();
+        const loading = document.createElement("div");
+        loading.className = "news-loading";
+        loading.textContent = "Loading the latest village announcements...";
+        newsResults.appendChild(loading);
+      }
+
+      function showError(message) {
+        newsResults.replaceChildren();
+        const error = document.createElement("div");
+        error.className = "news-error";
+        error.textContent = message || "Announcements could not be loaded. Please try again later.";
+        newsResults.appendChild(error);
+        newsCount.textContent = "Updates unavailable";
+      }
+
+      function createCard(item) {
+        const card = document.createElement("article");
+        card.className = "news-card";
+        card.dataset.category = item.category || "";
+        card.dataset.title = item.title || "";
+        card.dataset.description = item.description || "";
+
+        const top = document.createElement("div");
+        top.className = "news-card-top";
+
+        const titleArea = document.createElement("div");
+        const title = document.createElement("h3");
+        title.textContent = item.title || "Village announcement";
+        const meta = document.createElement("div");
+        meta.className = "news-card-meta";
+        meta.textContent = "Published: " + formatDate(item.publicationDate);
+        titleArea.append(title, meta);
+
+        const category = document.createElement("span");
+        category.className = "news-card-category";
+        category.textContent = item.categoryLabel || categoryLabels[item.category] || "Announcement";
+        top.append(titleArea, category);
+        card.appendChild(top);
+
+        const description = document.createElement("p");
+        description.className = "news-card-description";
+        description.textContent = item.description || "";
+        card.appendChild(description);
+
+        if (item.attachmentUrl) {
+          const attachment = document.createElement("a");
+          attachment.className = "news-card-attachment";
+          attachment.href = item.attachmentUrl;
+          attachment.target = "_blank";
+          attachment.rel = "noopener noreferrer";
+          attachment.textContent = "📎 View attachment" + (item.attachmentName ? ": " + item.attachmentName : "");
+          card.appendChild(attachment);
+        }
+
+        return card;
+      }
+
+      function renderAnnouncements() {
+        newsResults.replaceChildren();
+
+        if (!announcements.length) {
+          const empty = document.createElement("div");
+          empty.className = "news-empty-state";
+          empty.id = "newsEmptyState";
+          const icon = document.createElement("div");
+          icon.className = "empty-news-icon";
+          icon.setAttribute("aria-hidden", "true");
+          icon.textContent = "📭";
+          const heading = document.createElement("h3");
+          heading.textContent = "No Announcements Yet";
+          const paragraph = document.createElement("p");
+          paragraph.textContent = "New announcements and official updates will appear here once published by the Village Panchayat administration.";
+          const note = document.createElement("span");
+          note.className = "empty-news-note";
+          note.textContent = "Please check again later.";
+          empty.append(icon, heading, paragraph, note);
+          newsResults.appendChild(empty);
+          filterAnnouncements();
+          return;
+        }
+
+        announcements.forEach(function (item) {
+          newsResults.appendChild(createCard(item));
+        });
+        filterAnnouncements();
+      }
+
+      function filterAnnouncements() {
+        const searchText = searchInput.value.trim().toLowerCase();
+        const cards = Array.from(newsResults.querySelectorAll(".news-card"));
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+          const matchesCategory = selectedCategory === "all" || card.dataset.category === selectedCategory;
+          const searchableText = (card.dataset.title + " " + card.dataset.description + " " + card.textContent).toLowerCase();
+          const matchesSearch = searchableText.includes(searchText);
+          const visible = matchesCategory && matchesSearch;
+          card.hidden = !visible;
+          if (visible) visibleCount++;
+        });
+
+        newsCount.textContent = visibleCount + (visibleCount === 1 ? " Update" : " Updates");
+
+        let emptyState = document.getElementById("newsEmptyState");
+        if (cards.length > 0 && visibleCount === 0) {
+          if (!emptyState) {
+            emptyState = document.createElement("div");
+            emptyState.id = "newsEmptyState";
+            emptyState.className = "news-empty-state";
+            const heading = document.createElement("h3");
+            heading.textContent = "No Matching Announcements";
+            const paragraph = document.createElement("p");
+            paragraph.textContent = "Try another search term or select a different category.";
+            emptyState.append(heading, paragraph);
+            newsResults.appendChild(emptyState);
+          }
+          emptyState.hidden = false;
+        } else if (emptyState && cards.length > 0) {
+          emptyState.hidden = true;
+        }
+      }
+
+      function loadPublicAnnouncements() {
+        showLoading();
+        const callbackName = "polavaramNewsCallback";
+        const script = document.createElement("script");
+        const timeout = window.setTimeout(function () {
+          cleanup();
+          showError("The announcements service did not respond. Please refresh the page.");
+        }, 20000);
+
+        function cleanup() {
+          window.clearTimeout(timeout);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; }
+        }
+
+        window[callbackName] = function (response) {
+          cleanup();
+          if (!response || response.success !== true || !Array.isArray(response.announcements)) {
+            showError(response && response.message ? response.message : "The announcements service returned an unexpected response.");
+            return;
+          }
+          // The API is expected to return published records only. Filter defensively as well.
+          announcements = response.announcements.filter(function (item) {
+            return String(item.status || "").toUpperCase() === "PUBLISHED";
+          }).sort(function (a, b) {
+            return String(b.publicationDate || "").localeCompare(String(a.publicationDate || ""));
+          });
+          renderAnnouncements();
+        };
+
+        script.onerror = function () {
+          cleanup();
+          showError("Could not connect to the announcements service. Please check the Apps Script deployment access settings.");
+        };
+
+        script.src = NEWS_API_URL + "?action=publicNews&callback=" + callbackName + "&_=" + Date.now();
+        document.head.appendChild(script);
+      }
+
+      categoryButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          selectedCategory = button.dataset.category;
+          categoryButtons.forEach(function (item) {
+            const active = item === button;
+            item.classList.toggle("active", active);
+            item.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          filterAnnouncements();
+        });
+      });
+
+      searchInput.addEventListener("input", function () {
+        clearSearch.classList.toggle("visible", searchInput.value.length > 0);
+        filterAnnouncements();
+      });
+
+      clearSearch.addEventListener("click", function () {
+        searchInput.value = "";
+        clearSearch.classList.remove("visible");
+        filterAnnouncements();
+        searchInput.focus();
+      });
+
+      loadPublicAnnouncements();
+    });
+  </script>
+
+</body>
+</html>

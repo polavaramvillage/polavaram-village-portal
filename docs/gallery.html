@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Village Gallery | Polavaram</title>
+
+  <link rel="stylesheet" href="css/gallery.css">
+  <script src="js/gallery.js" defer></script>
+</head>
+
+<body>
+
+  <header class="gallery-header">
+    <a href="home.html" class="back-link">← Back to Home</a>
+
+    <div class="gallery-heading">
+      <span class="gallery-eyebrow">POLAVARAM VILLAGE PORTAL</span>
+      <h1>Our Village Gallery</h1>
+      <p>Memories, celebrations and beautiful moments of Polavaram.</p>
+    </div>
+  </header>
+
+  <main class="gallery-container">
+
+    <!-- Gallery heading and Admin Add button -->
+    <div class="gallery-top-actions">
+      <div>
+        <h2>Explore Our Memories</h2>
+        <p>Photographs and videos of our beautiful village.</p>
+      </div>
+
+      <a
+        href="https://script.google.com/macros/s/AKfycbwU2ZIRSPby1J9zEZKPtIYugBKa-USzbP5n6mioYzwI5M2D719qxeut8UHsWaWFbo9Puw/exec"
+        class="gallery-admin-button"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open administrator gallery upload page"
+      >
+        <span class="admin-plus">+</span>
+        <span>Add Pics / Videos</span>
+      </a>
+    </div>
+
+    <nav class="gallery-tabs" aria-label="Gallery categories">
+
+      <button
+        type="button"
+        class="gallery-tab active"
+        id="imagesTab"
+        aria-selected="true"
+      >
+        <span>▧</span> Images
+      </button>
+
+      <button
+        type="button"
+        class="gallery-tab"
+        id="videosTab"
+        aria-selected="false"
+      >
+        <span>▷</span> Videos
+      </button>
+
+    </nav>
+
+    <section class="gallery-section">
+
+      <div class="gallery-section-heading">
+        <div>
+          <h2 id="sectionTitle">Village Memories</h2>
+          <p id="sectionDescription">
+            Explore photographs of our village.
+          </p>
+        </div>
+
+        <span id="mediaCount" class="media-count">0 items</span>
+      </div>
+
+      <div
+        id="galleryStatus"
+        class="gallery-status"
+        aria-live="polite"
+      >
+        Loading village memories...
+      </div>
+
+      <div
+        id="galleryGrid"
+        class="gallery-grid"
+        aria-live="polite"
+      ></div>
+
+    </section>
+
+  </main>
+
+  <!-- Image viewer -->
+  <div
+    id="imageViewer"
+    class="image-viewer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image viewer"
+    aria-hidden="true"
+  >
+
+    <button
+      type="button"
+      class="viewer-close"
+      id="closeViewer"
+      aria-label="Close image viewer"
+    >×</button>
+
+    <div class="viewer-toolbar">
+      <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+      <span id="zoomLevel">100%</span>
+      <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+      <button type="button" id="resetZoom">Reset</button>
+    </div>
+
+    <div class="viewer-image-container">
+      <img id="viewerImage" src="" alt="">
+    </div>
+
+    <p id="viewerCaption" class="viewer-caption"></p>
+
+  </div>
+
+  <footer class="gallery-footer">
+    <p>© Polavaram Village Portal. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

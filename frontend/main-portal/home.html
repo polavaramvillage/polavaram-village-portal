@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Official digital village portal of Polavaram Village Panchayat, Tekkali Mandal, Srikakulam District, Andhra Pradesh.">
+
+  <title>Polavaram Village Panchayat</title>
+
+  <!-- Telugu Font Support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Homepage CSS -->
+  <link rel="stylesheet" href="css/home.css">
+
+  <!-- Scheduled Occasion Wishes -->
+  <link rel="stylesheet" href="css/occasion-wishes.css">
+</head>
+
+<body>
+
+  <!-- =========================================
+       HEADER
+  ========================================== -->
+
+  <header class="main-header">
+
+    <div class="header-top">
+
+      <!-- Village Logo -->
+      <a href="home.html"
+         class="village-brand"
+         aria-label="Polavaram Village Panchayat Home">
+
+        <img
+          src="assets/polavaram-logo.png"
+          alt="Polavaram Village Panchayat"
+          class="brand-logo"
+        >
+
+      </a>
+
+      <!-- Devotional Greeting -->
+      <div class="header-devotional">
+        <span>జై పాసిపోలమ్మ తల్లి</span>
+      </div>
+
+      <!-- Accessibility and Language -->
+      <div class="header-tools">
+
+        <!-- Polavaram Budget Section Button -->
+        <a
+          href="budget.html"
+          class="header-budget-btn"
+          data-en="Polavaram Budget Section"
+          data-te="పోలవరం బడ్జెట్ విభాగం">
+          Polavaram Budget Section
+        </a>
+
+        <!-- Language Selector -->
+        <div class="language-control">
+
+          <span aria-hidden="true">🌐</span>
+
+          <select
+            id="languageSelect"
+            aria-label="Select language"
+            data-aria-en="Select language"
+            data-aria-te="భాషను ఎంచుకోండి">
+
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- President Profile -->
+      <div class="president-profile">
+
+        <img
+          src="assets/panchayat-president.jpeg"
+          alt="Village Panchayat President"
+          class="president-photo"
+        >
+
+      </div>
+
+    </div>
+
+    <!-- =========================================
+         MAIN NAVIGATION
+    ========================================== -->
+
+    <nav class="main-navigation" aria-label="Main navigation">
+
+      <a href="home.html" class="nav-item active">
+
+        <span class="nav-icon">⌂</span>
+
+        <span
+          data-en="Home"
+          data-te="హోమ్">
+          Home
+        </span>
+
+      </a>
+
+      <a href="about-village.html" class="nav-item">
+
+        <span class="nav-icon">ⓘ</span>
+
+        <span
+          data-en="About Our Village"
+          data-te="మన గ్రామం గురించి">
+          About Our Village
+        </span>
+
+      </a>
+
+      <a href="gallery.html" class="nav-item">
+
+        <span class="nav-icon">▧</span>
+
+        <span
+          data-en="Gallery"
+          data-te="గ్యాలరీ">
+          Gallery
+        </span>
+
+      </a>
+
+      <a href="achievements.html" class="nav-item">
+
+        <span class="nav-icon">🏆</span>
+
+        <span
+          data-en="Achievements & Awards"
+          data-te="విజయాలు మరియు పురస్కారాలు">
+          Achievements & Awards
+        </span>
+
+      </a>
+
+      <a href="village-development.html" class="nav-item">
+
+        <span class="nav-icon">📈</span>
+
+        <span
+          data-en="Village Development"
+          data-te="గ్రామ అభివృద్ధి">
+          Village Development
+        </span>
+
+      </a>
+
+      <a href="news.html" class="nav-item">
+
+        <span class="nav-icon">📢</span>
+
+        <span
+          data-en="News & Announcements"
+          data-te="వార్తలు మరియు ప్రకటనలు">
+          News & Announcements
+        </span>
+
+      </a>
+
+      <a href="village-map.html" class="nav-item">
+
+        <span class="nav-icon">🗺️</span>
+
+        <span
+          data-en="Village Map"
+          data-te="గ్రామ పటం">
+          Village Map
+        </span>
+
+      </a>
+
+      <a href="grievance.html" class="nav-item">
+
+        <span class="nav-icon">📋</span>
+
+        <span
+          data-en="Grievance / Complaint"
+          data-te="ఫిర్యాదు">
+          Grievance / Complaint
+        </span>
+
+      </a>
+
+      <a href="contact.html" class="nav-item">
+
+        <span class="nav-icon">👥</span>
+
+        <span
+          data-en="Point of Contact"
+          data-te="సంప్రదింపు వివరాలు">
+          Point of Contact
+        </span>
+
+      </a>
+
+    </nav>
+
+  </header>
+
+
+  <!-- =========================================
+       MAIN CONTENT
+  ========================================== -->
+
+  <main>
+
+    <!-- Hero Banner -->
+    <section
+      class="hero-section"
+      aria-label="Welcome to Polavaram Village Panchayat">
+
+      <img
+        src="assets/polavaram-hero-banner.jpg"
+        alt="Welcome to Polavaram Village Panchayat"
+        class="hero-banner-image"
+      >
+
+    </section>
+
+    <!-- Scheduled Occasion Wishes -->
+    <section
+      id="occasionWishes"
+      class="occasion-wishes"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden>
+
+      <div class="occasion-wishes-inner">
+
+        <div
+          class="occasion-wishes-decoration"
+          aria-hidden="true">
+          ✦
+        </div>
+
+        <div class="occasion-wishes-copy">
+
+          <p
+            class="occasion-wishes-eyebrow"
+            id="occasionWishesName">
+          </p>
+
+          <h2 id="occasionWishesTitle"></h2>
+
+          <p id="occasionWishesMessage"></p>
+
+          <span
+            class="occasion-wishes-signoff"
+            id="occasionWishesSignoff">
+          </span>
+
+        </div>
+
+        <div
+          class="occasion-wishes-image-wrap"
+          id="occasionWishesImageWrap"
+          hidden>
+
+          <img
+            id="occasionWishesImage"
+            alt=""
+            loading="lazy">
+
+        </div>
+
+        <div
+          class="occasion-wishes-decoration occasion-wishes-decoration-end"
+          aria-hidden="true">
+          ✧
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         VILLAGE OVERVIEW
+    ========================================== -->
+
+    <section class="village-overview">
+
+      <!-- Village Image -->
+      <div class="overview-image">
+
+        <img
+          src="assets/polavaram-village-landscape.jpg"
+          alt="Green village landscape with fields and palm trees"
+        >
+
+      </div>
+
+
+      <!-- Village Description -->
+      <div class="overview-description">
+
+        <h2
+          data-en="About Polavaram"
+          data-te="పోలవరం గురించి">
+          About Polavaram
+        </h2>
+
+        <p
+          data-en="Polavaram is a vibrant and heritage-rich village in Tekkali Mandal, Srikakulam District, known for its deep cultural roots, agriculture and close-knit community."
+          data-te="పోలవరం శ్రీకాకుళం జిల్లాలోని టెక్కలి మండలంలో ఉన్న సాంస్కృతిక వారసత్వం, వ్యవసాయం మరియు ఐక్యత కలిగిన గ్రామం.">
+
+          Polavaram is a vibrant and heritage-rich village in Tekkali Mandal,
+          Srikakulam District, known for its deep cultural roots, agriculture
+          and close-knit community.
+
+        </p>
+
+      </div>
+
+
+      <!-- Village Statistics -->
+      <div class="village-statistics">
+
+        <div class="stat-item">
+
+          <span class="stat-icon">👨‍👩‍👧‍👦</span>
+
+          <strong>2,313</strong>
+
+          <span
+            data-en="Population"
+            data-te="జనాభా">
+            Population
+          </span>
+
+        </div>
+
+
+        <div class="stat-item">
+
+          <span class="stat-icon">⌂</span>
+
+          <strong>615</strong>
+
+          <span
+            data-en="Households"
+            data-te="కుటుంబాలు">
+            Households
+          </span>
+
+        </div>
+
+
+        <div class="stat-item">
+
+          <span class="stat-icon">🌾</span>
+
+          <strong>1,000+</strong>
+
+          <span
+            data-en="Acres of Farmland"
+            data-te="వ్యవసాయ భూమి ఎకరాలు">
+            Acres of Farmland
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         LATEST ANNOUNCEMENTS
+    ========================================== -->
+
+    <section class="announcements-section">
+
+      <div class="announcement-heading">
+
+        <div class="announcement-title">
+
+          <span class="announcement-icon">▦</span>
+
+          <h2
+            data-en="Latest Announcements"
+            data-te="తాజా ప్రకటనలు">
+            Latest Announcements
+          </h2>
+
+        </div>
+
+
+        <a href="news.html" class="view-all-link">
+
+          <span
+            data-en="View All"
+            data-te="అన్నీ చూడండి">
+            View All
+          </span>
+
+          <span class="view-arrow">→</span>
+
+        </a>
+
+      </div>
+
+
+      <div id="announcementList" class="announcement-list">
+
+        <p
+          class="empty-announcements"
+          data-en="New village announcements will appear here."
+          data-te="కొత్త గ్రామ ప్రకటనలు ఇక్కడ కనిపిస్తాయి.">
+
+          New village announcements will appear here.
+
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================================
+       FOOTER
+  ========================================== -->
+
+  <footer class="main-footer">
+
+    <div class="footer-contact">
+
+
+      <!-- Contact Number -->
+      <div class="footer-item">
+
+        <span class="footer-icon">☎</span>
+
+        <div>
+
+          <strong
+            data-en="Contact"
+            data-te="ఫోన్">
+            Contact
+          </strong>
+
+          <a href="tel:7509782579">
+            7509782579
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- Email -->
+      <div class="footer-item">
+
+        <span class="footer-icon">✉</span>
+
+        <div>
+
+          <strong
+            data-en="Email"
+            data-te="ఇమెయిల్">
+            Email
+          </strong>
+
+          <a href="mailto:pvmadmin6@gmail.com">
+            pvmadmin6@gmail.com
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- Office Address -->
+      <div class="footer-item">
+
+        <span class="footer-icon">📍</span>
+
+        <div>
+
+          <strong
+            data-en="Office Address"
+            data-te="కార్యాలయ చిరునామా">
+            Office Address
+          </strong>
+
+          <span
+            data-en="Polavaram Village, Tekkali Mandal, Srikakulam District, 532201"
+            data-te="పోలవరం గ్రామం, టెక్కలి మండలం, శ్రీకాకుళం జిల్లా, 532201">
+
+            Polavaram Village, Tekkali Mandal,
+            Srikakulam District, 532201
+
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Copyright and Occasion Admin -->
+    <div class="footer-bottom">
+
+      <div class="footer-copyright">
+
+        © <span id="footerYear"></span>
+
+        <span
+          data-en="Polavaram Village Panchayat. All Rights Reserved."
+          data-te="పోలవరం గ్రామ పంచాయతీ. సర్వ హక్కులు ప్రత్యేకించబడినవి.">
+
+          Polavaram Village Panchayat. All Rights Reserved.
+
+        </span>
+
+      </div>
+
+
+      <!-- Manage Occasions Button -->
+      <a
+        class="occasion-admin-link"
+        href="https://script.google.com/macros/s/AKfycbwkH4AB5XKEEDsazeE_OHp-QjDBlLtZyb7BLzyaczgx9t-6bQRs8_RohswbR-30e21n/exec?admin=1"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Manage occasion wishes">
+
+        <span aria-hidden="true">📅</span>
+        <span>Manage Occasions</span>
+
+      </a>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =========================================
+       JAVASCRIPT
+  ========================================== -->
+
+  <!-- Common Telugu / English Language System -->
+  <script src="js/site-language.js"></script>
+
+  <!-- Homepage Functionality -->
+  <script src="js/home.js"></script>
+
+  <!-- Live Latest Announcements -->
+  <script src="js/home-announcements.js"></script>
+
+  <!-- Scheduled Occasion Wishes -->
+  <script src="js/occasion-wishes.js"></script>
+
+</body>
+</html>

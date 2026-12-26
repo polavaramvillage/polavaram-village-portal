@@ -1,0 +1,1032 @@
+
+/* =========================================================
+   POLAVARAM VILLAGE PANCHAYAT
+   ABOUT OUR VILLAGE
+   RESPONSIVE DESKTOP + TABLET + MOBILE DESIGN
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #f5f5e9;
+    color: #203b26;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.about-village-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 12px 24px 35px;
+}
+
+/* =========================================================
+   TOP NAVIGATION
+========================================================= */
+
+.about-topbar {
+    width: 100%;
+    max-width: 1450px;
+    min-height: 44px;
+    margin: 0 auto 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.back-home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    flex-shrink: 0;
+
+    padding: 10px 20px;
+
+    background: linear-gradient(135deg, #07833b, #075b2b);
+    color: #ffffff !important;
+
+    text-decoration: none !important;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border: 1px solid #087638;
+    border-radius: 30px;
+
+    box-shadow: 0 3px 9px rgba(0, 70, 30, 0.16);
+
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.back-home-btn:hover {
+    background: #064b25;
+    transform: translateY(-2px);
+}
+
+.back-arrow {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.page-label {
+    color: #285a34;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   DESKTOP POSTER
+========================================================= */
+
+.about-village-poster-section {
+    display: block;
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-village-poster {
+    display: block;
+    width: 100%;
+    max-width: 1450px;
+    height: auto;
+    margin: 0 auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    border: none;
+    border-radius: 12px;
+
+    box-shadow: 0 7px 25px rgba(40, 70, 30, 0.13);
+}
+
+/* Mobile layout is hidden on desktop */
+.mobile-about-content {
+    display: none;
+}
+
+/* =========================================================
+   LARGE SCREENS
+========================================================= */
+
+@media (min-width: 1600px) {
+    .about-village-page {
+        padding-top: 16px;
+    }
+
+    .about-topbar,
+    .about-village-poster-section {
+        max-width: 1450px;
+    }
+}
+
+/* =========================================================
+   LAPTOP
+========================================================= */
+
+@media (max-width: 1200px) {
+    .about-village-page {
+        padding: 12px 20px 30px;
+    }
+
+    .about-topbar,
+    .about-village-poster-section {
+        max-width: 1100px;
+    }
+}
+
+/* =========================================================
+   TABLET + MOBILE
+   Hide the single poster and show readable HTML sections.
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .about-village-page {
+        padding: 10px 14px 24px;
+    }
+
+    .about-topbar {
+        min-height: 42px;
+        margin-bottom: 14px;
+    }
+
+    .back-home-btn {
+        padding: 9px 16px;
+        font-size: 13px;
+    }
+
+    .page-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .desktop-poster {
+        display: none !important;
+    }
+
+    .mobile-about-content {
+        display: flex;
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    /* HERO */
+
+    .mobile-hero {
+        position: relative;
+        min-height: 180px;
+        overflow: hidden;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 28px 16px;
+
+        text-align: center;
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(224, 246, 205, 0.96),
+                rgba(255, 249, 216, 0.96)
+            );
+
+        border: 1px solid #d9dfaa;
+        border-radius: 17px;
+    }
+
+    .mobile-hero::before {
+        content: "";
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        background: rgba(91, 157, 52, 0.13);
+        top: -145px;
+        left: -80px;
+    }
+
+    .mobile-hero::after {
+        content: "🌿";
+        position: absolute;
+        right: 15px;
+        bottom: 8px;
+        font-size: 45px;
+        opacity: 0.23;
+    }
+
+    .hero-sun {
+        position: absolute;
+        top: 17px;
+        right: 24px;
+        width: 36px;
+        height: 36px;
+        background: #ffd56a;
+        border-radius: 50%;
+        opacity: 0.75;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-eyebrow {
+        color: #37623a;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 7px;
+    }
+
+    .hero-content h1 {
+        color: #075b2b;
+        font-family: Georgia, serif;
+        font-size: clamp(27px, 5vw, 38px);
+        line-height: 1.15;
+        margin-bottom: 10px;
+    }
+
+    .hero-village-name {
+        display: inline-block;
+        padding: 7px 27px;
+        background: #087333;
+        color: #fff;
+        border: 1px solid #e3c86b;
+        border-radius: 30px;
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 4px;
+    }
+
+    .hero-tagline {
+        margin-top: 11px;
+        color: #35533a;
+        font-family: Georgia, serif;
+        font-size: 13px;
+        font-style: italic;
+    }
+
+    /* GENERAL CARDS */
+
+    .mobile-card {
+        width: 100%;
+        padding: 17px;
+        background: linear-gradient(145deg, #fffef5, #fff9e6);
+        border: 1px solid #e5ddb5;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(65, 83, 36, 0.07);
+    }
+
+    .section-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .section-icon {
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #087436;
+        color: #fff;
+        border-radius: 50%;
+        font-size: 18px;
+    }
+
+    .section-heading h2 {
+        color: #075b2b;
+        font-family: Georgia, serif;
+        font-size: 19px;
+        line-height: 1.25;
+    }
+
+    .mobile-card > p {
+        color: #405043;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .location-note {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 13px;
+        color: #37643c;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* PRESIDENT */
+
+    .president-card {
+        padding: 20px 14px;
+        text-align: center;
+
+        background: linear-gradient(125deg, #087532, #004d24);
+        border: 2px solid #d6b94f;
+        border-radius: 17px;
+
+        box-shadow: 0 5px 14px rgba(0, 65, 30, 0.14);
+    }
+
+    .president-label {
+        display: inline-block;
+        padding: 6px 22px;
+        margin-bottom: 9px;
+
+        background: linear-gradient(135deg, #ffe77c, #e6b735);
+        color: #443000;
+
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .president-card h2 {
+        color: #fff7d4;
+        font-family: Georgia, serif;
+        font-size: clamp(21px, 5vw, 27px);
+    }
+
+    .president-card p {
+        margin-top: 7px;
+        color: #e6f4e5;
+        font-size: 13px;
+    }
+
+    /* STATISTICS */
+
+    .statistics-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .stat-card {
+        min-width: 0;
+        padding: 14px 8px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        text-align: center;
+
+        background: linear-gradient(145deg, #087c37, #005126);
+        color: white;
+
+        border-radius: 13px;
+        box-shadow: 0 4px 9px rgba(0, 75, 30, 0.13);
+    }
+
+    .stat-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .stat-icon {
+        font-size: 22px;
+        margin-bottom: 5px;
+    }
+
+    .stat-card strong {
+        font-size: 21px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .stat-card span:not(.stat-icon) {
+        margin-top: 3px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .stat-card small {
+        margin-top: 3px;
+        color: #d9efda;
+        font-size: 10px;
+    }
+
+    /* SUB HEADINGS */
+
+    .sub-heading {
+        display: inline-block;
+        margin: 17px 0 11px;
+        padding: 7px 16px;
+
+        background: #ffed9b;
+        color: #5e4800;
+
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    /* CROPS */
+
+    .crop-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .crop-item {
+        min-width: 0;
+        padding: 13px 5px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+
+        background: #fff5d1;
+        border: 1px solid #f0e1a5;
+        border-radius: 12px;
+    }
+
+    .crop-item span {
+        font-size: 28px;
+        margin-bottom: 5px;
+    }
+
+    .crop-item strong {
+        color: #315d29;
+        font-size: 12px;
+    }
+
+    .crop-item small {
+        color: #77734e;
+        font-size: 10px;
+        margin-top: 3px;
+    }
+
+    /* WATER RESOURCES */
+
+    .resource-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .resource-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+    }
+
+    .resource-icon {
+        width: 37px;
+        height: 37px;
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: #e4f4df;
+        border-radius: 50%;
+        font-size: 20px;
+    }
+
+    .resource-item strong {
+        display: block;
+        color: #145b30;
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .resource-item p {
+        color: #4d594d;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* DEITIES */
+
+    .deity-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .deity-item {
+        padding: 15px 9px;
+        text-align: center;
+
+        background: #fff1d2;
+        border: 1px solid #e7d39a;
+        border-radius: 13px;
+    }
+
+    .deity-symbol {
+        font-size: 38px;
+        margin-bottom: 9px;
+    }
+
+    .deity-item h3 {
+        color: #8d1d1c;
+        font-family: Georgia, serif;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .deity-item p {
+        margin-top: 7px;
+        color: #675c48;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    /* FESTIVALS */
+
+    .festival-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 15px;
+    }
+
+    .festival-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+    }
+
+    .festival-symbol {
+        flex-shrink: 0;
+        font-size: 23px;
+    }
+
+    .festival-item h3 {
+        color: #a12c20;
+        font-size: 13px;
+        line-height: 1.4;
+        margin-bottom: 4px;
+    }
+
+    .festival-item p {
+        color: #515b4e;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* TEMPLES */
+
+    .temple-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .temple-item {
+        min-width: 0;
+        min-height: 105px;
+        padding: 12px 5px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+
+        text-align: center;
+        background: #fff3d6;
+        border: 1px solid #ead9a7;
+        border-radius: 12px;
+    }
+
+    .temple-item span {
+        font-size: 27px;
+    }
+
+    .temple-item strong {
+        color: #5d4321;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    /* EDUCATION AND FACILITIES */
+
+    .facility-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 11px 0;
+        border-bottom: 1px solid #e8e1c5;
+    }
+
+    .facility-item:last-child {
+        border-bottom: none;
+    }
+
+    .facility-icon {
+        flex-shrink: 0;
+        font-size: 25px;
+    }
+
+    .facility-item h3 {
+        color: #8c2d20;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .facility-item p {
+        color: #515b4e;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .facility-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        margin-top: 12px;
+    }
+
+    .facility-box {
+        min-height: 115px;
+        padding: 13px 8px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+
+        text-align: center;
+        background: #fff3d7;
+        border: 1px solid #ebddb3;
+        border-radius: 12px;
+    }
+
+    .facility-box span {
+        font-size: 26px;
+    }
+
+    .facility-box strong {
+        color: #355c34;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .facility-box small {
+        color: #766a4f;
+        font-size: 10px;
+    }
+
+    /* PEOPLE */
+
+    .profession-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 15px;
+    }
+
+    .profession-grid div {
+        min-height: 76px;
+        padding: 12px 7px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+
+        text-align: center;
+        background: #edf5df;
+        border: 1px solid #d9e6c9;
+        border-radius: 11px;
+
+        font-size: 23px;
+    }
+
+    .profession-grid strong {
+        color: #315b30;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .profession-note {
+        margin-top: 14px;
+        padding: 12px;
+        background: #f7f1db;
+        border-radius: 10px;
+        font-size: 12px !important;
+    }
+
+    /* DEVELOPMENT */
+
+    .development-card {
+        background: linear-gradient(145deg, #f4f9e9, #fffbea);
+    }
+
+    .vision-list {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        margin-top: 15px;
+        padding-left: 0;
+        list-style: none;
+    }
+
+    .vision-list li {
+        position: relative;
+        padding-left: 27px;
+        color: #36523a;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .vision-list li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 19px;
+        height: 19px;
+
+        background: #087637;
+        color: white;
+        border-radius: 50%;
+
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    /* FOOTER */
+
+    .mobile-about-footer {
+        padding: 24px 13px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+
+        text-align: center;
+
+        background: linear-gradient(135deg, #087a36, #004923);
+        color: #fff9d9;
+
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0, 70, 30, 0.13);
+    }
+
+    .mobile-about-footer p {
+        font-family: Georgia, serif;
+        font-size: 14px;
+        font-style: italic;
+    }
+
+    .mobile-about-footer strong {
+        font-family: Georgia, serif;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .footer-decoration {
+        margin-top: 7px;
+        color: #f4d56a;
+        font-size: 20px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE PHONES
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .about-village-page {
+        padding: 9px 10px 20px;
+    }
+
+    .about-topbar {
+        gap: 8px;
+        min-height: 39px;
+        margin-bottom: 11px;
+    }
+
+    .back-home-btn {
+        padding: 9px 14px;
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .back-arrow {
+        font-size: 16px;
+    }
+
+    .page-label {
+        max-width: 145px;
+        white-space: normal;
+        font-size: 8px;
+        letter-spacing: 0.7px;
+        line-height: 1.4;
+    }
+
+    .mobile-about-content {
+        gap: 11px;
+    }
+
+    .mobile-hero {
+        min-height: 165px;
+        padding: 23px 10px;
+        border-radius: 14px;
+    }
+
+    .hero-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.4px;
+    }
+
+    .hero-content h1 {
+        font-size: 29px;
+    }
+
+    .hero-village-name {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .hero-tagline {
+        max-width: 280px;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .mobile-card {
+        padding: 14px;
+        border-radius: 13px;
+    }
+
+    .section-heading {
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .section-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .mobile-card > p {
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .president-card {
+        padding: 17px 10px;
+        border-radius: 14px;
+    }
+
+    .president-card h2 {
+        font-size: 22px;
+    }
+
+    .stat-card {
+        padding: 12px 5px;
+    }
+
+    .stat-card strong {
+        font-size: 19px;
+    }
+
+    .stat-card span:not(.stat-icon) {
+        font-size: 11px;
+    }
+
+    .crop-item {
+        padding: 11px 3px;
+    }
+
+    .crop-item span {
+        font-size: 25px;
+    }
+
+    .crop-item strong {
+        font-size: 11px;
+    }
+
+    .temple-item {
+        min-height: 98px;
+        padding: 9px 3px;
+    }
+
+    .temple-item strong {
+        font-size: 10px;
+    }
+
+    .profession-grid {
+        gap: 7px;
+    }
+
+    .profession-grid div {
+        min-height: 72px;
+    }
+
+    .profession-grid strong {
+        font-size: 10px;
+    }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 350px) {
+
+    .about-village-page {
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+
+    .page-label {
+        max-width: 110px;
+        font-size: 7px;
+    }
+
+    .back-home-btn {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .section-heading h2 {
+        font-size: 15px;
+    }
+
+    .mobile-card {
+        padding: 12px;
+    }
+
+    .stat-card strong {
+        font-size: 17px;
+    }
+
+    .temple-item strong {
+        font-size: 9px;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .back-home-btn {
+        transition: none;
+    }
+}

@@ -1,0 +1,472 @@
+
+/* =========================================================
+   POLAVARAM VILLAGE BUDGET DASHBOARD
+   Isolated styles - does not modify existing homepage CSS
+========================================================= */
+
+.budget-dashboard {
+  width: 100%;
+  padding: 65px 24px;
+  background: linear-gradient(145deg, #f5faf6, #eef5ef);
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.budget-dashboard *,
+.budget-dashboard *::before,
+.budget-dashboard *::after {
+  box-sizing: border-box;
+}
+
+.budget-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+/* Heading */
+
+.budget-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.budget-heading-content {
+  max-width: 850px;
+}
+
+.budget-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #398354;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.budget-heading h2 {
+  margin: 0 0 12px;
+  color: #183d2b;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.budget-heading p {
+  margin: 0;
+  color: #64736a;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.budget-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  border-radius: 24px;
+  background: #e1efe4;
+  color: #277343;
+  font-size: 45px;
+  font-weight: 800;
+}
+
+/* Financial year */
+
+.budget-filter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid #e1eae2;
+  border-radius: 14px;
+}
+
+.budget-filter label {
+  color: #33483a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.budget-filter select {
+  min-width: 135px;
+  padding: 10px 14px;
+  border: 1px solid #cdddcf;
+  border-radius: 9px;
+  background: #f8fbf8;
+  color: #244b32;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Summary cards */
+
+.budget-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 45px;
+}
+
+.budget-summary-card {
+  min-width: 0;
+  padding: 23px 20px;
+  background: #ffffff;
+  border: 1px solid #e4ece5;
+  border-radius: 17px;
+  box-shadow: 0 5px 18px rgba(29, 66, 42, 0.045);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.budget-summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(29, 66, 42, 0.09);
+}
+
+.budget-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.budget-card-label {
+  color: #58685d;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.budget-card-icon {
+  font-size: 25px;
+}
+
+.budget-value {
+  display: block;
+  margin-bottom: 10px;
+  color: #254c34;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.budget-card-note {
+  color: #89948c;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Section headings */
+
+.budget-section-heading {
+  margin-bottom: 20px;
+}
+
+.budget-section-heading h3 {
+  margin: 0 0 7px;
+  color: #194c2e;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.budget-section-heading p {
+  margin: 0;
+  color: #78857c;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Expenditure categories */
+
+.budget-category-section {
+  margin-bottom: 45px;
+}
+
+.budget-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.budget-category-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 85px;
+  padding: 17px;
+  background: #ffffff;
+  border: 1px solid #e4ece5;
+  border-radius: 13px;
+  color: #344b3b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.budget-category-item:hover {
+  border-color: #8eb99a;
+  transform: translateY(-3px);
+}
+
+.category-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #edf6ef;
+  font-size: 21px;
+}
+
+/* Development works */
+
+.budget-works-section {
+  margin-bottom: 35px;
+}
+
+.budget-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 225px;
+  padding: 35px 25px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px dashed #cbdccf;
+  border-radius: 18px;
+}
+
+.budget-empty-icon {
+  display: block;
+  margin-bottom: 13px;
+  font-size: 39px;
+}
+
+.budget-empty-state h4 {
+  margin: 0 0 10px;
+  color: #294d35;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.budget-empty-state p {
+  max-width: 650px;
+  margin: 0;
+  color: #7b887e;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Official records */
+
+.budget-records-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e3ebe4;
+  border-radius: 16px;
+}
+
+.budget-records-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #edf5ef;
+  font-size: 25px;
+}
+
+.budget-records-content h3 {
+  margin: 0 0 8px;
+  color: #254a32;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.budget-records-content p {
+  margin: 0 0 13px;
+  color: #748178;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.budget-record-status {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 7px;
+  background: #fff6e6;
+  color: #98651d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Transparency note */
+
+.budget-transparency-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 15px 18px;
+  border-left: 3px solid #70a780;
+  border-radius: 8px;
+  background: #eaf3ec;
+  color: #526c59;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+
+  .budget-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .budget-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .budget-dashboard {
+    padding: 40px 15px;
+  }
+
+  .budget-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .budget-heading-icon {
+    width: 53px;
+    height: 53px;
+    border-radius: 15px;
+    font-size: 29px;
+  }
+
+  .budget-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .budget-heading h2 {
+    font-size: 24px;
+  }
+
+  .budget-heading p {
+    font-size: 14px;
+  }
+
+  .budget-filter {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+    padding: 15px;
+  }
+
+  .budget-filter select {
+    width: 100%;
+  }
+
+  .budget-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    margin-bottom: 35px;
+  }
+
+  .budget-summary-card {
+    padding: 19px;
+  }
+
+  .budget-card-top {
+    margin-bottom: 14px;
+  }
+
+  .budget-category-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .budget-category-item {
+    min-height: 68px;
+    padding: 14px;
+  }
+
+  .budget-section-heading h3 {
+    font-size: 21px;
+  }
+
+  .budget-empty-state {
+    min-height: 190px;
+    padding: 25px 17px;
+  }
+
+  .budget-empty-state h4 {
+    font-size: 16px;
+  }
+
+  .budget-empty-state p {
+    font-size: 13px;
+  }
+
+  .budget-records-panel {
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .budget-records-content h3 {
+    font-size: 16px;
+  }
+
+  .budget-transparency-note {
+    font-size: 12px;
+  }
+
+}
+
+/* Telugu font support */
+
+html[lang="te"] .budget-dashboard,
+html[lang="te"] .budget-dashboard * {
+  font-family: "Noto Sans Telugu", sans-serif;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .budget-dashboard *,
+  .budget-dashboard *::before,
+  .budget-dashboard *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+}

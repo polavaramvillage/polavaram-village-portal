@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075b25">
+  <meta name="description" content="Verified awards, recognitions and community achievements of Polavaram Village Panchayat.">
+  <title>Achievements & Awards | Polavaram Village Panchayat</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/achievements.css">
+
+  <style>
+    /* Dynamic published achievement records */
+    .published-records {
+      width: min(1200px, calc(100% - 32px));
+      margin: 32px auto;
+    }
+
+    .published-records-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .published-records-heading-copy {
+      min-width: 0;
+    }
+
+    .add-achievement-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 10px 17px;
+      border: 0;
+      border-radius: 999px;
+      background: #087747;
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 5px 14px rgba(8, 119, 71, .16);
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .add-achievement-button:hover {
+      background: #06643b;
+      transform: translateY(-1px);
+    }
+
+    .add-achievement-button:focus-visible {
+      outline: 3px solid rgba(8, 119, 71, .28);
+      outline-offset: 3px;
+    }
+
+    .published-records-heading h2 {
+      color: #174b29;
+      margin-bottom: 7px;
+    }
+
+    .published-records-heading p {
+      color: #657568;
+      line-height: 1.6;
+    }
+
+    .published-records-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 20px;
+    }
+
+    .published-record-card {
+      background: #fff;
+      border: 1px solid #e0eadf;
+      border-radius: 17px;
+      padding: 23px;
+      box-shadow: 0 7px 24px rgba(20, 65, 34, 0.07);
+      overflow-wrap: anywhere;
+    }
+
+    .published-record-card h3 {
+      color: #17552c;
+      font-size: 20px;
+      line-height: 1.4;
+      margin: 12px 0;
+    }
+
+    .published-record-category {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 30px;
+      background: #edf7ed;
+      color: #246b35;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .published-record-year {
+      display: inline-block;
+      color: #986c13;
+      font-weight: 700;
+      margin-left: 8px;
+    }
+
+    .published-record-card p {
+      color: #59675c;
+      line-height: 1.7;
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    .published-record-card img {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 15px 0;
+    }
+
+    .record-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .record-links a {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: #edf6ee;
+      color: #17552c;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .record-links a:hover {
+      background: #dceedd;
+    }
+
+    .records-message {
+      padding: 22px;
+      background: #f6faf5;
+      border: 1px solid #e0eadf;
+      border-radius: 14px;
+      color: #526354;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .category-status.has-records {
+      color: #23733a;
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .published-records {
+        width: calc(100% - 28px);
+        margin: 24px auto;
+      }
+
+      .published-record-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SHARED WEBSITE HEADER -->
+  <header class="main-header">
+    <div class="header-top">
+      <a href="home.html" class="village-brand" aria-label="Polavaram Village Panchayat Home">
+        <img src="assets/polavaram-logo.png" alt="Polavaram Village Panchayat" class="brand-logo">
+      </a>
+
+      <div class="header-devotional">
+        <span>జై పాసిపోలమ్మ తల్లి</span>
+      </div>
+
+      <div class="header-tools">
+        <a href="budget.html" class="header-budget-btn"
+           data-en="Polavaram Budget Section"
+           data-te="పోలవరం బడ్జెట్ విభాగం">Polavaram Budget Section</a>
+
+        <div class="language-control">
+          <span aria-hidden="true">🌐</span>
+          <select id="languageSelect" aria-label="Select language"
+                  data-aria-en="Select language"
+                  data-aria-te="భాషను ఎంచుకోండి">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="president-profile">
+        <img src="assets/panchayat-president.jpeg"
+             alt="Village Panchayat President"
+             class="president-photo">
+      </div>
+    </div>
+
+    <nav class="main-navigation" aria-label="Main navigation">
+      <a href="home.html" class="nav-item"><span class="nav-icon">⌂</span><span data-en="Home" data-te="హోమ్">Home</span></a>
+      <a href="about-village.html" class="nav-item"><span class="nav-icon">ⓘ</span><span data-en="About Our Village" data-te="మన గ్రామం గురించి">About Our Village</span></a>
+      <a href="gallery.html" class="nav-item"><span class="nav-icon">▧</span><span data-en="Gallery" data-te="గ్యాలరీ">Gallery</span></a>
+      <a href="achievements.html" class="nav-item active" aria-current="page"><span class="nav-icon">🏆</span><span data-en="Achievements & Awards" data-te="విజయాలు మరియు పురస్కారాలు">Achievements & Awards</span></a>
+      <a href="village-development.html" class="nav-item"><span class="nav-icon">📈</span><span data-en="Village Development" data-te="గ్రామ అభివృద్ధి">Village Development</span></a>
+      <a href="news.html" class="nav-item"><span class="nav-icon">📢</span><span data-en="News & Announcements" data-te="వార్తలు మరియు ప్రకటనలు">News & Announcements</span></a>
+      <a href="village-map.html" class="nav-item"><span class="nav-icon">🗺️</span><span data-en="Village Map" data-te="గ్రామ పటం">Village Map</span></a>
+      <a href="grievance.html" class="nav-item"><span class="nav-icon">📋</span><span data-en="Grievance / Complaint" data-te="ఫిర్యాదు">Grievance / Complaint</span></a>
+      <a href="contact.html" class="nav-item"><span class="nav-icon">👥</span><span data-en="Point of Contact" data-te="సంప్రదింపు వివరాలు">Point of Contact</span></a>
+    </nav>
+  </header>
+
+  <main class="achievements-page">
+
+    <section class="achievements-hero" aria-labelledby="achievementsTitle">
+      <div class="achievements-hero-copy">
+        <span class="achievements-eyebrow"
+              data-en="POLAVARAM VILLAGE PANCHAYAT"
+              data-te="పోలవరం గ్రామ పంచాయతీ">POLAVARAM VILLAGE PANCHAYAT</span>
+
+        <h1 id="achievementsTitle"
+            data-en="Achievements & Awards"
+            data-te="విజయాలు మరియు పురస్కారాలు">Achievements & Awards</h1>
+
+        <p data-en="Recognising progress, public service and the people who contribute to our village."
+           data-te="మన గ్రామ అభివృద్ధికి, ప్రజాసేవకు మరియు సహకరించే ప్రజలకు గుర్తింపు.">
+          Recognising progress, public service and the people who contribute to our village.
+        </p>
+      </div>
+
+      <div class="achievements-hero-art" aria-hidden="true">
+        <span>🏆</span><i></i><b></b>
+      </div>
+    </section>
+
+    <section class="achievement-intro" aria-label="About this section">
+      <div class="intro-icon" aria-hidden="true">✦</div>
+      <div>
+        <h2 data-en="Celebrating verified achievements"
+            data-te="ధృవీకరించిన విజయాలను గౌరవిద్దాం">Celebrating verified achievements</h2>
+        <p data-en="This section is dedicated to documented awards, official recognition and meaningful contributions by the Panchayat and village community."
+           data-te="పంచాయతీ మరియు గ్రామ సమాజం సాధించిన ధృవీకరించిన పురస్కారాలు, అధికారిక గుర్తింపులు మరియు సేవలను ఈ విభాగంలో ప్రదర్శిస్తాము.">
+          This section is dedicated to documented awards, official recognition and meaningful contributions by the Panchayat and village community.
+        </p>
+      </div>
+    </section>
+
+    <section class="achievement-section" aria-labelledby="categoryTitle">
+      <div class="section-heading">
+        <div class="section-heading-copy">
+          <span class="section-kicker" data-en="EXPLORE RECOGNITION" data-te="గుర్తింపులను చూడండి">EXPLORE RECOGNITION</span>
+          <h2 id="categoryTitle" data-en="Achievement Categories" data-te="విజయాల విభాగాలు">Achievement Categories</h2>
+        </div>
+
+        <div class="achievement-heading-actions">
+        <!-- Admin route: Apps Script must enforce President/Admin authorization. -->
+        <a
+          id="addAchievementButton"
+          class="add-achievement-button"
+          href="https://script.google.com/macros/s/AKfycbwb_C-LXtEyeg9lME0YCAlX_qoTCY2ev3wNirf4HuxoayDnvOZ6Fjlwd2rYG2WqQLGPog/exec?page=admin"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open the administrator dashboard to add an achievement">
+          <span aria-hidden="true">＋</span>
+          <span data-en="Add Achievement" data-te="విజయాన్ని జోడించండి">Add Achievement</span>
+        </a>
+          <p data-en="Select a category to explore the records."
+             data-te="రికార్డులను చూడటానికి ఒక విభాగాన్ని ఎంచుకోండి.">
+            Select a category to explore the records.
+          </p>
+        </div>
+      </div>
+
+      <div class="achievement-grid">
+
+        <article class="achievement-category-card">
+          <div class="category-icon gold">🏆</div>
+          <div class="category-number">01</div>
+          <h3 data-en="Panchayat Awards" data-te="పంచాయతీ పురస్కారాలు">Panchayat Awards</h3>
+          <p data-en="Awards and honours formally received by the Village Panchayat."
+             data-te="గ్రామ పంచాయతీ అధికారికంగా పొందిన పురస్కారాలు మరియు గౌరవాలు.">Awards and honours formally received by the Village Panchayat.</p>
+          <span class="category-status">Records to be added</span>
+        </article>
+
+        <article class="achievement-category-card">
+          <div class="category-icon green">🏛️</div>
+          <div class="category-number">02</div>
+          <h3 data-en="Government Recognition" data-te="ప్రభుత్వ గుర్తింపు">Government Recognition</h3>
+          <p data-en="Verified recognition, certificates and commendations from government authorities."
+             data-te="ప్రభుత్వ అధికారుల నుండి పొందిన ధృవీకరించిన గుర్తింపులు, ధృవపత్రాలు మరియు ప్రశంసలు.">Verified recognition, certificates and commendations from government authorities.</p>
+          <span class="category-status">Records to be added</span>
+        </article>
+
+        <article class="achievement-category-card">
+          <div class="category-icon leaf">🌱</div>
+          <div class="category-number">03</div>
+          <h3 data-en="Clean & Green Village" data-te="శుభ్రమైన మరియు పచ్చని గ్రామం">Clean & Green Village</h3>
+          <p data-en="Documented cleanliness, sanitation, plantation and environmental initiatives."
+             data-te="పరిశుభ్రత, పారిశుధ్యం, మొక్కల పెంపకం మరియు పర్యావరణ కార్యక్రమాల వివరాలు.">Documented cleanliness, sanitation, plantation and environmental initiatives.</p>
+          <span class="category-status">Records to be added</span>
+        </article>
+
+        <article class="achievement-category-card">
+          <div class="category-icon blue">🏗️</div>
+          <div class="category-number">04</div>
+          <h3 data-en="Development Achievements" data-te="అభివృద్ధి విజయాలు">Development Achievements</h3>
+          <p data-en="Completed development milestones supported by reliable records and evidence."
+             data-te="నమ్మకమైన రికార్డులు మరియు ఆధారాలతో నిర్ధారించిన అభివృద్ధి మైలురాళ్లు.">Completed development milestones supported by reliable records and evidence.</p>
+          <span class="category-status">Records to be added</span>
+        </article>
+
+        <article class="achievement-category-card">
+          <div class="category-icon rose">🤝</div>
+          <div class="category-number">05</div>
+          <h3 data-en="Community Service" data-te="సామాజిక సేవ">Community Service</h3>
+          <p data-en="Community initiatives, volunteer service and public welfare contributions."
+             data-te="సామాజిక కార్యక్రమాలు, స్వచ్ఛంద సేవ మరియు ప్రజా సంక్షేమానికి చేసిన కృషి.">Community initiatives, volunteer service and public welfare contributions.</p>
+          <span class="category-status">Records to be added</span>
+        </article>
+
+        <article class="achievement-category-card">
+          <div class="category-icon violet">🌟</div>
+          <div class="category-number">06</div>
+          <h3 data-en="Notable Contributions" data-te="ప్రత్యేక సేవలు">Notable Contributions</h3>
+          <p data-en="Notable contributions by residents, groups and organisations to village life."
+             data-te="గ్రామ అభివృద్ధి మరియు సంక్షేమానికి నివాసితులు, సంఘాలు మరియు సంస్థలు చేసిన విశేష సేవలు.">Notable contributions by residents, groups and organisations to village life.</p>
+          <span class="category-status">Records to be added</span>
+        </article>
+
+        <article class="achievement-category-card">
+          <div class="category-icon sports">🏅</div>
+          <div class="category-number">07</div>
+          <h3 data-en="Sports & National Achievements" data-te="క్రీడలు మరియు జాతీయ స్థాయి విజయాలు">Sports & National Achievements</h3>
+          <p data-en="National and state-level sports awards, medals, championships and recognition received by students and sportspersons from Polavaram."
+             data-te="పోలవరం గ్రామానికి చెందిన విద్యార్థులు మరియు క్రీడాకారులు సాధించిన జాతీయ, రాష్ట్ర స్థాయి క్రీడా పురస్కారాలు, పతకాలు, ఛాంపియన్‌షిప్‌లు మరియు గుర్తింపులు.">National and state-level sports awards, medals, championships and recognition received by students and sportspersons from Polavaram.</p>
+          <span class="category-status">Records to be added</span>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- LIVE PUBLISHED RECORDS -->
+    <section class="published-records" aria-live="polite">
+      <div class="published-records-heading">
+        <div class="published-records-heading-copy">
+          <h2>Published Achievements</h2>
+          <p>Official achievements approved and published by the Panchayat administration.</p>
+        </div>
+      </div>
+
+      <div id="achievementRecords">
+        <div class="records-message">Loading published achievements...</div>
+      </div>
+    </section>
+
+    <section class="verification-note">
+      <span aria-hidden="true">ℹ️</span>
+      <p data-en="Official information notice: Only genuine, verifiable awards and achievements will be published. Supporting certificates or official references may be provided wherever available."
+         data-te="అధికారిక సమాచారం: నిజమైన మరియు ధృవీకరించగల పురస్కారాలు, విజయాలు మాత్రమే ప్రచురించబడతాయి. అందుబాటులో ఉన్నచోట సంబంధిత ధృవపత్రాలు లేదా అధికారిక ఆధారాలు అందించబడతాయి.">
+        Official information notice: Only genuine, verifiable awards and achievements will be published. Supporting certificates or official references may be provided wherever available.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- SHARED WEBSITE FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-contact">
+      <div class="footer-item">
+        <span class="footer-icon">☎</span>
+        <div>
+          <strong data-en="Contact" data-te="ఫోన్">Contact</strong>
+          <a href="tel:7509782579">7509782579</a>
+        </div>
+      </div>
+
+      <div class="footer-item">
+        <span class="footer-icon">✉</span>
+        <div>
+          <strong data-en="Email" data-te="ఇమెయిల్">Email</strong>
+          <a href="mailto:pvmadmin6@gmail.com">pvmadmin6@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="footer-item">
+        <span class="footer-icon">📍</span>
+        <div>
+          <strong data-en="Office Address" data-te="కార్యాలయ చిరునామా">Office Address</strong>
+          <span data-en="Polavaram Village, Tekkali Mandal, Srikakulam District, 532201"
+                data-te="పోలవరం గ్రామం, టెక్కలి మండలం, శ్రీకాకుళం జిల్లా, 532201">
+            Polavaram Village, Tekkali Mandal, Srikakulam District, 532201
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="footerYear"></span>
+      <span data-en="Polavaram Village Panchayat. All Rights Reserved."
+            data-te="పోలవరం గ్రామ పంచాయతీ. సర్వ హక్కులు ప్రత్యేకించబడినవి.">
+        Polavaram Village Panchayat. All Rights Reserved.
+      </span>
+    </div>
+  </footer>
+
+  <script src="js/site-language.js"></script>
+
+  <script>
+    /* =====================================================
+       POLAVARAM ACHIEVEMENTS — PUBLIC API INTEGRATION
+    ===================================================== */
+    
+    const ACHIEVEMENTS_API =
+   "https://script.google.com/macros/s/AKfycbwb_C-LXtEyeg9lME0YCAlX_qoTCY2ev3wNirf4HuxoayDnvOZ6Fjlwd2rYG2WqQLGPog/exec";
+
+
+    const recordsContainer = document.getElementById("achievementRecords");
+
+    function safeText(value) {
+      return String(value || "").trim();
+    }
+
+    function safeUrl(value) {
+      try {
+        const url = new URL(value);
+        if (url.protocol === "https:" || url.protocol === "http:") {
+          return url.href;
+        }
+      } catch (error) {
+        // Ignore invalid URLs.
+      }
+      return "";
+    }
+
+    function createRecordElement(record) {
+      const card = document.createElement("article");
+      card.className = "published-record-card";
+
+      const category = document.createElement("span");
+      category.className = "published-record-category";
+      category.textContent = safeText(record.category) || "Achievement";
+      card.appendChild(category);
+
+      if (safeText(record.year)) {
+        const year = document.createElement("span");
+        year.className = "published-record-year";
+        year.textContent = record.year;
+        card.appendChild(year);
+      }
+
+      const heading = document.createElement("h3");
+      heading.textContent = safeText(record.achievement) || "Achievement";
+      card.appendChild(heading);
+
+      if (safeText(record.personName)) {
+        const recipient = document.createElement("p");
+        recipient.textContent = "Recipient: " + record.personName;
+        card.appendChild(recipient);
+      }
+
+      if (safeText(record.school)) {
+        const school = document.createElement("p");
+        school.textContent = "Organisation / School: " + record.school;
+        card.appendChild(school);
+      }
+
+      if (safeText(record.competitionLevel)) {
+        const level = document.createElement("p");
+        level.textContent = "Level: " + record.competitionLevel;
+        card.appendChild(level);
+      }
+
+      if (safeText(record.sportOrEvent)) {
+        const event = document.createElement("p");
+        event.textContent = "Event: " + record.sportOrEvent;
+        card.appendChild(event);
+      }
+
+      if (safeText(record.issuingAuthority)) {
+        const authority = document.createElement("p");
+        authority.textContent = "Issued by: " + record.issuingAuthority;
+        card.appendChild(authority);
+      }
+
+      if (safeText(record.description)) {
+        const description = document.createElement("p");
+        description.textContent = safeText(record.description);
+        card.appendChild(description);
+      }
+
+      const photoUrl = safeUrl(record.photoUrl);
+
+      if (photoUrl) {
+        const image = document.createElement("img");
+        image.src = photoUrl;
+        image.alt = safeText(record.achievement) || "Achievement photograph";
+        image.loading = "lazy";
+        card.appendChild(image);
+      }
+
+      const certificateUrl = safeUrl(record.certificateUrl);
+
+      if (certificateUrl) {
+        const links = document.createElement("div");
+        links.className = "record-links";
+
+        const certificate = document.createElement("a");
+        certificate.href = certificateUrl;
+        certificate.target = "_blank";
+        certificate.rel = "noopener noreferrer";
+        certificate.textContent = "View Certificate";
+
+        links.appendChild(certificate);
+        card.appendChild(links);
+      }
+
+      return card;
+    }
+
+    function updateCategoryStatuses(records) {
+      const cards = document.querySelectorAll(".achievement-category-card");
+
+      cards.forEach(function(card) {
+        const heading = card.querySelector("h3");
+        const status = card.querySelector(".category-status");
+
+        if (!heading || !status) return;
+
+        const categoryName = heading.textContent.trim();
+
+        const count = records.filter(function(record) {
+          return safeText(record.category).toLowerCase() ===
+                 categoryName.toLowerCase();
+        }).length;
+
+        if (count > 0) {
+          status.textContent = count + (count === 1
+            ? " published record"
+            : " published records");
+
+          status.classList.add("has-records");
+        } else {
+          status.textContent = "Records to be added";
+          status.classList.remove("has-records");
+        }
+      });
+    }
+
+    function renderAchievements(records) {
+      recordsContainer.innerHTML = "";
+
+      if (!records.length) {
+        const empty = document.createElement("div");
+        empty.className = "records-message";
+        empty.textContent =
+          "No published achievements are available at the moment.";
+        recordsContainer.appendChild(empty);
+        updateCategoryStatuses([]);
+        return;
+      }
+
+      const grid = document.createElement("div");
+      grid.className = "published-records-grid";
+
+      records.forEach(function(record) {
+        grid.appendChild(createRecordElement(record));
+      });
+
+      recordsContainer.appendChild(grid);
+      updateCategoryStatuses(records);
+    }
+
+    function loadPublishedAchievements() {
+      const callbackName =
+        "polavaramAchievementsCallback_" + Date.now();
+
+      let script = document.createElement("script");
+      let completed = false;
+
+      function cleanup() {
+        if (script && script.parentNode) {
+          script.parentNode.removeChild(script);
+        }
+
+        try {
+          delete window[callbackName];
+        } catch (error) {
+          window[callbackName] = undefined;
+        }
+      }
+
+      const timeout = setTimeout(function() {
+        if (completed) return;
+
+        completed = true;
+        cleanup();
+
+        recordsContainer.innerHTML =
+          '<div class="records-message">Unable to load achievements right now. Please try again later.</div>';
+      }, 15000);
+
+      window[callbackName] = function(response) {
+        if (completed) return;
+
+        completed = true;
+        clearTimeout(timeout);
+        cleanup();
+
+        if (!response || response.success !== true ||
+            !Array.isArray(response.achievements)) {
+          recordsContainer.innerHTML =
+            '<div class="records-message">The achievements service returned an invalid response.</div>';
+          return;
+        }
+
+        const publishedRecords = response.achievements.filter(function(record) {
+          return safeText(record.status).toUpperCase() === "PUBLISHED";
+        });
+
+        renderAchievements(publishedRecords);
+      };
+
+      script.onerror = function() {
+        if (completed) return;
+
+        completed = true;
+        clearTimeout(timeout);
+        cleanup();
+
+        recordsContainer.innerHTML =
+          '<div class="records-message">Could not connect to the achievements service. Please try again later.</div>';
+      };
+
+      script.src = ACHIEVEMENTS_API +
+        "?action=public&callback=" + encodeURIComponent(callbackName);
+
+      document.body.appendChild(script);
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const footerYear = document.getElementById("footerYear");
+
+      if (footerYear) {
+        footerYear.textContent = new Date().getFullYear();
+      }
+
+      loadPublishedAchievements();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1202 @@
+
+/****************************************************
+ * POLAVARAM VILLAGE GRIEVANCE MANAGEMENT SYSTEM
+ * COMPLETE UPDATED BACKEND
+ *
+ * Includes:
+ * 1. Citizen complaint submission
+ * 2. Mandatory contact number
+ * 3. Photo upload to Google Drive
+ * 4. President Admin Dashboard
+ * 5. Ward-wise Dashboard
+ * 6. Complaint Search
+ * 7. Complaint Status and Admin Remarks
+ * 8. Automatic Ward Member Assignment
+ * 9. Apps Script HTML Service submission bridge
+ *
+ * Existing dependencies:
+ * - AdminAccess.gs
+ * - WardMemberService.gs
+ * - WardMemberAutoAssignment.gs
+ ****************************************************/
+
+
+/* ==================================================
+   CONFIGURATION
+================================================== */
+
+const CONFIG = {
+  SPREADSHEET_ID: "1eM-tgtIHILsmJCk9jE-l5tU3Ukbvxj6-hFUPCxfGG8U",
+  SHEET_NAME: "Grievances",
+  PHOTO_FOLDER_NAME: "Polavaram Grievance Photos"
+};
+
+// Retained for compatibility with existing Ward Member files.
+const SPREADSHEET_ID =
+  "1eM-tgtIHILsmJCk9jE-l5tU3Ukbvxj6-hFUPCxfGG8U";
+
+const SHEET_NAME = "Grievances";
+const PHOTO_FOLDER_NAME = "Village Grievance Photos";
+
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+
+
+/* ==================================================
+   GRIEVANCE SHEET HEADERS
+   Exact order: A to N
+================================================== */
+
+const HEADERS = [
+  "Complaint ID",
+  "Submitted Date",
+  "Request Type",
+  "Name",
+  "Phone Number",
+  "Ward Number",
+  "Problem Category",
+  "Exact Location",
+  "Problem Description",
+  "Photo URL",
+  "Development Suggestions",
+  "Status",
+  "Admin Remarks",
+  "Last Updated"
+];
+
+
+/* ==================================================
+   WEB APP ROUTING
+================================================== */
+
+function doGet(e) {
+
+  const page = e && e.parameter
+    ? String(e.parameter.page || "")
+    : "";
+
+  // PRESIDENT IDENTITY TEST
+  if (page === "presidenttest") {
+
+    try {
+      verifyAdminAccess();
+
+      return jsonResponse({
+        success: true,
+        message: "President authorization successful."
+      });
+
+    } catch (error) {
+
+      return jsonResponse({
+        success: false,
+        message: error.message || "President authorization failed."
+      });
+    }
+  }
+
+  // WARD MEMBER ACCOUNT SETUP
+  if (page === "wardmembersetup") {
+
+    try {
+      verifyAdminAccess();
+
+      return HtmlService
+        .createHtmlOutputFromFile("WardMemberSetup")
+        .setTitle("Ward Member Account Setup");
+
+    } catch (error) {
+
+      return HtmlService.createHtmlOutput(
+        "<h2>Access Denied</h2>" +
+        "<p>President authorization is required.</p>"
+      );
+    }
+  }
+
+  // WARD MEMBER LOGIN AND DASHBOARD
+  if (page === "wardmember") {
+
+    return HtmlService
+      .createHtmlOutputFromFile("WardMember")
+      .setTitle("Polavaram Ward Member Portal");
+  }
+
+  // PRESIDENT ADMIN DASHBOARD
+  if (page === "admin") {
+
+    try {
+      verifyAdminAccess();
+
+      return HtmlService
+        .createHtmlOutputFromFile("Admin")
+        .setTitle("Polavaram Village - President Admin Dashboard");
+
+    } catch (error) {
+
+      return HtmlService.createHtmlOutput(
+        "<h2>President Dashboard Error</h2><pre>" +
+        escapeHtml_(error.message || error) +
+        "</pre>"
+      );
+    }
+  }
+
+  // CITIZEN COMPLAINT REGISTRATION
+  if (page === "complaint") {
+
+    return HtmlService
+      .createHtmlOutputFromFile("complaint")
+      .setTitle("Polavaram Village - Complaint Registration");
+  }
+
+  // DEFAULT RESPONSE
+  return HtmlService.createHtmlOutput(
+    "<h2>Polavaram Village Grievance Management System</h2>" +
+    "<p>Backend is running successfully.</p>"
+  );
+}
+
+
+/* ==================================================
+   CITIZEN SUBMISSION BRIDGE
+   Called by google.script.run from complaint.html
+================================================== */
+
+function submitComplaint(payload) {
+
+  if (!payload || typeof payload !== "object") {
+    throw new Error("Invalid complaint submission.");
+  }
+
+  // Reuse the existing doPost submission process.
+  const response = doPost({
+    parameter: {
+      payload: JSON.stringify(payload)
+    }
+  });
+
+  const result = JSON.parse(response.getContent());
+
+  if (!result.success) {
+    throw new Error(
+      result.message || "Complaint submission failed."
+    );
+  }
+
+  return result;
+}
+
+
+/* ==================================================
+   CITIZEN SUBMISSION
+================================================== */
+
+function doPost(e) {
+
+  let uploadedFile = null;
+  let submissionSaved = false;
+
+  try {
+
+    // READ PAYLOAD
+    if (!e || !e.parameter || !e.parameter.payload) {
+      throw new Error("Submission payload is missing.");
+    }
+
+    const data = JSON.parse(e.parameter.payload);
+
+    const requestType = String(data.requestType || "").trim();
+    const name = String(data.name || "").trim();
+    const phone = String(data.phone || "").trim();
+    const ward = String(data.ward || "").trim();
+    const category = String(data.category || "").trim();
+    const description = String(data.description || "").trim();
+    const location = String(data.location || "").trim();
+    const suggestions = String(data.suggestions || "").trim();
+    const photoData = String(data.photoData || "");
+
+    // VALIDATE REQUEST TYPE
+    if (!["Complaint", "Suggestion"].includes(requestType)) {
+      throw new Error("Please select a valid request type.");
+    }
+
+    // VALIDATE REQUIRED FIELDS
+    if (!name || !phone || !ward || !category ||
+        !description || !location) {
+      throw new Error("One or more required form fields are missing.");
+    }
+
+    // CONTACT NUMBER VALIDATION
+    if (!/^[0-9]{10}$/.test(phone)) {
+      throw new Error("Contact number must contain exactly 10 digits.");
+    }
+
+    // WARD VALIDATION
+    if (!/^([1-9]|10)$/.test(ward)) {
+      throw new Error("Please select a valid ward number.");
+    }
+
+    // PHOTO VALIDATION
+    if (!photoData) {
+      throw new Error("A problem photo is mandatory.");
+    }
+
+    const photo = decodeAndValidatePhoto_(
+      photoData,
+      data.photoMimeType || ""
+    );
+
+    // CREATE DRIVE PHOTO
+    const folder = getOrCreatePhotoFolder_();
+
+    const safeFileName = String(
+      data.photoName || "Grievance_Photo"
+    )
+      .replace(/[^\w.-]/g, "_")
+      .substring(0, 80);
+
+    const extension =
+      photo.mimeType === "image/png" ? ".png" :
+      photo.mimeType === "image/webp" ? ".webp" :
+      ".jpg";
+
+    const blob = Utilities.newBlob(
+      photo.bytes,
+      photo.mimeType,
+      safeFileName + extension
+    );
+
+    uploadedFile = folder.createFile(blob);
+
+    // OPEN SPREADSHEET
+    const spreadsheet = SpreadsheetApp.openById(
+      SPREADSHEET_ID
+    );
+
+    const sheet = spreadsheet.getSheetByName(SHEET_NAME);
+
+    if (!sheet) {
+      throw new Error(
+        "Sheet named '" + SHEET_NAME + "' was not found."
+      );
+    }
+
+    ensureHeaders_(sheet);
+
+    const headerMap = getHeaderMap_(sheet);
+
+    // PREPARE SUBMISSION DATA
+    const now = new Date();
+
+    const complaintId =
+      "GRV-" + Utilities.getUuid().substring(0, 8).toUpperCase();
+
+    const values = {
+
+      "Complaint ID": complaintId,
+
+      "Submitted Date": now,
+
+      "Request Type": requestType,
+
+      "Name": safeCell_(name),
+
+      "Phone Number": safeCell_(phone),
+
+      "Ward Number": safeCell_(ward),
+
+      "Problem Category": safeCell_(category),
+
+      "Exact Location": safeCell_(location),
+
+      "Problem Description": safeCell_(description),
+
+      "Photo URL": uploadedFile.getUrl(),
+
+      "Development Suggestions": safeCell_(suggestions),
+
+      "Status": "Pending",
+
+      "Admin Remarks": "",
+
+      "Last Updated": now
+    };
+
+    // CREATE ROW USING HEADER NAMES
+    const row = HEADERS.map(function(header) {
+      return values[header] !== undefined
+        ? values[header]
+        : "";
+    });
+
+    // SAVE COMPLAINT
+    const lock = LockService.getScriptLock();
+
+    lock.waitLock(15000);
+
+    try {
+
+      sheet.appendRow(row);
+      SpreadsheetApp.flush();
+
+      submissionSaved = true;
+
+    } finally {
+      lock.releaseLock();
+    }
+
+    // AUTOMATIC WARD MEMBER ASSIGNMENT
+    let assignmentResult = {
+      success: false,
+      assigned: false,
+      message: "Not applicable."
+    };
+
+    if (requestType === "Complaint") {
+
+      try {
+
+        assignmentResult = autoAssignComplaintToWardMember_(
+          complaintId,
+          ward
+        );
+
+      } catch (assignmentError) {
+
+        console.error(
+          "Automatic assignment failed: " +
+          (assignmentError.message || assignmentError)
+        );
+
+        assignmentResult = {
+          success: false,
+          assigned: false,
+          message: "Complaint saved. Assignment needs attention."
+        };
+      }
+    }
+
+    // SUCCESS RESPONSE
+    return jsonResponse({
+      success: true,
+      message: "Grievance submitted successfully.",
+      complaintId: complaintId,
+      photoUrl: uploadedFile.getUrl(),
+      assignment: assignmentResult
+    });
+
+  } catch (error) {
+
+    // DELETE PHOTO ONLY IF COMPLAINT WAS NOT SAVED
+    if (uploadedFile && !submissionSaved) {
+
+      try {
+        uploadedFile.setTrashed(true);
+      } catch (ignored) {
+        console.error("Photo cleanup failed.");
+      }
+    }
+
+    console.error(
+      "Grievance submission error: " +
+      (error.message || error)
+    );
+
+    return jsonResponse({
+      success: false,
+      message: error.message || String(error)
+    });
+  }
+}
+
+
+/* ==================================================
+   SPREADSHEET HEADER MANAGEMENT
+================================================== */
+
+function ensureHeaders_(sheet) {
+
+  if (
+    sheet.getLastRow() === 0 ||
+    sheet.getLastColumn() === 0
+  ) {
+
+    sheet.getRange(
+      1,
+      1,
+      1,
+      HEADERS.length
+    ).setValues([HEADERS]);
+
+    sheet.setFrozenRows(1);
+
+    return;
+  }
+
+  const lastColumn = sheet.getLastColumn();
+
+  const existing = sheet
+    .getRange(1, 1, 1, lastColumn)
+    .getDisplayValues()[0]
+    .map(function(header) {
+      return String(header || "").trim();
+    });
+
+  // Append missing headers without moving existing data.
+  HEADERS.forEach(function(header) {
+
+    if (existing.indexOf(header) === -1) {
+
+      const nextColumn = sheet.getLastColumn() + 1;
+
+      sheet.getRange(1, nextColumn).setValue(header);
+
+      existing.push(header);
+    }
+  });
+
+  sheet.setFrozenRows(1);
+}
+
+
+/* ==================================================
+   HEADER NAME TO COLUMN NUMBER
+================================================== */
+
+function getHeaderMap_(sheet) {
+
+  const lastColumn = sheet.getLastColumn();
+
+  if (lastColumn < 1) {
+    throw new Error("Grievances sheet headers are missing.");
+  }
+
+  const headers = sheet
+    .getRange(1, 1, 1, lastColumn)
+    .getDisplayValues()[0];
+
+  const map = {};
+
+  headers.forEach(function(header, index) {
+
+    const name = String(header || "").trim();
+
+    if (name) {
+      map[name] = index + 1;
+    }
+  });
+
+  HEADERS.forEach(function(header) {
+
+    if (!map[header]) {
+      throw new Error(
+        "Required sheet column is missing: " + header
+      );
+    }
+  });
+
+  return map;
+}
+
+
+/* ==================================================
+   GET SPREADSHEET AND VALIDATE SHEET
+================================================== */
+
+function getGrievanceSheet_() {
+
+  const spreadsheet = SpreadsheetApp.openById(
+    CONFIG.SPREADSHEET_ID
+  );
+
+  const sheet = spreadsheet.getSheetByName(
+    CONFIG.SHEET_NAME
+  );
+
+  if (!sheet) {
+    throw new Error("Grievances sheet not found.");
+  }
+
+  ensureHeaders_(sheet);
+
+  return sheet;
+}
+
+
+/* ==================================================
+   DATE FORMATTING
+================================================== */
+
+function formatDate_(value) {
+
+  if (!value) {
+    return "";
+  }
+
+  if (value instanceof Date && !isNaN(value.getTime())) {
+
+    return Utilities.formatDate(
+      value,
+      Session.getScriptTimeZone(),
+      "dd-MM-yyyy HH:mm:ss"
+    );
+  }
+
+  return String(value);
+}
+
+
+/* ==================================================
+   STATUS NORMALIZATION
+================================================== */
+
+function normalizeStatus_(value) {
+
+  const status = String(value || "").trim().toLowerCase();
+
+  if (status === "pending" || status === "submitted") {
+    return "Pending";
+  }
+
+  if (status === "under review" || status === "under_review") {
+    return "Under Review";
+  }
+
+  if (status === "in progress" || status === "in_progress") {
+    return "In Progress";
+  }
+
+  if (status === "resolved" || status === "closed") {
+    return "Resolved";
+  }
+
+  return String(value || "").trim();
+}
+
+
+/* ==================================================
+   PRESIDENT ADMIN DASHBOARD
+================================================== */
+
+function getAdminDashboardData() {
+
+  verifyAdminAccess();
+
+  const sheet = getGrievanceSheet_();
+
+  const lastRow = sheet.getLastRow();
+
+  const result = {
+    total: 0,
+    today: 0,
+    pending: 0,
+    underReview: 0,
+    inProgress: 0,
+    resolved: 0,
+    recentComplaints: []
+  };
+
+  if (lastRow < 2) {
+    return result;
+  }
+
+  const headerMap = getHeaderMap_(sheet);
+
+  const data = sheet
+    .getRange(
+      2,
+      1,
+      lastRow - 1,
+      sheet.getLastColumn()
+    )
+    .getValues();
+
+  const today = Utilities.formatDate(
+    new Date(),
+    Session.getScriptTimeZone(),
+    "yyyy-MM-dd"
+  );
+
+  data.forEach(function(row) {
+
+    const complaintId =
+      row[headerMap["Complaint ID"] - 1];
+
+    if (!complaintId) {
+      return;
+    }
+
+    result.total++;
+
+    const submittedDate =
+      row[headerMap["Submitted Date"] - 1];
+
+    if (submittedDate instanceof Date) {
+
+      const submittedDay = Utilities.formatDate(
+        submittedDate,
+        Session.getScriptTimeZone(),
+        "yyyy-MM-dd"
+      );
+
+      if (submittedDay === today) {
+        result.today++;
+      }
+    }
+
+    const status = normalizeStatus_(
+      row[headerMap["Status"] - 1]
+    );
+
+    if (status === "Pending") {
+      result.pending++;
+    } else if (status === "Under Review") {
+      result.underReview++;
+    } else if (status === "In Progress") {
+      result.inProgress++;
+    } else if (status === "Resolved") {
+      result.resolved++;
+    }
+
+    result.recentComplaints.push({
+
+      complaintId: String(complaintId),
+
+      submittedDate: formatDate_(submittedDate),
+
+      requestType:
+        row[headerMap["Request Type"] - 1] || "",
+
+      ward:
+        row[headerMap["Ward Number"] - 1] || "",
+
+      category:
+        row[headerMap["Problem Category"] - 1] || "",
+
+      status: status
+    });
+  });
+
+  // MOST RECENT FIRST
+  result.recentComplaints.reverse();
+
+  result.recentComplaints =
+    result.recentComplaints.slice(0, 10);
+
+  return result;
+}
+
+
+/* ==================================================
+   WARD-WISE DASHBOARD
+================================================== */
+
+function getWardWiseDashboardData() {
+
+  verifyAdminAccess();
+
+  const sheet = getGrievanceSheet_();
+
+  const lastRow = sheet.getLastRow();
+
+  const result = {
+    wardSummary: [],
+    wardDetails: {}
+  };
+
+  // INITIALIZE TEN WARDS
+  for (let ward = 1; ward <= 10; ward++) {
+
+    result.wardDetails[String(ward)] = {
+      ward: ward,
+      total: 0,
+      pending: 0,
+      underReview: 0,
+      inProgress: 0,
+      resolved: 0,
+      suggestionCount: 0,
+      complaints: []
+    };
+  }
+
+  if (lastRow < 2) {
+
+    result.wardSummary =
+      Object.keys(result.wardDetails).map(function(key) {
+        return result.wardDetails[key];
+      });
+
+    return result;
+  }
+
+  const headerMap = getHeaderMap_(sheet);
+
+  const data = sheet
+    .getRange(
+      2,
+      1,
+      lastRow - 1,
+      sheet.getLastColumn()
+    )
+    .getValues();
+
+  data.forEach(function(row) {
+
+    const complaintId =
+      row[headerMap["Complaint ID"] - 1];
+
+    if (!complaintId) {
+      return;
+    }
+
+    const wardValue = String(
+      row[headerMap["Ward Number"] - 1] || ""
+    ).trim();
+
+    const wardMatch = wardValue.match(/\d+/);
+
+    if (!wardMatch) {
+      return;
+    }
+
+    const wardNumber = String(
+      parseInt(wardMatch[0], 10)
+    );
+
+    if (!result.wardDetails[wardNumber]) {
+
+      result.wardDetails[wardNumber] = {
+        ward: wardNumber,
+        total: 0,
+        pending: 0,
+        underReview: 0,
+        inProgress: 0,
+        resolved: 0,
+        suggestionCount: 0,
+        complaints: []
+      };
+    }
+
+    const wardData = result.wardDetails[wardNumber];
+
+    wardData.total++;
+
+    const status = normalizeStatus_(
+      row[headerMap["Status"] - 1]
+    );
+
+    if (status === "Pending") {
+      wardData.pending++;
+    } else if (status === "Under Review") {
+      wardData.underReview++;
+    } else if (status === "In Progress") {
+      wardData.inProgress++;
+    } else if (status === "Resolved") {
+      wardData.resolved++;
+    }
+
+    const requestType = String(
+      row[headerMap["Request Type"] - 1] || ""
+    ).trim();
+
+    if (requestType.toLowerCase() === "suggestion") {
+      wardData.suggestionCount++;
+    }
+
+    wardData.complaints.push({
+
+      complaintId: String(complaintId),
+
+      submittedDate: formatDate_(
+        row[headerMap["Submitted Date"] - 1]
+      ),
+
+      name:
+        row[headerMap["Name"] - 1] || "",
+
+      category:
+        row[headerMap["Problem Category"] - 1] || "",
+
+      location:
+        row[headerMap["Exact Location"] - 1] || "",
+
+      status: status,
+
+      description:
+        row[headerMap["Problem Description"] - 1] || "",
+
+      suggestions:
+        row[headerMap["Development Suggestions"] - 1] || ""
+    });
+  });
+
+  // BUILD WARD SUMMARY
+  result.wardSummary = Object.keys(
+    result.wardDetails
+  )
+    .sort(function(a, b) {
+      return Number(a) - Number(b);
+    })
+    .map(function(key) {
+
+      const ward = result.wardDetails[key];
+
+      return {
+        ward: ward.ward,
+        total: ward.total,
+        pending: ward.pending,
+        underReview: ward.underReview,
+        inProgress: ward.inProgress,
+        resolved: ward.resolved,
+        suggestionCount: ward.suggestionCount
+      };
+    });
+
+  return result;
+}
+
+
+/* ==================================================
+   SEARCH COMPLAINT BY ID
+================================================== */
+
+function searchComplaint(complaintId) {
+
+  verifyAdminAccess();
+
+  const searchId = String(complaintId || "")
+    .replace(/\u00A0/g, " ")
+    .trim()
+    .toUpperCase();
+
+  if (!searchId) {
+    throw new Error("Please enter a Complaint ID.");
+  }
+
+  const sheet = getGrievanceSheet_();
+
+  const lastRow = sheet.getLastRow();
+
+  if (lastRow < 2) {
+    return null;
+  }
+
+  const headerMap = getHeaderMap_(sheet);
+
+  const data = sheet
+    .getRange(
+      2,
+      1,
+      lastRow - 1,
+      sheet.getLastColumn()
+    )
+    .getValues();
+
+  for (let i = 0; i < data.length; i++) {
+
+    const row = data[i];
+
+    const storedId = String(
+      row[headerMap["Complaint ID"] - 1] || ""
+    )
+      .replace(/\u00A0/g, " ")
+      .trim()
+      .toUpperCase();
+
+    if (storedId === searchId) {
+
+      return {
+
+        complaintId: storedId,
+
+        submittedDate: formatDate_(
+          row[headerMap["Submitted Date"] - 1]
+        ),
+
+        requestType:
+          row[headerMap["Request Type"] - 1] || "",
+
+        name:
+          row[headerMap["Name"] - 1] || "",
+
+        phone: String(
+          row[headerMap["Phone Number"] - 1] || ""
+        ),
+
+        ward:
+          row[headerMap["Ward Number"] - 1] || "",
+
+        category:
+          row[headerMap["Problem Category"] - 1] || "",
+
+        location:
+          row[headerMap["Exact Location"] - 1] || "",
+
+        description:
+          row[headerMap["Problem Description"] - 1] || "",
+
+        photoUrl:
+          row[headerMap["Photo URL"] - 1] || "",
+
+        suggestions:
+          row[headerMap["Development Suggestions"] - 1] || "",
+
+        status: normalizeStatus_(
+          row[headerMap["Status"] - 1]
+        ),
+
+        adminRemarks:
+          row[headerMap["Admin Remarks"] - 1] || "",
+
+        lastUpdated: formatDate_(
+          row[headerMap["Last Updated"] - 1]
+        ),
+
+        rowNumber: i + 2
+      };
+    }
+  }
+
+  return null;
+}
+
+
+/* ==================================================
+   UPDATE COMPLAINT STATUS AND ADMIN REMARKS
+================================================== */
+
+function updateComplaintStatus(
+  complaintId,
+  newStatus,
+  remarks
+) {
+
+  verifyAdminAccess();
+
+  const allowedStatuses = [
+    "Pending",
+    "Submitted",
+    "Under Review",
+    "In Progress",
+    "Resolved"
+  ];
+
+  const id = String(complaintId || "")
+    .trim()
+    .toUpperCase();
+
+  const status = String(newStatus || "").trim();
+
+  const adminRemarks = String(remarks || "").trim();
+
+  if (!id) {
+    throw new Error("Complaint ID is required.");
+  }
+
+  if (!allowedStatuses.includes(status)) {
+    throw new Error("Invalid complaint status.");
+  }
+
+  if (adminRemarks.length > 2000) {
+    throw new Error("Remarks cannot exceed 2000 characters.");
+  }
+
+  const sheet = getGrievanceSheet_();
+
+  const lastRow = sheet.getLastRow();
+
+  if (lastRow < 2) {
+    throw new Error("No complaints available.");
+  }
+
+  const headerMap = getHeaderMap_(sheet);
+
+  const idColumn = headerMap["Complaint ID"];
+
+  const ids = sheet
+    .getRange(2, idColumn, lastRow - 1, 1)
+    .getDisplayValues();
+
+  for (let i = 0; i < ids.length; i++) {
+
+    const storedId = String(ids[i][0] || "")
+      .trim()
+      .toUpperCase();
+
+    if (storedId === id) {
+
+      const rowNumber = i + 2;
+      const now = new Date();
+
+      const lock = LockService.getScriptLock();
+
+      lock.waitLock(15000);
+
+      try {
+
+        sheet.getRange(
+          rowNumber,
+          headerMap["Status"]
+        ).setValue(status);
+
+        sheet.getRange(
+          rowNumber,
+          headerMap["Admin Remarks"]
+        ).setValue(safeCell_(adminRemarks));
+
+        sheet.getRange(
+          rowNumber,
+          headerMap["Last Updated"]
+        )
+          .setValue(now)
+          .setNumberFormat("dd-MM-yyyy HH:mm:ss");
+
+        SpreadsheetApp.flush();
+
+      } finally {
+        lock.releaseLock();
+      }
+
+      return {
+        success: true,
+        complaintId: id,
+        status: status,
+        remarks: adminRemarks,
+        updatedAt: formatDate_(now)
+      };
+    }
+  }
+
+  throw new Error("Complaint ID not found.");
+}
+
+
+/* ==================================================
+   PHOTO VALIDATION
+================================================== */
+
+function decodeAndValidatePhoto_(
+  dataUrl,
+  suppliedMimeType
+) {
+
+  const match = dataUrl.match(
+    /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/
+  );
+
+  if (!match) {
+    throw new Error(
+      "Photo must be a valid JPG, PNG or WEBP image."
+    );
+  }
+
+  const mimeType = match[1];
+
+  if (suppliedMimeType && suppliedMimeType !== mimeType) {
+    throw new Error(
+      "Photo file type does not match its data."
+    );
+  }
+
+  const bytes = Utilities.base64Decode(match[2]);
+
+  if (!bytes.length || bytes.length > MAX_PHOTO_BYTES) {
+    throw new Error(
+      "Photo must be larger than 0 bytes and no more than 5 MB."
+    );
+  }
+
+  return {
+    mimeType: mimeType,
+    bytes: bytes
+  };
+}
+
+
+/* ==================================================
+   GOOGLE DRIVE PHOTO FOLDER
+================================================== */
+
+function getOrCreatePhotoFolder_() {
+
+  const folders = DriveApp.getFoldersByName(
+    PHOTO_FOLDER_NAME
+  );
+
+  return folders.hasNext()
+    ? folders.next()
+    : DriveApp.createFolder(PHOTO_FOLDER_NAME);
+}
+
+
+/* ==================================================
+   FORMULA INJECTION PROTECTION
+================================================== */
+
+function safeCell_(value) {
+
+  const text = String(
+    value == null ? "" : value
+  );
+
+  return /^[=+@\-]/.test(text)
+    ? "'" + text
+    : text;
+}
+
+
+/* ==================================================
+   HTML OUTPUT ESCAPING
+================================================== */
+
+function escapeHtml_(value) {
+
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+
+/* ==================================================
+   JSON RESPONSE
+================================================== */
+
+function jsonResponse(data) {
+
+  return ContentService
+    .createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+
+/* ==================================================
+   TEST FUNCTIONS
+================================================== */
+
+function testComplaintSearch() {
+
+  const result = searchComplaint(
+    "ENTER_A_VALID_COMPLAINT_ID"
+  );
+
+  Logger.log(JSON.stringify(result, null, 2));
+}
+
+function testComplaintStatusUpdate() {
+
+  const result = updateComplaintStatus(
+    "ENTER_A_VALID_COMPLAINT_ID",
+    "Under Review",
+    "Testing President dashboard status update."
+  );
+
+  Logger.log(JSON.stringify(result, null, 2));
+}
+
+function checkPresidentProject() {
+  Logger.log("Project ID: " + ScriptApp.getScriptId());
+  Logger.log("verifyAdminAccess: " + typeof verifyAdminAccess);
+}

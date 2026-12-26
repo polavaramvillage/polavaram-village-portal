@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f7f1;
+      margin: 0;
+      padding: 20px;
+      color: #263b2b;
+    }
+
+    .container {
+      max-width: 550px;
+      margin: 40px auto;
+      background: white;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px #00000015;
+    }
+
+    h2 {
+      color: #176b35;
+      text-align: center;
+    }
+
+    p {
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px;
+      margin: 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #176b35;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 22px;
+      line-height: 1.8;
+    }
+
+    .status {
+      color: #176b35;
+      font-weight: bold;
+    }
+
+    .error {
+      color: #b42318;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Polavaram Village Panchayat</h2>
+    <p>ఫిర్యాదు స్థితిని తెలుసుకోండి</p>
+    <p>Check Your Complaint Status</p>
+
+    <input
+      type="text"
+      id="complaintId"
+      placeholder="Enter Complaint ID"
+    >
+
+    <button onclick="checkStatus()">
+      Check Status
+    </button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function checkStatus() {
+      const id = document.getElementById("complaintId").value.trim();
+      const result = document.getElementById("result");
+
+      if (!id) {
+        result.innerHTML =
+          '<p class="error">Please enter your Complaint ID.</p>';
+        return;
+      }
+
+      result.textContent = "Checking complaint status...";
+
+      google.script.run
+        .withSuccessHandler(function(response) {
+          if (!response.success) {
+            result.innerHTML =
+              '<p class="error">Complaint ID not found.</p>';
+            return;
+          }
+
+          result.innerHTML = `
+            <h3>Complaint Details</h3>
+            <p><b>Complaint ID:</b> ${response.complaintId}</p>
+            <p><b>Submitted Date:</b> ${response.submittedDate}</p>
+            <p><b>Ward:</b> ${response.ward}</p>
+            <p><b>Category:</b> ${response.category}</p>
+            <p><b>Location:</b> ${response.location}</p>
+            <p><b>Status:</b>
+              <span class="status">${response.status}</span>
+            </p>
+          `;
+        })
+        .withFailureHandler(function(error) {
+          result.textContent = "Error: " + error.message;
+        })
+        .checkComplaintStatus(id);
+    }
+  </script>
+</body>
+</html>

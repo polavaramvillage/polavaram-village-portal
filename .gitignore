@@ -1,0 +1,21 @@
+﻿# Google Apps Script project identifiers
+.clasp.json
+
+# Local authentication and credentials
+.clasprc.json
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+service-account*.json
+credentials*.json
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Private local Apps Script backup archive
+Polavaram-Apps-Script-Backup.zip

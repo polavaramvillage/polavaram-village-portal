@@ -1,0 +1,1279 @@
+
+/* =========================================================
+   POLAVARAM VILLAGE PANCHAYAT
+   RESPONSIVE HOMEPAGE
+   Desktop | Laptop | Tablet | Mobile
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --green: #159638;
+  --dark-green: #075b25;
+  --deep-green: #034b1d;
+  --light-green: #f0faf1;
+  --border: #dce9df;
+}
+
+html {
+  width: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #202c24;
+  background: #fff;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.main-header {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  background: #fff;
+  border-bottom: 4px solid var(--green);
+}
+
+.header-top {
+  position: relative;
+  width: 98%;
+  max-width: 1800px;
+  min-height: 70px;
+  margin: 0 auto;
+  padding: 5px 0;
+  display: grid;
+
+  /* Equal flexible spaces keep the greeting centred */
+  grid-template-columns: minmax(220px, 1fr) auto
+                         minmax(220px, 1fr) 60px;
+
+  align-items: center;
+  column-gap: 12px;
+}
+
+.village-brand {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  text-decoration: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.village-brand:focus,
+.village-brand:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.brand-logo {
+  width: 100%;
+  max-width: 310px;
+  height: 60px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.village-address {
+  min-width: 0;
+  min-height: 48px;
+  padding-left: 20px;
+  border-left: 1px solid #d5ded7;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #1d2921;
+  font-size: clamp(13px, 1.1vw, 17px);
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.address-icon {
+  flex-shrink: 0;
+  font-size: 27px;
+}
+
+/* Telugu greeting */
+
+.header-devotional {
+  grid-column: 2;
+  justify-self: center;
+  width: max-content;
+  max-width: 100%;
+  padding: 5px 10px;
+  color: #a51e13;
+  font-family: "Noto Serif Telugu", "Gautami", serif;
+  font-size: clamp(19px, 1.8vw, 27px);
+  font-weight: 900;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(190, 137, 28, .25);
+}
+
+/* Accessibility and language */
+
+.header-tools {
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.language-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid #cfe6d3;
+  background: #f5fbf5;
+  border-radius: 30px;
+  white-space: nowrap;
+}
+
+.language-control select {
+  max-width: 105px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--dark-green);
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.president-profile {
+  grid-column: 4;
+  min-height: 55px;
+  padding-left: 9px;
+  border-left: 1px solid #d5ded7;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.president-photo {
+  width: 49px;
+  height: 49px;
+  border: 2px solid #d6e9d8;
+  border-radius: 13px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.main-navigation {
+  width: 99%;
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 4px 0 9px;
+  display: grid;
+  grid-template-columns:
+    1fr 1.12fr .95fr 1.2fr 1.15fr
+    1.18fr 1fr 1.18fr 1.12fr;
+  gap: 7px;
+}
+
+.nav-item {
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  text-decoration: none;
+  color: #17241a;
+  background: linear-gradient(145deg, #fff, #f5faf5);
+  border: 1px solid #dce9df;
+  border-radius: 13px;
+  box-shadow: 0 4px 9px rgba(30, 75, 40, .12);
+  font-size: clamp(11px, .92vw, 15px);
+  font-weight: 750;
+  line-height: 1.25;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.nav-icon {
+  flex-shrink: 0;
+  font-size: clamp(19px, 1.7vw, 27px);
+}
+
+.nav-item:hover {
+  background: #e9f7eb;
+  border-color: #75bd83;
+  color: var(--dark-green);
+  transform: translateY(-2px);
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, #18a83e, #08732a);
+  border-color: #0b8b31;
+  color: #fff;
+  box-shadow: 0 5px 13px rgba(12, 124, 45, .28);
+}
+
+/* =========================================================
+   HERO BANNER
+========================================================= */
+
+.hero-section {
+  width: 100%;
+  margin-top: 5px;
+  overflow: hidden;
+  line-height: 0;
+  background: #e8f5e8;
+  border-radius: 0 0 17px 17px;
+}
+
+.hero-banner-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* =========================================================
+   VILLAGE OVERVIEW
+========================================================= */
+
+.village-overview {
+  width: 90%;
+  max-width: 1500px;
+  margin: 16px auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1.42fr;
+  align-items: center;
+  gap: 18px;
+}
+
+.overview-image {
+  width: 100%;
+  height: 125px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.overview-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overview-description {
+  min-width: 0;
+}
+
+.overview-description h2 {
+  margin-bottom: 5px;
+  color: var(--dark-green);
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 1.9vw, 29px);
+}
+
+.overview-description p {
+  color: #202b23;
+  font-size: clamp(12px, 1.05vw, 15px);
+  line-height: 1.45;
+}
+
+/* =========================================================
+   VILLAGE STATISTICS
+========================================================= */
+
+.village-statistics {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.stat-item {
+  min-width: 0;
+  min-height: 105px;
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-left: 1px solid #cfdccf;
+}
+
+.stat-icon {
+  margin-bottom: 2px;
+  color: var(--green);
+  font-size: 29px;
+}
+
+.stat-item strong {
+  color: #101b14;
+  font-size: clamp(21px, 2.2vw, 32px);
+  font-weight: 850;
+  line-height: 1.15;
+}
+
+.stat-item > span:last-child {
+  margin-top: 5px;
+  color: #25352a;
+  font-size: clamp(11px, 1vw, 15px);
+}
+
+/* =========================================================
+   ANNOUNCEMENTS
+========================================================= */
+
+.announcements-section {
+  width: 90%;
+  max-width: 1500px;
+  min-height: 115px;
+  margin: 15px auto 16px;
+  padding: 15px 23px;
+  background: linear-gradient(120deg, #f0faf1, #f8fff8);
+  border: 1px solid #e0eee2;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(24, 80, 38, .10);
+}
+
+.announcement-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.announcement-title {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.announcement-icon {
+  flex-shrink: 0;
+  color: var(--green);
+  font-size: 29px;
+}
+
+.announcement-title h2 {
+  color: #17241a;
+  font-family: Georgia, serif;
+  font-size: clamp(20px, 1.9vw, 27px);
+}
+
+.view-all-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--dark-green);
+  font-size: 15px;
+  font-weight: 850;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.view-arrow {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #fff;
+  background: #159b3c;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.announcement-list {
+  padding-top: 12px;
+}
+
+.empty-announcements {
+  padding: 10px;
+  color: #77847a;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.main-footer {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(49, 160, 30, .6), transparent 30%),
+    radial-gradient(ellipse at 100% 100%, rgba(49, 160, 30, .5), transparent 30%),
+    linear-gradient(110deg, #08782a, #034b1d);
+  color: #fff;
+  border-radius: 35px 35px 0 0;
+}
+
+.main-footer::before,
+.main-footer::after {
+  content: "❧";
+  position: absolute;
+  bottom: -24px;
+  color: rgba(190, 239, 91, .65);
+  font-size: 100px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.main-footer::before {
+  left: 8px;
+  transform: rotate(-25deg);
+}
+
+.main-footer::after {
+  right: 8px;
+  transform: scaleX(-1) rotate(-25deg);
+}
+
+.footer-contact {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  max-width: 1500px;
+  min-height: 90px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: .9fr 1.15fr 1.8fr;
+  align-items: center;
+}
+
+.footer-item {
+  min-width: 0;
+  min-height: 55px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-right: 1px solid rgba(255, 255, 255, .55);
+}
+
+.footer-item:last-child {
+  border-right: 0;
+}
+
+.footer-icon {
+  flex-shrink: 0;
+  font-size: 28px;
+}
+
+.footer-item strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 15px;
+}
+
+.footer-item a,
+.footer-item > div > span {
+  display: block;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.footer-bottom {
+  position: relative;
+  z-index: 1;
+  padding: 9px 12px;
+  background: rgba(0, 0, 0, .14);
+  color: rgba(255, 255, 255, .9);
+  text-align: center;
+  font-size: 12px;
+}
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1301px) {
+
+  .header-top {
+    min-height: 72px;
+    grid-template-columns: minmax(220px, 1fr) auto
+                           minmax(220px, 1fr) 60px;
+  }
+
+  .brand-logo {
+    max-width: 310px;
+    height: 62px;
+  }
+
+  .header-devotional {
+    font-size: clamp(21px, 1.8vw, 29px);
+  }
+
+  .main-navigation {
+    width: 99%;
+    gap: 7px;
+  }
+
+  .village-overview,
+  .announcements-section,
+  .footer-contact {
+    width: 90%;
+    max-width: 1500px;
+  }
+}
+
+/* =========================================================
+   MEDIUM DESKTOP / SMALL LAPTOP
+========================================================= */
+
+@media (min-width: 901px) and (max-width: 1300px) {
+
+  .header-top {
+    min-height: 68px;
+    grid-template-columns: minmax(180px, 1fr) auto
+                           minmax(180px, 1fr) 48px;
+    column-gap: 7px;
+  }
+
+  .brand-logo {
+    max-width: 240px;
+    height: 54px;
+  }
+
+  .header-devotional {
+    font-size: 19px;
+    padding: 4px;
+  }
+
+  .header-tools {
+    gap: 5px;
+  }
+
+  .accessibility-tools button {
+    min-width: 25px;
+    font-size: 12px;
+  }
+
+  .language-control {
+    padding: 6px 7px;
+  }
+
+  .language-control select {
+    max-width: 75px;
+    font-size: 11px;
+  }
+
+  .president-photo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .main-navigation {
+    gap: 5px;
+  }
+
+  .nav-item {
+    padding: 7px 4px;
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .nav-icon {
+    font-size: 18px;
+  }
+
+  .village-overview {
+    width: 94%;
+    gap: 12px;
+  }
+
+  .announcements-section {
+    width: 94%;
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (min-width: 651px) and (max-width: 900px) {
+
+  .header-top {
+    width: 96%;
+    min-height: auto;
+    padding: 8px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .brand-logo {
+    max-width: 260px;
+    height: 55px;
+  }
+
+  .village-address {
+    display: none;
+  }
+
+  .header-devotional {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    min-height: 42px;
+    font-size: clamp(19px, 3vw, 25px);
+  }
+
+  .header-tools {
+    grid-column: 1;
+    grid-row: 3;
+    justify-content: center;
+  }
+
+  .president-profile {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .main-navigation {
+    width: 96%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .nav-item {
+    min-height: 55px;
+    font-size: 13px;
+  }
+
+  .village-overview {
+    width: 94%;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .village-statistics {
+    grid-column: 1 / -1;
+  }
+
+  .announcements-section {
+    width: 94%;
+  }
+
+  .footer-contact {
+    width: 94%;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-item:last-child {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(255, 255, 255, .3);
+    border-right: 0;
+    padding-top: 16px;
+  }
+}
+
+/* =========================================================
+   MOBILE PHONES
+========================================================= */
+
+@media (max-width: 650px) {
+
+  html,
+  body {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body,
+  .main-header,
+  .header-top,
+  .main-navigation,
+  main,
+  .hero-section,
+  .village-overview,
+  .announcements-section,
+  .main-footer {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .main-header,
+  main,
+  .hero-section,
+  .main-footer {
+    width: 100%;
+  }
+
+  /* Header */
+
+  .header-top {
+    width: 94%;
+    min-height: auto;
+    padding: 9px 0 7px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .village-brand {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    width: 100%;
+    max-width: 220px;
+    height: 48px;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .president-profile {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    justify-content: flex-end;
+  }
+
+  .president-photo {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+  }
+
+  /* Telugu greeting */
+
+  .header-devotional {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    min-height: 39px;
+    padding: 5px 0;
+    text-align: center;
+    font-size: clamp(18px, 5vw, 22px);
+    white-space: normal;
+  }
+
+  .village-address {
+    display: none;
+  }
+
+  /* Accessibility and language */
+
+  .header-tools {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 9px;
+    margin: 0;
+  }
+
+  .accessibility-tools {
+    padding: 3px 5px;
+  }
+
+  .accessibility-tools button {
+    min-width: 30px;
+    font-size: 12px;
+  }
+
+  .language-control {
+    padding: 5px 9px;
+    gap: 5px;
+  }
+
+  .language-control select {
+    max-width: 90px;
+    font-size: 12px;
+  }
+
+  /* Navigation: two columns */
+
+  .main-navigation {
+    width: 94%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 8px 0 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+  }
+
+  .nav-item {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 56px;
+    padding: 7px 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    line-height: 1.25;
+    border-radius: 11px;
+    white-space: normal;
+    overflow: hidden;
+  }
+
+  .nav-item .nav-icon {
+    flex: 0 0 auto;
+    font-size: 19px;
+  }
+
+  .nav-item span:last-child {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  /* Hero */
+
+  .hero-section {
+    margin-top: 5px;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .hero-banner-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* Village overview */
+
+  .village-overview {
+    width: 92%;
+    max-width: 100%;
+    margin: 16px auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .overview-image {
+    width: 100%;
+    height: 155px;
+  }
+
+  .overview-description {
+    min-width: 0;
+  }
+
+  .overview-description h2 {
+    font-size: 23px;
+  }
+
+  .overview-description p {
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  /* Statistics */
+
+  .village-statistics {
+    width: 100%;
+    min-width: 0;
+    grid-column: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stat-item {
+    min-width: 0;
+    min-height: 90px;
+    padding: 6px 3px;
+  }
+
+  .stat-icon {
+    font-size: 22px;
+  }
+
+  .stat-item strong {
+    white-space: nowrap;
+    font-size: clamp(16px, 5vw, 21px);
+  }
+
+  .stat-item > span:last-child {
+    font-size: clamp(9px, 2.7vw, 11px);
+    overflow-wrap: anywhere;
+  }
+
+  /* Announcements */
+
+  .announcements-section {
+    width: 92%;
+    max-width: 100%;
+    min-height: 115px;
+    margin: 16px auto;
+    padding: 14px 11px;
+    border-radius: 14px;
+  }
+
+  .announcement-heading {
+    min-width: 0;
+    gap: 7px;
+  }
+
+  .announcement-title {
+    min-width: 0;
+    gap: 7px;
+  }
+
+  .announcement-icon {
+    font-size: 21px;
+  }
+
+  .announcement-title h2 {
+    font-size: clamp(14px, 4vw, 17px);
+  }
+
+  .view-all-link {
+    flex-shrink: 0;
+    gap: 5px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .view-arrow {
+    width: 23px;
+    height: 23px;
+    font-size: 14px;
+  }
+
+  /* Footer */
+
+  .main-footer {
+    border-radius: 22px 22px 0 0;
+  }
+
+  .footer-contact {
+    width: 90%;
+    max-width: 100%;
+    min-height: auto;
+    padding: 10px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-item {
+    min-width: 0;
+    padding: 12px 5px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .3);
+    gap: 12px;
+  }
+
+  .footer-item:last-child {
+    grid-column: auto;
+    border: 0;
+  }
+
+  .footer-item > div {
+    min-width: 0;
+  }
+
+  .footer-icon {
+    font-size: 23px;
+  }
+
+  .footer-item strong {
+    font-size: 13px;
+  }
+
+  .footer-item a,
+  .footer-item > div > span {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-bottom {
+    padding: 9px 8px;
+    font-size: 10px;
+  }
+}
+
+/* =========================================================
+   VERY NARROW PHONES
+========================================================= */
+
+@media (max-width: 360px) {
+
+  .main-navigation {
+    width: 94%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .nav-item {
+    min-height: 53px;
+    padding: 6px 3px;
+    gap: 4px;
+    font-size: 10px;
+  }
+
+  .nav-icon {
+    font-size: 17px;
+  }
+
+  .brand-logo {
+    max-width: 190px;
+  }
+
+  .president-photo {
+    width: 43px;
+    height: 43px;
+  }
+
+  .stat-item {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  .stat-item strong {
+    font-size: 16px;
+  }
+
+  .stat-item > span:last-child {
+    font-size: 9px;
+  }
+}
+
+/* =========================================================
+   REMOVE UNWANTED FOCUS RECTANGLES
+========================================================= */
+
+.village-brand:focus,
+.village-brand:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL DESKTOP SPACING CORRECTION
+========================================================= */
+
+@media (min-width: 901px) {
+
+  /* Use the full screen width for the top header */
+  .header-top {
+    width: 100%;
+    max-width: none;
+    padding-left: 2%;
+    padding-right: 2%;
+    grid-template-columns: minmax(0, 1fr) auto
+                           minmax(0, 1fr) 60px;
+    column-gap: 14px;
+  }
+
+  /* Keep the Telugu greeting at the exact centre */
+  .header-devotional {
+    grid-column: 2;
+    justify-self: center;
+    text-align: center;
+  }
+
+  /* Keep accessibility controls beside President photo */
+  .header-tools {
+    grid-column: 3;
+    justify-content: flex-end;
+  }
+
+  .president-profile {
+    grid-column: 4;
+    justify-content: flex-end;
+  }
+
+  /* Wider content below the hero */
+  .village-overview {
+    width: 94%;
+    max-width: 1700px;
+    margin-left: auto;
+    margin-right: auto;
+    grid-template-columns: 1.1fr 1fr 1.42fr;
+  }
+
+  .announcements-section {
+    width: 94%;
+    max-width: 1700px;
+  }
+
+  .footer-contact {
+    width: 94%;
+    max-width: 1700px;
+  }
+}
+
+
+/* Remove unwanted coloured blocks beside navigation */
+@media (min-width: 901px) {
+  .main-navigation {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 10px;
+    box-sizing: border-box;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .main-navigation::before,
+  .main-navigation::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .main-navigation .nav-item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* =========================================================
+   TELUGU LANGUAGE FONT SUPPORT
+========================================================= */
+
+html[lang="te"] body {
+  font-family: "Noto Sans Telugu", "Gautami", sans-serif;
+}
+
+html[lang="te"] .header-devotional {
+  font-family: "Noto Sans Telugu", "Gautami", serif;
+}
+
+html[lang="te"] .nav-item,
+html[lang="te"] .overview-description,
+html[lang="te"] .stat-item,
+html[lang="te"] .announcement-title,
+html[lang="te"] .view-all-link,
+html[lang="te"] .footer-item,
+html[lang="te"] .footer-bottom {
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   HEADER - POALVARAM BUDGET SECTION BUTTON
+========================================================= */
+
+.header-budget-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid #0b7130;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #168b3b, #075b25);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 3px 9px rgba(7, 91, 37, 0.15);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.header-budget-btn:hover {
+  background: #034b1d;
+  transform: translateY(-1px);
+}
+
+.header-budget-btn:focus-visible {
+  outline: 3px solid #e6a832;
+  outline-offset: 3px;
+}
+
+/* Header tools now contain only the budget link and language selector */
+.header-tools {
+  gap: 10px;
+}
+
+/* Tablet and mobile header */
+@media (max-width: 900px) {
+  .header-tools {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+  }
+
+  .header-budget-btn {
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .header-budget-btn {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .header-tools {
+    gap: 6px;
+  }
+}

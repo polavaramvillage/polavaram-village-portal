@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Polavaram Village</title>
+
+    <link rel="stylesheet" href="css/signup.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<main class="signup-page">
+
+    <!-- Six floating leaves -->
+<div class="leaf leaf-one"></div>
+<div class="leaf leaf-two"></div>
+<div class="leaf leaf-three"></div>
+<div class="leaf leaf-four"></div>
+<div class="leaf leaf-five"></div>
+<div class="leaf leaf-six"></div>
+
+<!-- Floating flowers -->
+<div class="flower flower-one">✿</div>
+<div class="flower flower-two">✿</div>
+
+    <section class="signup-card">
+
+        <div class="roof"></div>
+
+        <header class="signup-header">
+            <div class="logo">🌿</div>
+            <p class="brand">POLAVARAM VILLAGE PORTAL</p>
+            <h1>Create Your Account</h1>
+            <p class="subtitle">Become a part of our village community</p>
+            <div class="ornament">◆ ─── ❀ ─── ◆</div>
+        </header>
+
+        <form id="signupForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="fullName">♟ Full Name</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">☎ Mobile Number</label>
+                    <input
+                        type="tel"
+                        id="mobile"
+                        name="mobile"
+                        placeholder="10-digit mobile number"
+                        inputmode="numeric"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        autocomplete="tel"
+                        required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="email">✉ Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">🔒 Create Password</label>
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Minimum 8 characters"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required>
+                        <button type="button" class="toggle-password"
+                                data-target="password">Show</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">🔒 Confirm Password</label>
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Confirm password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required>
+                        <button type="button" class="toggle-password"
+                                data-target="confirmPassword">Show</button>
+                    </div>
+                </div>
+
+               <div class="form-group">
+    <label for="street">Street Name</label>
+    <input
+        type="text"
+        id="street"
+        name="street"
+        placeholder="Enter your street name"
+        autocomplete="street-address"
+        required
+    >
+</div>
+
+            </div>
+
+            <label class="terms-row">
+                <input type="checkbox" id="terms" required>
+                <span>
+                    I agree to the
+                    <a href="terms.html">Terms</a> and
+                    <a href="privacy.html">Privacy Policy</a>.
+                </span>
+            </label>
+
+            <button type="submit" class="signup-button">
+                <span>♟</span>
+                Create My Account
+                <span>→</span>
+            </button>
+
+            <p class="signin-prompt">
+                Already have an account?
+                <a href="signin.html">Sign In</a>
+            </p>
+
+            <div class="footer-note">
+                🌿 Proud to be part of Polavaram 🌿
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<script>
+    // Show and hide passwords
+    document.querySelectorAll(".toggle-password").forEach(button => {
+        button.addEventListener("click", () => {
+            const field = document.getElementById(button.dataset.target);
+            const visible = field.type === "password";
+
+            field.type = visible ? "text" : "password";
+            button.textContent = visible ? "Hide" : "Show";
+        });
+    });
+
+    // Registration form validation
+    document.getElementById("signupForm").addEventListener("submit", event => {
+        event.preventDefault();
+
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match. Please try again.");
+            return;
+        }
+
+        alert("Your details are validated. Firebase registration will be connected next.");
+    });
+</script>
+
+</body>
+</html>

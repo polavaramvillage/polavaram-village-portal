@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14532d">
+
+  <title>Complaint Registration | Polavaram Village</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #f0fdf4, #ecfdf5, #f8fafc);
+      color: #183b29;
+      min-height: 100vh;
+      padding: 24px 14px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .village-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #dcfce7;
+      font-size: 34px;
+    }
+
+    .header h1 {
+      color: #14532d;
+      font-size: clamp(23px, 5vw, 32px);
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .form-card {
+      background: #ffffff;
+      border: 1px solid #dcfce7;
+      border-radius: 18px;
+      padding: clamp(18px, 4vw, 32px);
+      box-shadow: 0 12px 35px rgba(20, 83, 45, 0.08);
+    }
+
+    .section-title {
+      font-size: 18px;
+      color: #166534;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .field {
+      margin-bottom: 19px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .required {
+      color: #dc2626;
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 13px 14px;
+      font-size: 15px;
+      color: #1e293b;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .help-text {
+      display: block;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 7px;
+      line-height: 1.5;
+    }
+
+    .upload-box {
+      border: 2px dashed #86c99b;
+      border-radius: 12px;
+      background: #f0fdf4;
+      padding: 22px 14px;
+      text-align: center;
+    }
+
+    .upload-box input {
+      border: none;
+      padding: 8px;
+      background: transparent;
+    }
+
+    .upload-icon {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .photo-preview {
+      display: none;
+      max-width: 100%;
+      max-height: 230px;
+      margin: 14px auto 0;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .voice-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .voice-button {
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      color: #166534;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .submit-button {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: #15803d;
+      color: white;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .submit-button:hover {
+      background: #166534;
+    }
+
+    .submit-button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .message {
+      display: none;
+      padding: 13px 15px;
+      border-radius: 9px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .message.success {
+      display: block;
+      color: #166534;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+    }
+
+    .message.error {
+      display: block;
+      color: #991b1b;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+    }
+
+    .footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 12px;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 16px 10px;
+      }
+
+      .form-card {
+        border-radius: 14px;
+      }
+
+      input,
+      select,
+      textarea {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <header class="header">
+      <div class="village-icon">🏡</div>
+      <h1>Polavaram Village</h1>
+      <p>Grievance Registration Portal</p>
+      <p>Submit your complaint to the Village Administration.</p>
+    </header>
+
+    <section class="form-card">
+
+      <h2 class="section-title">Complaint Details</h2>
+
+      <div id="messageBox" class="message" role="alert"></div>
+
+      <form id="complaintForm">
+
+        <div class="field">
+          <label for="name">
+            Full Name <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            maxlength="100"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="phone">
+            Contact Number <span class="required">*</span>
+          </label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Enter 10-digit mobile number"
+            inputmode="numeric"
+            pattern="[0-9]{10}"
+            minlength="10"
+            maxlength="10"
+            required
+          >
+          <small class="help-text">
+            Enter a valid 10-digit mobile number.
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="ward">
+            Select Your Ward <span class="required">*</span>
+          </label>
+          <select id="ward" name="ward" required>
+            <option value="">-- Select Ward --</option>
+            <option value="1">Ward 1</option>
+            <option value="2">Ward 2</option>
+            <option value="3">Ward 3</option>
+            <option value="4">Ward 4</option>
+            <option value="5">Ward 5</option>
+            <option value="6">Ward 6</option>
+            <option value="7">Ward 7</option>
+            <option value="8">Ward 8</option>
+            <option value="9">Ward 9</option>
+            <option value="10">Ward 10</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="category">
+            Complaint Category <span class="required">*</span>
+          </label>
+          <select id="category" name="category" required>
+            <option value="">-- Select Category --</option>
+            <option value="Water Supply">Water Supply</option>
+            <option value="Roads and Drainage">Roads and Drainage</option>
+            <option value="Street Lights">Street Lights</option>
+            <option value="Sanitation and Garbage">Sanitation and Garbage</option>
+            <option value="Electricity">Electricity</option>
+            <option value="Public Health">Public Health</option>
+            <option value="Housing">Housing</option>
+            <option value="100 days Scheme">100 Days Scheme</option>
+            <option value="Pensions">Pensions</option>
+            <option value="Government Schemes">Government Schemes</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="description">
+            Complaint Description <span class="required">*</span>
+          </label>
+          <textarea
+            id="description"
+            name="description"
+            placeholder="Describe your complaint clearly..."
+            maxlength="2000"
+            required
+          ></textarea>
+
+          <div class="voice-row">
+            <button type="button" class="voice-button" id="voiceButton">
+              🎙️ Voice Input
+            </button>
+          </div>
+          <small class="help-text">
+            Explain the issue, including relevant details.
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="location">
+            Complaint Location
+          </label>
+          <input
+            type="text"
+            id="location"
+            name="location"
+            placeholder="Enter street, area or landmark"
+            maxlength="250"
+          >
+        </div>
+
+        <div class="field">
+          <label for="suggestions">
+            Additional Information
+          </label>
+          <textarea
+            id="suggestions"
+            name="suggestions"
+            placeholder="Any additional information (optional)"
+            maxlength="1000"
+            style="min-height: 85px;"
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="photo">
+            Upload Complaint Photo <span class="required">*</span>
+          </label>
+
+          <div class="upload-box">
+            <div class="upload-icon">📷</div>
+            <p><strong>Upload a photo of the issue</strong></p>
+            <small class="help-text">
+              JPG, PNG or WEBP. Maximum file size: 5 MB.
+            </small>
+
+            <input
+              type="file"
+              id="photo"
+              name="photo"
+              accept="image/jpeg,image/png,image/webp"
+              required
+            >
+
+            <img
+              id="photoPreview"
+              class="photo-preview"
+              alt="Selected complaint photo preview"
+            >
+          </div>
+        </div>
+
+        <button type="submit" class="submit-button" id="submitButton">
+          Submit Complaint
+        </button>
+
+      </form>
+    </section>
+
+    <footer class="footer">
+      <p>Polavaram Village Grievance Management System</p>
+      <p>Your complaint will be forwarded to the Village Administration.</p>
+    </footer>
+
+  </main>
+
+  <script>
+    const form = document.getElementById("complaintForm");
+    const photoInput = document.getElementById("photo");
+    const photoPreview = document.getElementById("photoPreview");
+    const submitButton = document.getElementById("submitButton");
+    const messageBox = document.getElementById("messageBox");
+
+    let photoDataUrl = "";
+
+    function showMessage(message, type) {
+      messageBox.textContent = message;
+      messageBox.className = "message " + type;
+      messageBox.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+
+    function clearMessage() {
+      messageBox.textContent = "";
+      messageBox.className = "message";
+    }
+
+    photoInput.addEventListener("change", function () {
+      clearMessage();
+
+      const file = photoInput.files[0];
+
+      photoDataUrl = "";
+      photoPreview.style.display = "none";
+      photoPreview.removeAttribute("src");
+
+      if (!file) return;
+
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ];
+
+      if (!allowedTypes.includes(file.type)) {
+        photoInput.value = "";
+        showMessage(
+          "Please select a JPG, PNG or WEBP image.",
+          "error"
+        );
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        photoInput.value = "";
+        showMessage(
+          "Photo size must not exceed 5 MB.",
+          "error"
+        );
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = function (event) {
+        photoDataUrl = event.target.result;
+        photoPreview.src = photoDataUrl;
+        photoPreview.style.display = "block";
+      };
+
+      reader.onerror = function () {
+        photoInput.value = "";
+        showMessage("Unable to read the selected photo.", "error");
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    // Optional voice input
+    document.getElementById("voiceButton").addEventListener("click", function () {
+      const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        showMessage(
+          "Voice input is not supported in this browser. Please type your complaint.",
+          "error"
+        );
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = "te-IN";
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      this.textContent = "🎙️ Listening...";
+
+      recognition.onresult = function (event) {
+        const spokenText = event.results[0][0].transcript;
+        const description = document.getElementById("description");
+
+        description.value =
+          (description.value ? description.value + " " : "") +
+          spokenText;
+      };
+
+      recognition.onerror = function () {
+        showMessage("Voice input could not be completed. Please type instead.", "error");
+      };
+
+      recognition.onend = () => {
+        document.getElementById("voiceButton").textContent = "🎙️ Voice Input";
+      };
+
+      recognition.start();
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      clearMessage();
+
+      if (!form.reportValidity()) return;
+
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!/^[0-9]{10}$/.test(phone)) {
+        showMessage(
+          "Please enter a valid 10-digit contact number.",
+          "error"
+        );
+        return;
+      }
+
+      const photoFile = photoInput.files[0];
+
+      if (!photoFile || !photoDataUrl) {
+        showMessage(
+          "Please select a complaint photo before submitting.",
+          "error"
+        );
+        return;
+      }
+
+      if (typeof google === "undefined" ||
+          !google.script ||
+          !google.script.run) {
+        showMessage(
+          "Please open this form using the deployed Google Apps Script web app URL.",
+          "error"
+        );
+        return;
+      }
+
+      const payload = {
+        requestType: "Complaint",
+        name: document.getElementById("name").value.trim(),
+        phone: phone,
+        ward: document.getElementById("ward").value,
+        category: document.getElementById("category").value,
+        description: document.getElementById("description").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        suggestions: document.getElementById("suggestions").value.trim(),
+        photoData: photoDataUrl,
+        photoName: photoFile.name,
+        photoMimeType: photoFile.type
+      };
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting Complaint...";
+
+      google.script.run
+        .withSuccessHandler(function (result) {
+          submitButton.disabled = false;
+          submitButton.textContent = "Submit Complaint";
+
+          if (result && result.success) {
+            form.reset();
+            photoDataUrl = "";
+            photoPreview.style.display = "none";
+            photoPreview.removeAttribute("src");
+
+            showMessage(
+              result.message ||
+              "Your complaint has been submitted successfully." +
+              (result.complaintId ? " Complaint ID: " + result.complaintId : ""),
+              "success"
+            );
+          } else {
+            showMessage(
+              result && result.message
+                ? result.message
+                : "Complaint submission could not be confirmed. Please contact the Village Administration.",
+              "error"
+            );
+          }
+        })
+        .withFailureHandler(function (error) {
+          submitButton.disabled = false;
+          submitButton.textContent = "Submit Complaint";
+
+          showMessage(
+            error && error.message
+              ? error.message
+              : "An error occurred while submitting your complaint.",
+            "error"
+          );
+        })
+        .submitComplaint(payload);
+    });
+  </script>
+
+</body>
+</html>

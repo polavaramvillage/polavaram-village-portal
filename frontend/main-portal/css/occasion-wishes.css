@@ -1,0 +1,312 @@
+
+/* =========================================================
+   POLAVARAM VILLAGE — OCCASION WISHES
+   Responsive greeting banner
+   ========================================================= */
+
+/* Hide the section when no occasion is active */
+.occasion-wishes[hidden],
+.occasion-wishes-image-wrap[hidden] {
+  display: none !important;
+}
+
+/* Main section */
+.occasion-wishes {
+  position: relative;
+  width: min(1320px, calc(100% - 40px));
+  margin: 28px auto;
+  padding: 0;
+  overflow: hidden;
+
+  color: #23452d;
+
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(255, 255, 255, 0.95),
+      transparent 35%
+    ),
+    linear-gradient(
+      125deg,
+      #fffdf2 0%,
+      #f2f8ed 48%,
+      #fff8e7 100%
+    );
+
+  border: 1px solid rgba(184, 151, 76, 0.28);
+  border-radius: 22px;
+
+  box-shadow:
+    0 12px 35px rgba(38, 73, 42, 0.09),
+    inset 0 0 35px rgba(255, 255, 255, 0.6);
+
+  animation: occasionFadeIn 0.7s ease both;
+}
+
+/* Inner layout */
+.occasion-wishes-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+
+  min-height: 190px;
+  padding: 34px 48px;
+}
+
+/* Text content */
+.occasion-wishes-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+/* Occasion name */
+.occasion-wishes-eyebrow {
+  margin: 0 0 10px;
+
+  color: #a47b2e;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Main title */
+.occasion-wishes-copy h2 {
+  margin: 0 0 12px;
+
+  color: #174c2b;
+
+  font-family: inherit;
+  font-size: clamp(25px, 3.2vw, 39px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* Greeting message */
+.occasion-wishes-copy > p:not(.occasion-wishes-eyebrow) {
+  max-width: 720px;
+  margin: 0;
+
+  color: #52634f;
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Sign-off */
+.occasion-wishes-signoff {
+  display: inline-block;
+  margin-top: 17px;
+
+  color: #8c6b2d;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* Greeting image */
+.occasion-wishes-image-wrap {
+  position: relative;
+  z-index: 2;
+
+  width: clamp(145px, 20vw, 245px);
+  aspect-ratio: 1 / 1;
+
+  overflow: hidden;
+
+  border: 5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+
+  box-shadow: 0 9px 24px rgba(38, 73, 42, 0.15);
+}
+
+.occasion-wishes-image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Decorative elements */
+.occasion-wishes-decoration {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+
+  color: rgba(184, 151, 76, 0.30);
+
+  font-size: 35px;
+  pointer-events: none;
+}
+
+.occasion-wishes-decoration-end {
+  top: auto;
+  right: 22px;
+  bottom: 10px;
+  left: auto;
+
+  font-size: 42px;
+}
+
+/* Animation */
+@keyframes occasionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   FOOTER — MANAGE OCCASIONS BUTTON
+========================================================= */
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.footer-copyright {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.occasion-admin-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 9px 16px;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+
+  background: #174c2b;
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.occasion-admin-link:hover {
+  background: #236b3c;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
+}
+
+.occasion-admin-link:focus-visible {
+  outline: 3px solid #e6c76a;
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+  .occasion-wishes-inner {
+    gap: 20px;
+    padding: 30px;
+  }
+
+  .occasion-wishes-image-wrap {
+    width: 170px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .occasion-wishes {
+    width: calc(100% - 24px);
+    margin: 18px auto;
+    border-radius: 16px;
+  }
+
+  .occasion-wishes-inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 22px;
+    text-align: center;
+  }
+
+  .occasion-wishes-copy h2 {
+    font-size: 26px;
+  }
+
+  .occasion-wishes-copy > p:not(.occasion-wishes-eyebrow) {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .occasion-wishes-image-wrap {
+    width: min(210px, 75%);
+    margin: 0 auto;
+  }
+
+  .occasion-wishes-decoration {
+    top: 8px;
+    left: 10px;
+    font-size: 25px;
+  }
+
+  .occasion-wishes-decoration-end {
+    top: auto;
+    right: 10px;
+    bottom: 5px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-copyright {
+    justify-content: center;
+  }
+
+  .occasion-admin-link {
+    margin-top: 5px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .occasion-wishes {
+    animation: none;
+  }
+
+  .occasion-admin-link {
+    transition: none;
+  }
+}

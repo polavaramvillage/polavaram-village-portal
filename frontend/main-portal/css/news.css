@@ -1,0 +1,1130 @@
+
+/* =========================================================
+   POLAVARAM VILLAGE PANCHAYAT
+   NEWS & ANNOUNCEMENTS PAGE
+   Premium Green + Soft Gold Design
+   Desktop + Tablet + Mobile
+========================================================= */
+
+/* =========================================================
+   PAGE BASE
+========================================================= */
+
+.news-page {
+  width: 92%;
+  max-width: 1500px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 24px 0 42px;
+  color: #203126;
+}
+
+.news-page *,
+.news-page *::before,
+.news-page *::after {
+  box-sizing: border-box;
+}
+
+.news-page button,
+.news-page input {
+  font: inherit;
+}
+
+
+/* =========================================================
+   PAGE BANNER
+========================================================= */
+
+.news-banner {
+  position: relative;
+  min-height: 230px;
+  margin-bottom: 22px;
+  padding: 38px 45px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(255, 255, 255, .17),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 95% 100%,
+      rgba(207, 174, 76, .20),
+      transparent 35%
+    ),
+    linear-gradient(
+      120deg,
+      #06491e,
+      #08732b 58%,
+      #159638
+    );
+  border: 1px solid rgba(202, 174, 92, .55);
+  border-radius: 22px;
+  box-shadow: 0 9px 23px rgba(8, 83, 35, .16);
+}
+
+.news-banner::before,
+.news-banner::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.news-banner::before {
+  width: 270px;
+  height: 270px;
+  right: 50px;
+  top: -125px;
+}
+
+.news-banner::after {
+  width: 190px;
+  height: 190px;
+  right: 95px;
+  bottom: -120px;
+}
+
+.news-banner-content {
+  position: static;
+  z-index: 2;
+  max-width: calc(100% - 220px);
+}
+
+.news-overline {
+  display: inline-block;
+  margin-bottom: 11px;
+  color: #f3d98d;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.news-banner h1 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4vw, 49px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.news-banner-content > p {
+  max-width: 700px;
+  margin: 0;
+  color: rgba(255, 255, 255, .91);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.news-banner-decoration {
+  position: absolute;
+  top: 50%;
+  right: 45px;
+  width: 145px;
+  height: 145px;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, .11);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 35px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
+}
+
+.news-banner-decoration span {
+  font-size: 65px;
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .17));
+}
+
+.news-banner-decoration span {
+  font-size: 76px;
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .17));
+}
+
+
+/* =========================================================
+   INTRODUCTION
+========================================================= */
+
+.news-intro {
+  min-height: 90px;
+  margin-bottom: 30px;
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  background: linear-gradient(120deg, #f1faf1, #fbfdf7);
+  border: 1px solid #dcebdc;
+  border-left: 5px solid #159638;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(23, 81, 39, .06);
+}
+
+.news-intro-icon {
+  width: 55px;
+  height: 55px;
+  flex: 0 0 55px;
+  display: grid;
+  place-items: center;
+  background: #e0f2e2;
+  border: 1px solid #c7e3cb;
+  border-radius: 15px;
+}
+
+.news-intro-icon span {
+  font-size: 28px;
+}
+
+.news-intro-text {
+  min-width: 0;
+}
+
+.news-intro-text h2 {
+  margin: 0 0 4px;
+  color: #075b25;
+  font-family: Georgia, serif;
+  font-size: 21px;
+}
+
+.news-intro-text p {
+  margin: 0;
+  color: #647267;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+
+/* =========================================================
+   COMMON SECTION HEADINGS
+========================================================= */
+
+.news-section-heading,
+.news-list-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.news-small-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #a08035;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.7px;
+}
+
+.news-section-heading h2,
+.news-list-heading h2 {
+  margin: 0;
+  color: #124b26;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(23px, 2.1vw, 29px);
+  line-height: 1.3;
+}
+
+
+/* =========================================================
+   CATEGORY SECTION
+========================================================= */
+
+.news-category-section {
+  margin-bottom: 37px;
+}
+
+.news-section-heading {
+  margin-bottom: 17px;
+}
+
+.news-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.news-category {
+  min-width: 0;
+  min-height: 105px;
+  padding: 15px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #245132;
+  background: linear-gradient(145deg, #fff, #f7fbf6);
+  border: 1px solid #dce9dd;
+  border-radius: 15px;
+  box-shadow: 0 4px 11px rgba(30, 76, 39, .07);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform .2s ease,
+    background .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.news-category:hover {
+  transform: translateY(-3px);
+  background: #eff9ef;
+  border-color: #9bcba1;
+  box-shadow: 0 7px 15px rgba(25, 103, 45, .11);
+}
+
+.news-category.active {
+  color: #fff;
+  background: linear-gradient(135deg, #159638, #075b25);
+  border-color: #08752b;
+  box-shadow: 0 6px 15px rgba(8, 104, 41, .21);
+}
+
+.category-icon {
+  font-size: 27px;
+  line-height: 1.1;
+}
+
+.news-category > span:last-child {
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.news-category:focus-visible {
+  outline: 3px solid #d4ad51;
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   NEWS LIST SECTION
+========================================================= */
+
+.news-list-section {
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #e0e9df;
+  border-radius: 19px;
+  box-shadow: 0 6px 20px rgba(27, 72, 37, .07);
+}
+
+.news-list-heading {
+  align-items: center;
+  margin-bottom: 19px;
+}
+
+.news-count {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  color: #075b25;
+  background: #eaf6eb;
+  border: 1px solid #d2e8d5;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   SEARCH AREA
+========================================================= */
+
+.news-search-area {
+  margin-bottom: 20px;
+}
+
+.news-search-box {
+  width: 100%;
+  min-height: 53px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8fbf8;
+  border: 1px solid #dce8dd;
+  border-radius: 12px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.news-search-box:focus-within {
+  border-color: #4ba866;
+  box-shadow: 0 0 0 3px rgba(39, 148, 68, .10);
+}
+
+.search-icon {
+  color: #43834f;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.news-search-box input {
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0;
+  color: #203126;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-size: 14px;
+}
+
+.news-search-box input::placeholder {
+  color: #89968c;
+}
+
+.clear-search {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: #54705a;
+  background: #e8f1e9;
+  border: 0;
+  border-radius: 50%;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.clear-search.visible {
+  display: flex;
+}
+
+.search-hint {
+  margin: 7px 0 0 4px;
+  color: #849087;
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   ANNOUNCEMENT RESULTS
+========================================================= */
+
+.news-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.news-card {
+  min-width: 0;
+  padding: 19px;
+  background: linear-gradient(145deg, #fff, #fbfdf9);
+  border: 1px solid #e0e9df;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(27, 72, 37, .05);
+}
+
+.news-card[hidden],
+.news-empty-state[hidden] {
+  display: none !important;
+}
+
+.news-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.news-card-category {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  color: #075b25;
+  background: #e9f6e9;
+  border: 1px solid #d2e9d4;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.news-card-date {
+  color: #7d897e;
+  font-size: 11px;
+}
+
+.news-card h3 {
+  margin: 0 0 9px;
+  color: #174b28;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.news-card-description {
+  margin: 0 0 15px;
+  color: #5e6d61;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.news-card-attachments {
+  padding-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid #e9eee8;
+}
+
+.news-attachment-link {
+  min-height: 35px;
+  padding: 7px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #075b25;
+  background: #f0f8f0;
+  border: 1px solid #d7e9d8;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background .2s ease;
+}
+
+.news-attachment-link:hover {
+  background: #e0f1e1;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.news-empty-state {
+  grid-column: 1 / -1;
+  min-height: 260px;
+  padding: 36px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(225, 241, 226, .55),
+      transparent 55%
+    ),
+    #fbfdfb;
+  border: 1px dashed #cbdccb;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.empty-news-icon {
+  width: 75px;
+  height: 75px;
+  margin-bottom: 14px;
+  display: grid;
+  place-items: center;
+  background: #eaf5eb;
+  border: 1px solid #d6e9d8;
+  border-radius: 50%;
+  font-size: 37px;
+}
+
+.news-empty-state h3 {
+  margin: 0 0 8px;
+  color: #17532b;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.news-empty-state p {
+  max-width: 520px;
+  margin: 0;
+  color: #738075;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.empty-news-note {
+  margin-top: 13px;
+  color: #a08035;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+
+/* =========================================================
+   INFORMATION NOTE
+========================================================= */
+
+.news-information-note {
+  margin-top: 25px;
+  padding: 17px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  background: #fffaf0;
+  border: 1px solid #eee1bb;
+  border-radius: 13px;
+}
+
+.information-note-icon {
+  flex: 0 0 auto;
+  font-size: 23px;
+}
+
+.news-information-note h3 {
+  margin: 0 0 5px;
+  color: #795c1e;
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.news-information-note p {
+  margin: 0;
+  color: #766b52;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+
+/* =========================================================
+   TELUGU LANGUAGE FONT
+========================================================= */
+
+.news-page [data-te],
+.news-banner [data-te] {
+  font-family:
+    "Noto Sans Telugu",
+    "Gautami",
+    "Nirmala UI",
+    sans-serif;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (min-width: 651px) and (max-width: 1000px) {
+
+  .news-page {
+    width: 94%;
+    padding-top: 19px;
+  }
+
+  .news-banner {
+    min-height: 210px;
+    padding: 32px;
+  }
+
+  .news-category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .news-results {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+  .news-page {
+    width: 92%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 15px 0 28px;
+  }
+
+  /* Banner */
+
+  .news-banner {
+    min-height: 190px;
+    margin-bottom: 15px;
+    padding: 25px 19px;
+    border-radius: 16px;
+  }
+
+  .news-banner::before {
+    width: 170px;
+    height: 170px;
+    right: -60px;
+    top: -75px;
+  }
+
+  .news-banner::after {
+    width: 120px;
+    height: 120px;
+    right: -35px;
+    bottom: -75px;
+  }
+
+  .news-banner-content {
+    max-width: 100%;
+  }
+
+  .news-overline {
+    margin-bottom: 9px;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .news-banner h1 {
+    max-width: 100%;
+    margin-bottom: 9px;
+    font-size: clamp(27px, 7vw, 34px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .news-banner-content > p {
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .news-banner-decoration {
+    display: none;
+  }
+
+
+  /* Introduction */
+
+  .news-intro {
+    min-height: 75px;
+    margin-bottom: 23px;
+    padding: 12px;
+    gap: 11px;
+    border-radius: 12px;
+  }
+
+  .news-intro-icon {
+    width: 43px;
+    height: 43px;
+    flex-basis: 43px;
+    border-radius: 11px;
+  }
+
+  .news-intro-icon span {
+    font-size: 23px;
+  }
+
+  .news-intro-text h2 {
+    font-size: 17px;
+  }
+
+  .news-intro-text p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+
+  /* Section headings */
+
+  .news-small-label {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .news-section-heading h2,
+  .news-list-heading h2 {
+    font-size: 22px;
+  }
+
+
+  /* Category grid */
+
+  .news-category-section {
+    margin-bottom: 25px;
+  }
+
+  .news-section-heading {
+    margin-bottom: 13px;
+  }
+
+  .news-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .news-category {
+    min-height: 91px;
+    padding: 11px 7px;
+    gap: 7px;
+    border-radius: 12px;
+  }
+
+  .category-icon {
+    font-size: 23px;
+  }
+
+  .news-category > span:last-child {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+
+  /* News list */
+
+  .news-list-section {
+    padding: 16px 12px;
+    border-radius: 14px;
+  }
+
+  .news-list-heading {
+    align-items: flex-start;
+    margin-bottom: 14px;
+    gap: 8px;
+  }
+
+  .news-list-heading h2 {
+    max-width: 230px;
+    font-size: 20px;
+  }
+
+  .news-count {
+    margin-top: 14px;
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+
+
+  /* Search */
+
+  .news-search-area {
+    margin-bottom: 15px;
+  }
+
+  .news-search-box {
+    min-height: 47px;
+    padding: 0 10px;
+    gap: 8px;
+    border-radius: 10px;
+  }
+
+  .search-icon {
+    font-size: 25px;
+  }
+
+  .news-search-box input {
+    height: 45px;
+    font-size: 12px;
+  }
+
+  .search-hint {
+    font-size: 10px;
+  }
+
+
+  /* Cards */
+
+  .news-results {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .news-card {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .news-card h3 {
+    font-size: 17px;
+  }
+
+  .news-card-description {
+    font-size: 12px;
+  }
+
+  .news-card-attachments {
+    gap: 7px;
+  }
+
+  .news-attachment-link {
+    font-size: 10px;
+  }
+
+
+  /* Empty state */
+
+  .news-empty-state {
+    min-height: 225px;
+    padding: 26px 13px;
+    border-radius: 12px;
+  }
+
+  .empty-news-icon {
+    width: 62px;
+    height: 62px;
+    font-size: 30px;
+  }
+
+  .news-empty-state h3 {
+    font-size: 19px;
+  }
+
+  .news-empty-state p {
+    font-size: 11px;
+    line-height: 1.65;
+  }
+
+
+  /* Information note */
+
+  .news-information-note {
+    margin-top: 17px;
+    padding: 13px;
+    gap: 9px;
+    border-radius: 11px;
+  }
+
+  .information-note-icon {
+    font-size: 19px;
+  }
+
+  .news-information-note h3 {
+    font-size: 12px;
+  }
+
+  .news-information-note p {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE DEVICES
+========================================================= */
+
+@media (max-width: 380px) {
+
+  .news-page {
+    width: 94%;
+  }
+
+  .news-banner {
+    padding: 22px 15px;
+  }
+
+  .news-banner h1 {
+    font-size: 26px;
+  }
+
+  .news-category-grid {
+    gap: 7px;
+  }
+
+  .news-category {
+    min-height: 85px;
+    padding: 9px 5px;
+  }
+
+  .news-category > span:last-child {
+    font-size: 10px;
+  }
+
+  .news-list-section {
+    padding: 13px 9px;
+  }
+
+  .news-list-heading h2 {
+    font-size: 18px;
+  }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .news-category,
+  .news-attachment-link,
+  .news-search-box {
+    transition: none;
+  }
+
+  .news-category:hover {
+    transform: none;
+  }
+
+}
+
+
+/* =========================================================
+   NEWS PAGE — MATCH ACHIEVEMENTS PAGE DESIGN
+========================================================= */
+
+/* 1. Soft sage-green background on both sides */
+body:has(.news-page) {
+  background:
+    linear-gradient(
+      90deg,
+      #eaf5eb 0%,
+      #f3f8f1 7%,
+      #ffffff 17%,
+      #ffffff 83%,
+      #f3f8f1 93%,
+      #eaf5eb 100%
+    );
+}
+
+/* 2. Match achievements content width */
+.news-page {
+  width: min(1250px, calc(100% - 240px));
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 24px 0 52px;
+  position: relative;
+}
+
+/* 3. Small matching side decorations */
+.news-page::before,
+.news-page::after {
+  content: "✦";
+  position: absolute;
+  top: 240px;
+  color: #27834b;
+  font-size: 23px;
+  opacity: .55;
+  pointer-events: none;
+}
+
+.news-page::before {
+  left: -65px;
+}
+
+.news-page::after {
+  right: -65px;
+}
+
+/* 4. Match achievements hero banner */
+.news-banner {
+  min-height: 245px;
+  padding: 42px 52px;
+  border: 0;
+  border-radius: 26px;
+  background:
+    linear-gradient(
+      112deg,
+      #075526 0%,
+      #087b35 58%,
+      #3b9b4d 100%
+    );
+  box-shadow: 0 14px 30px rgba(14, 91, 43, .14);
+}
+
+/* 5. Hero heading size */
+.news-banner h1 {
+  font-family: inherit;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* 6. Show the announcement icon properly */
+.news-banner-decoration {
+  right: 55px;
+  width: 165px;
+  height: 165px;
+  border-radius: 34px;
+}
+
+.news-banner-decoration span {
+  font-size: 76px;
+}
+
+/* 7. Matching introduction panel */
+.news-intro {
+  min-height: 90px;
+  margin: 24px 0 38px;
+  padding: 20px 25px;
+  border-radius: 18px;
+  background: linear-gradient(105deg, #f1faf1, #fbfdf9);
+  box-shadow: 0 7px 18px rgba(25, 74, 39, .045);
+}
+
+/* 8. Balanced section headings */
+.news-section-heading h2,
+.news-list-heading h2 {
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.3;
+}
+
+/* 9. Softer category cards */
+.news-category {
+  border-radius: 17px;
+  box-shadow: 0 8px 20px rgba(27, 69, 37, .055);
+}
+
+/* 10. Matching announcement container */
+.news-list-section {
+  border-radius: 19px;
+  box-shadow: 0 8px 22px rgba(27, 69, 37, .055);
+}
+
+/* 11. Mobile and tablet */
+@media (max-width: 950px) {
+  body:has(.news-page) {
+    background: #ffffff;
+  }
+
+  .news-page {
+    width: 94%;
+    max-width: 100%;
+  }
+
+  .news-page::before,
+  .news-page::after {
+    display: none;
+  }
+
+  .news-banner {
+    padding: 32px;
+  }
+
+  .news-banner-decoration {
+    right: 25px;
+  }
+}
+
+@media (max-width: 650px) {
+  .news-page {
+    width: 92%;
+    padding: 15px 0 28px;
+  }
+
+  .news-banner {
+    min-height: 190px;
+    padding: 25px 19px;
+    border-radius: 16px;
+  }
+
+  .news-banner-decoration {
+    display: none;
+  }
+
+  .news-banner h1 {
+    font-size: clamp(27px, 7vw, 34px);
+  }
+}

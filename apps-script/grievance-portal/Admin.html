@@ -1,0 +1,1372 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f7f1;
+      color: #263b2b;
+    }
+
+    header {
+      background: #176b35;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 25px auto;
+      padding: 15px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .card, .section {
+      background: white;
+      padding: 22px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #00000012;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: #52645a;
+    }
+
+    .number {
+      font-size: 32px;
+      font-weight: bold;
+      color: #176b35;
+    }
+
+    .section {
+      margin-top: 25px;
+      overflow-x: auto;
+    }
+
+    button {
+      background: #176b35;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    button:hover { background: #105128; }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    input, select, textarea {
+      box-sizing: border-box;
+      max-width: 100%;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin-top: 7px;
+    }
+
+    .search-input {
+      width: 70%;
+      min-width: 230px;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      min-width: 600px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+      overflow-wrap: anywhere;
+    }
+
+    th { background: #e8f2e9; }
+
+    #message, #searchMessage, #updateMessage,
+    #assignmentMessage {
+      margin: 15px 0;
+    }
+
+    .success {
+      color: #176b35;
+      font-weight: bold;
+    }
+
+    .error {
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    .details-table {
+      min-width: 0;
+      margin-top: 15px;
+    }
+
+    .details-table th { width: 30%; }
+
+    .status {
+      font-weight: bold;
+      color: #176b35;
+    }
+
+    .hidden { display: none; }
+
+    .ward-table { min-width: 750px; }
+
+    .ward-table tbody tr { cursor: pointer; }
+
+    .ward-table tbody tr:hover { background: #f0f7f0; }
+
+    .copy-button {
+      padding: 7px 10px;
+      font-size: 12px;
+      margin: 2px;
+    }
+
+    .suggestion-cell {
+      min-width: 180px;
+      max-width: 300px;
+      white-space: pre-wrap;
+    }
+
+    .ward-heading {
+      color: #176b35;
+      margin-top: 25px;
+    }
+
+    .assignment-table { min-width: 650px; }
+
+    .assignment-note {
+      color: #52645a;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .search-input { width: 100%; }
+
+      .section { padding: 15px; }
+
+      header { padding: 15px; }
+
+      .container { padding: 10px; }
+
+      .card { padding: 17px; }
+
+      button {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>Polavaram Village Panchayat</h2>
+  <p>గ్రామ ఫిర్యాదుల నిర్వహణ వ్యవస్థ</p>
+  <h3>Administrator Dashboard</h3>
+</header>
+
+<div class="container">
+
+  <h2>Welcome, Administrator</h2>
+
+  <button onclick="loadDashboard()">Refresh Dashboard</button>
+
+  <div id="message">Loading dashboard data...</div>
+
+  <!-- DASHBOARD CARDS -->
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Total Complaints</h3>
+      <div class="number" id="total">--</div>
+    </div>
+
+    <div class="card">
+      <h3>Today's Complaints</h3>
+      <div class="number" id="today">--</div>
+    </div>
+
+    <div class="card">
+      <h3>Pending</h3>
+      <div class="number" id="pending">--</div>
+    </div>
+
+    <div class="card">
+      <h3>Under Review</h3>
+      <div class="number" id="underReview">--</div>
+    </div>
+
+    <div class="card">
+      <h3>In Progress</h3>
+      <div class="number" id="inProgress">--</div>
+    </div>
+
+    <div class="card">
+      <h3>Resolved</h3>
+      <div class="number" id="resolved">--</div>
+    </div>
+
+  </div>
+
+  <!-- SEARCH COMPLAINT -->
+
+  <div class="section">
+
+    <h3>Search Complaint</h3>
+
+    <input
+      type="text"
+      id="searchComplaintId"
+      class="search-input"
+      placeholder="Enter Complaint ID"
+      onkeydown="if(event.key === 'Enter') searchComplaintRecord()"
+    >
+
+    <button onclick="searchComplaintRecord()">Search</button>
+    <button onclick="clearSearch()">Clear</button>
+
+    <div id="searchMessage"></div>
+
+    <div id="searchResult"></div>
+
+    <!-- UPDATE COMPLAINT PANEL -->
+
+    <div id="updatePanel" class="hidden">
+
+      <h3>Update Complaint</h3>
+
+      <label for="newStatus">Complaint Status</label>
+
+      <select id="newStatus">
+        <option value="Submitted">Submitted</option>
+        <option value="Under Review">Under Review</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+
+      <label for="adminRemarks">Admin Remarks</label>
+
+      <textarea
+        id="adminRemarks"
+        rows="4"
+        maxlength="2000"
+        placeholder="Enter action taken or remarks..."
+      ></textarea>
+
+      <button
+        id="saveUpdateButton"
+        onclick="saveComplaintUpdate()"
+      >
+        Save Update
+      </button>
+
+      <div id="updateMessage"></div>
+
+    </div>
+
+  </div>
+
+  <!-- WARD-WISE REPORTING -->
+
+  <div class="section">
+
+    <h3>Ward-wise Complaint & Development Report</h3>
+
+    <p>View complaints and development suggestions by ward.</p>
+
+    <table class="ward-table">
+
+      <thead>
+        <tr>
+          <th>Ward</th>
+          <th>Total</th>
+          <th>Pending</th>
+          <th>Under Review</th>
+          <th>In Progress</th>
+          <th>Resolved</th>
+          <th>Suggestions</th>
+        </tr>
+      </thead>
+
+      <tbody id="wardSummaryRows">
+        <tr>
+          <td colspan="7">Loading ward report...</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <label for="wardSelector">Select Ward</label>
+
+    <select id="wardSelector" onchange="showWardDetails()">
+      <option value="">Select a Ward</option>
+      <option value="1">Ward 1</option>
+      <option value="2">Ward 2</option>
+      <option value="3">Ward 3</option>
+      <option value="4">Ward 4</option>
+      <option value="5">Ward 5</option>
+      <option value="6">Ward 6</option>
+      <option value="7">Ward 7</option>
+      <option value="8">Ward 8</option>
+      <option value="9">Ward 9</option>
+      <option value="10">Ward 10</option>
+    </select>
+
+    <div id="wardDetails">
+      Select a ward to view its complaints and suggestions.
+    </div>
+
+    <div id="copyMessage"></div>
+
+  </div>
+
+  <!-- PRESIDENT: WARD MEMBER ASSIGNMENT -->
+
+  <div class="section">
+
+    <h3>Ward Member Complaint Assignment</h3>
+
+    <p class="assignment-note">
+      Assign a complaint to the Ward Member responsible for that ward.
+      Only the President should perform assignments and reassignments.
+    </p>
+
+    <label for="assignComplaintId">Complaint ID</label>
+
+    <input
+      type="text"
+      id="assignComplaintId"
+      placeholder="Enter the complaint ID"
+    >
+
+    <label for="assignWard">Ward Number</label>
+
+    <select id="assignWard" onchange="selectWardMember()">
+      <option value="">Select Ward</option>
+      <option value="1">Ward 1</option>
+      <option value="2">Ward 2</option>
+      <option value="3">Ward 3</option>
+      <option value="4">Ward 4</option>
+      <option value="5">Ward 5</option>
+      <option value="6">Ward 6</option>
+      <option value="7">Ward 7</option>
+      <option value="8">Ward 8</option>
+      <option value="9">Ward 9</option>
+      <option value="10">Ward 10</option>
+    </select>
+
+    <label for="assignUsername">Ward Member Account</label>
+
+    <select id="assignUsername">
+      <option value="">Select Ward Member</option>
+    </select>
+
+    <button
+      id="assignButton"
+      onclick="assignWardComplaint()"
+    >
+      Assign & Confirm
+    </button>
+
+    <div id="assignmentMessage"></div>
+
+    <h3>Current Ward Member Assignments</h3>
+
+    <button onclick="loadPresidentAssignments()">
+      Refresh Assignments
+    </button>
+
+    <table class="assignment-table">
+
+      <thead>
+        <tr>
+          <th>Complaint ID</th>
+          <th>Ward</th>
+          <th>Ward Member</th>
+          <th>Assignment Status</th>
+          <th>Work Status</th>
+        </tr>
+      </thead>
+
+      <tbody id="assignmentRows">
+        <tr>
+          <td colspan="5">Loading assignments...</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <!-- RECENT COMPLAINTS -->
+
+  <div class="section">
+
+    <h3>Recent Complaints</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Complaint ID</th>
+          <th>Date</th>
+          <th>Request Type</th>
+          <th>Ward</th>
+          <th>Category</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody id="complaintRows">
+        <tr>
+          <td colspan="6">Loading complaints...</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+<script>
+
+let currentComplaintId = "";
+let wardDashboardData = null;
+
+
+// ==================================
+// LOAD ADMIN DASHBOARD
+// ==================================
+
+function loadDashboard() {
+
+  document.getElementById("message").textContent =
+    "Loading dashboard data...";
+
+  google.script.run
+
+    .withSuccessHandler(function(data) {
+
+      document.getElementById("total").textContent = data.total;
+      document.getElementById("today").textContent = data.today;
+      document.getElementById("pending").textContent = data.pending;
+      document.getElementById("underReview").textContent = data.underReview;
+      document.getElementById("inProgress").textContent = data.inProgress;
+      document.getElementById("resolved").textContent = data.resolved;
+
+      const tbody = document.getElementById("complaintRows");
+
+      tbody.innerHTML = "";
+
+      if (!data.recentComplaints ||
+          data.recentComplaints.length === 0) {
+
+        tbody.innerHTML =
+          '<tr><td colspan="6">No complaints found.</td></tr>';
+
+      } else {
+
+        data.recentComplaints.forEach(function(item) {
+
+          const tr = document.createElement("tr");
+
+          [
+            item.complaintId,
+            item.submittedDate,
+            item.requestType,
+            item.ward,
+            item.category,
+            item.status
+          ].forEach(function(value) {
+
+            const td = document.createElement("td");
+            td.textContent = value || "-";
+            tr.appendChild(td);
+
+          });
+
+          tbody.appendChild(tr);
+
+        });
+
+      }
+
+      document.getElementById("message").textContent =
+        "Dashboard updated successfully.";
+
+    })
+
+    .withFailureHandler(function(error) {
+
+      document.getElementById("message").textContent =
+        "Unable to load dashboard: " + error.message;
+
+    })
+
+    .getAdminDashboardData();
+
+  loadWardDashboard();
+
+}
+
+
+// ==================================
+// LOAD WARD-WISE REPORT
+// ==================================
+
+function loadWardDashboard() {
+
+  const tbody = document.getElementById("wardSummaryRows");
+
+  tbody.innerHTML =
+    '<tr><td colspan="7">Loading ward report...</td></tr>';
+
+  google.script.run
+
+    .withSuccessHandler(function(data) {
+
+      wardDashboardData = data;
+
+      renderWardSummary(data.wardSummary);
+
+      const selectedWard =
+        document.getElementById("wardSelector").value;
+
+      if (selectedWard) {
+        showWardDetails();
+      }
+
+    })
+
+    .withFailureHandler(function(error) {
+
+      tbody.innerHTML =
+        '<tr><td colspan="7">Unable to load ward report: ' +
+        escapeHtml(error.message) +
+        '</td></tr>';
+
+    })
+
+    .getWardWiseDashboardData();
+
+}
+
+
+// ==================================
+// DISPLAY WARD SUMMARY
+// ==================================
+
+function renderWardSummary(summary) {
+
+  const tbody = document.getElementById("wardSummaryRows");
+
+  tbody.innerHTML = "";
+
+  if (!summary || summary.length === 0) {
+
+    tbody.innerHTML =
+      '<tr><td colspan="7">No ward records found.</td></tr>';
+
+    return;
+  }
+
+  summary.forEach(function(item) {
+
+    const tr = document.createElement("tr");
+
+    const values = [
+      item.ward,
+      item.total,
+      item.pending,
+      item.underReview,
+      item.inProgress,
+      item.resolved,
+      item.suggestionCount
+    ];
+
+    values.forEach(function(value) {
+
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
+
+    });
+
+    tr.addEventListener("click", function() {
+
+      const wardNumber = item.ward.replace(/\D/g, "");
+
+      document.getElementById("wardSelector").value = wardNumber;
+
+      showWardDetails();
+
+    });
+
+    tbody.appendChild(tr);
+
+  });
+
+}
+
+
+// ==================================
+// SHOW SELECTED WARD DETAILS
+// ==================================
+
+function showWardDetails() {
+
+  const wardNumber =
+    document.getElementById("wardSelector").value;
+
+  const container = document.getElementById("wardDetails");
+
+  document.getElementById("copyMessage").textContent = "";
+
+  if (!wardNumber) {
+
+    container.textContent =
+      "Select a ward to view its complaints and suggestions.";
+
+    return;
+  }
+
+  if (!wardDashboardData ||
+      !wardDashboardData.wardDetails ||
+      !wardDashboardData.wardDetails[wardNumber]) {
+
+    container.textContent = "Ward information is not available.";
+
+    return;
+  }
+
+  const ward = wardDashboardData.wardDetails[wardNumber];
+
+  container.innerHTML = "";
+
+  const heading = document.createElement("h3");
+  heading.className = "ward-heading";
+  heading.textContent = ward.ward + " – Complaints and Suggestions";
+
+  container.appendChild(heading);
+
+  const count = document.createElement("p");
+
+  count.textContent =
+    "Total: " + ward.total +
+    " | Pending: " + ward.pending +
+    " | Under Review: " + ward.underReview +
+    " | In Progress: " + ward.inProgress +
+    " | Resolved: " + ward.resolved +
+    " | Development Suggestions: " + ward.suggestionCount;
+
+  container.appendChild(count);
+
+  if (!ward.complaints || ward.complaints.length === 0) {
+
+    const empty = document.createElement("p");
+    empty.textContent = "No complaints found for this ward.";
+
+    container.appendChild(empty);
+
+    return;
+  }
+
+  const table = document.createElement("table");
+  table.className = "ward-table";
+
+  const thead = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+
+  [
+    "Complaint ID",
+    "Date",
+    "Name",
+    "Category",
+    "Location",
+    "Status",
+    "Problem Description",
+    "Development Suggestions",
+    "Share ID"
+  ].forEach(function(label) {
+
+    const th = document.createElement("th");
+    th.textContent = label;
+    headerRow.appendChild(th);
+
+  });
+
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+
+  ward.complaints.forEach(function(item) {
+
+    const tr = document.createElement("tr");
+
+    const values = [
+      item.complaintId,
+      item.submittedDate,
+      item.name,
+      item.category,
+      item.location,
+      item.status,
+      item.description,
+      item.suggestions
+    ];
+
+    values.forEach(function(value, index) {
+
+      const td = document.createElement("td");
+      td.textContent = value || "-";
+
+      if (index === 7) {
+        td.className = "suggestion-cell";
+      }
+
+      tr.appendChild(td);
+
+    });
+
+    const copyCell = document.createElement("td");
+
+    const copyButton = document.createElement("button");
+    copyButton.className = "copy-button";
+    copyButton.textContent = "Copy ID";
+
+    copyButton.addEventListener("click", function() {
+      copyComplaintId(item.complaintId);
+    });
+
+    copyCell.appendChild(copyButton);
+    tr.appendChild(copyCell);
+
+    tbody.appendChild(tr);
+
+  });
+
+  table.appendChild(tbody);
+  container.appendChild(table);
+
+}
+
+
+// ==================================
+// COPY COMPLAINT ID
+// ==================================
+
+function copyComplaintId(complaintId) {
+
+  const message = document.getElementById("copyMessage");
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+
+    navigator.clipboard.writeText(complaintId)
+
+      .then(function() {
+
+        message.className = "success";
+        message.textContent =
+          "Complaint ID copied: " + complaintId;
+
+      })
+
+      .catch(function() {
+
+        fallbackCopy(complaintId);
+
+      });
+
+  } else {
+
+    fallbackCopy(complaintId);
+
+  }
+
+}
+
+
+function fallbackCopy(complaintId) {
+
+  const textArea = document.createElement("textarea");
+
+  textArea.value = complaintId;
+  textArea.style.position = "fixed";
+  textArea.style.opacity = "0";
+
+  document.body.appendChild(textArea);
+
+  textArea.select();
+
+  let copied = false;
+
+  try {
+    copied = document.execCommand("copy");
+  } catch (error) {
+    copied = false;
+  }
+
+  document.body.removeChild(textArea);
+
+  const message = document.getElementById("copyMessage");
+
+  if (copied) {
+
+    message.className = "success";
+    message.textContent =
+      "Complaint ID copied: " + complaintId;
+
+  } else {
+
+    message.className = "error";
+    message.textContent =
+      "Copy was not available. Please copy manually: " + complaintId;
+
+  }
+
+}
+
+
+// ==================================
+// SEARCH COMPLAINT
+// ==================================
+
+function searchComplaintRecord() {
+
+  const complaintId = document
+    .getElementById("searchComplaintId")
+    .value
+    .trim();
+
+  const message = document.getElementById("searchMessage");
+
+  const result = document.getElementById("searchResult");
+
+  document.getElementById("updatePanel")
+    .classList.add("hidden");
+
+  result.innerHTML = "";
+
+  if (!complaintId) {
+
+    message.className = "error";
+    message.textContent = "Please enter a Complaint ID.";
+
+    return;
+  }
+
+  currentComplaintId = "";
+
+  message.className = "";
+  message.textContent = "Searching complaint...";
+
+  google.script.run
+
+    .withSuccessHandler(function(data) {
+
+      if (!data) {
+
+        message.className = "error";
+        message.textContent = "No complaint found with this ID.";
+
+        return;
+      }
+
+      currentComplaintId = String(data.complaintId);
+
+      message.className = "success";
+      message.textContent = "Complaint found successfully.";
+
+      displayComplaintDetails(data);
+
+      document.getElementById("newStatus").value =
+        data.status || "Submitted";
+
+      document.getElementById("adminRemarks").value =
+        data.adminRemarks || "";
+
+      document.getElementById("updateMessage").textContent = "";
+
+      document.getElementById("updatePanel")
+        .classList.remove("hidden");
+
+      // Copy the complaint ID into the assignment form.
+      document.getElementById("assignComplaintId").value =
+        currentComplaintId;
+
+      // Select the complaint's ward automatically.
+      const wardNumber = String(data.ward || "").replace(/\D/g, "");
+
+      if (wardNumber && Number(wardNumber) >= 1 &&
+          Number(wardNumber) <= 10) {
+
+        document.getElementById("assignWard").value = wardNumber;
+        selectWardMember();
+
+      }
+
+    })
+
+    .withFailureHandler(function(error) {
+
+      message.className = "error";
+      message.textContent =
+        "Search failed: " + error.message;
+
+    })
+
+    .searchComplaint(complaintId);
+
+}
+
+
+// ==================================
+// DISPLAY COMPLAINT DETAILS
+// ==================================
+
+function displayComplaintDetails(data) {
+
+  const result = document.getElementById("searchResult");
+
+  result.innerHTML = "";
+
+  const table = document.createElement("table");
+
+  table.className = "details-table";
+
+  const fields = [
+
+    ["Complaint ID", data.complaintId],
+    ["Submitted Date", data.submittedDate],
+    ["Request Type", data.requestType],
+    ["Name", data.name],
+    ["Phone Number", data.phone],
+    ["Ward Number", data.ward],
+    ["Problem Category", data.category],
+    ["Exact Location", data.location],
+    ["Problem Description", data.description],
+    ["Photo URL", data.photoUrl],
+    ["Development Suggestions", data.suggestions],
+    ["Current Status", data.status],
+    ["Previous Admin Remarks", data.adminRemarks],
+    ["Last Updated", data.lastUpdated]
+
+  ];
+
+  fields.forEach(function(field) {
+
+    const tr = document.createElement("tr");
+
+    const th = document.createElement("th");
+    th.textContent = field[0];
+
+    const td = document.createElement("td");
+
+    if (field[0] === "Photo URL" && field[1]) {
+
+      const link = document.createElement("a");
+
+      link.href = field[1];
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "View Photo";
+
+      td.appendChild(link);
+
+    } else {
+
+      td.textContent = field[1] || "-";
+
+    }
+
+    if (field[0] === "Current Status") {
+      td.className = "status";
+    }
+
+    tr.appendChild(th);
+    tr.appendChild(td);
+
+    table.appendChild(tr);
+
+  });
+
+  result.appendChild(table);
+
+}
+
+
+// ==================================
+// SAVE COMPLAINT STATUS AND REMARKS
+// ==================================
+
+function saveComplaintUpdate() {
+
+  if (!currentComplaintId) {
+    alert("Please search for a complaint first.");
+    return;
+  }
+
+  const newStatus =
+    document.getElementById("newStatus").value;
+
+  const remarks =
+    document.getElementById("adminRemarks").value.trim();
+
+  const button =
+    document.getElementById("saveUpdateButton");
+
+  const message =
+    document.getElementById("updateMessage");
+
+  if (remarks.length > 2000) {
+    message.className = "error";
+    message.textContent = "Remarks cannot exceed 2000 characters.";
+    return;
+  }
+
+  if (!confirm(
+    "Confirm update for complaint " + currentComplaintId + "?"
+  )) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  message.className = "";
+  message.textContent = "Saving complaint update...";
+
+  google.script.run
+
+    .withSuccessHandler(function(response) {
+
+      button.disabled = false;
+      button.textContent = "Save Update";
+
+      message.className = "success";
+
+      message.textContent =
+        "Complaint updated successfully. Status: " +
+        response.status +
+        ". Updated at: " + response.updatedAt;
+
+      searchComplaintRecord();
+
+      loadDashboard();
+
+    })
+
+    .withFailureHandler(function(error) {
+
+      button.disabled = false;
+      button.textContent = "Save Update";
+
+      message.className = "error";
+
+      message.textContent =
+        "Update failed: " + error.message;
+
+    })
+
+    .updateComplaintStatus(
+      currentComplaintId,
+      newStatus,
+      remarks
+    );
+
+}
+
+
+// ==================================
+// CLEAR SEARCH
+// ==================================
+
+function clearSearch() {
+
+  currentComplaintId = "";
+
+  document.getElementById("searchComplaintId").value = "";
+
+  document.getElementById("searchMessage").textContent = "";
+
+  document.getElementById("searchResult").innerHTML = "";
+
+  document.getElementById("updatePanel")
+    .classList.add("hidden");
+
+  document.getElementById("updateMessage").textContent = "";
+
+}
+
+
+// ==================================
+// WARD MEMBER SELECTION
+// ==================================
+
+function selectWardMember() {
+
+  const wardNumber =
+    document.getElementById("assignWard").value;
+
+  const usernameSelect =
+    document.getElementById("assignUsername");
+
+  usernameSelect.innerHTML =
+    '<option value="">Select Ward Member</option>';
+
+  if (!wardNumber) {
+    return;
+  }
+
+  const option = document.createElement("option");
+
+  option.value = "ward" + wardNumber;
+  option.textContent = "Ward " + wardNumber + " Member";
+
+  usernameSelect.appendChild(option);
+
+  usernameSelect.value = option.value;
+
+}
+
+
+// ==================================
+// ASSIGN COMPLAINT TO WARD MEMBER
+// ==================================
+
+function assignWardComplaint() {
+
+  const complaintId =
+    document.getElementById("assignComplaintId").value.trim();
+
+  const wardNumber =
+    document.getElementById("assignWard").value;
+
+  const username =
+    document.getElementById("assignUsername").value;
+
+  const button =
+    document.getElementById("assignButton");
+
+  const message =
+    document.getElementById("assignmentMessage");
+
+  if (!complaintId) {
+    message.className = "error";
+    message.textContent = "Please enter a Complaint ID.";
+    return;
+  }
+
+  if (!wardNumber) {
+    message.className = "error";
+    message.textContent = "Please select a Ward Number.";
+    return;
+  }
+
+  if (!username) {
+    message.className = "error";
+    message.textContent = "Please select a Ward Member.";
+    return;
+  }
+
+  if (!confirm(
+    "Assign complaint " + complaintId +
+    " to " + username +
+    " for Ward " + wardNumber + "?"
+  )) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Assigning...";
+
+  message.className = "";
+  message.textContent = "Processing assignment...";
+
+  google.script.run
+
+    .withSuccessHandler(function(response) {
+
+      button.disabled = false;
+      button.textContent = "Assign & Confirm";
+
+      message.className = "success";
+
+      message.textContent =
+        response && response.message
+          ? response.message
+          : "Complaint assigned successfully.";
+
+      loadPresidentAssignments();
+
+    })
+
+    .withFailureHandler(function(error) {
+
+      button.disabled = false;
+      button.textContent = "Assign & Confirm";
+
+      message.className = "error";
+      message.textContent =
+        "Assignment failed: " + error.message;
+
+    })
+
+    .assignComplaintToWardMember(
+      complaintId,
+      Number(wardNumber),
+      username
+    );
+
+}
+
+
+// ==================================
+// LOAD PRESIDENT ASSIGNMENTS
+// ==================================
+
+function loadPresidentAssignments() {
+
+  const tbody =
+    document.getElementById("assignmentRows");
+
+  tbody.innerHTML =
+    '<tr><td colspan="5">Loading assignments...</td></tr>';
+
+  google.script.run
+
+    .withSuccessHandler(function(data) {
+      console.log("ASSIGNMENT RESPONSE:", data);
+
+      tbody.innerHTML = "";
+
+      // Accept either an array or an object containing assignments.
+      const assignments = Array.isArray(data)
+        ? data
+        : (data && Array.isArray(data.assignments)
+            ? data.assignments
+            : []);
+
+      if (assignments.length === 0) {
+
+        tbody.innerHTML =
+          '<tr><td colspan="5">No assignments found.</td></tr>';
+
+        return;
+      }
+
+      assignments.forEach(function(item) {
+
+        const tr = document.createElement("tr");
+
+        const values = [
+          item.complaintId,
+          item.assignedWard || item.ward,
+          item.assignedUsername || item.username,
+          item.assignmentStatus,
+          item.workStatus
+        ];
+
+        values.forEach(function(value) {
+
+          const td = document.createElement("td");
+          td.textContent = value || "-";
+          tr.appendChild(td);
+
+        });
+
+        tbody.appendChild(tr);
+
+      });
+
+    })
+
+    .withFailureHandler(function(error) {
+      console.error("ASSIGNMENT ERROR:", error);
+
+      tbody.innerHTML =
+        '<tr><td colspan="5">Unable to load assignments: ' +
+        escapeHtml(error.message) +
+        '</td></tr>';
+
+    })
+
+    .getPresidentWardAssignments();
+
+}
+
+
+// ==================================
+// BASIC HTML ESCAPING FOR ERROR TEXT
+// ==================================
+
+function escapeHtml(value) {
+
+  return String(value || "").replace(/[&<>"']/g, function(char) {
+
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+
+  });
+
+}
+
+
+// ==================================
+// INITIAL LOAD
+// ==================================
+
+window.addEventListener("load", function() {
+
+  loadDashboard();
+
+  loadPresidentAssignments();
+
+});
+
+</script>
+
+</body>
+</html>

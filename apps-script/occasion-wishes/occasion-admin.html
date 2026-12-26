@@ -1,0 +1,1050 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Polavaram Occasion Admin</title>
+
+  <style>
+    :root {
+      --green: #174c35;
+      --green-dark: #103b29;
+      --gold: #d7a64b;
+      --bg: #f4f7f3;
+      --text: #20352a;
+      --muted: #718078;
+      --border: #e0e8e1;
+      --white: #ffffff;
+      --red: #bd3c3c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px 50px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: min(1100px, 100%);
+      margin: auto;
+    }
+
+    .header {
+      padding: 28px;
+      border-radius: 18px;
+      color: white;
+      background: linear-gradient(120deg, var(--green-dark), #26704c);
+      box-shadow: 0 10px 30px rgba(16, 59, 41, .12);
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(23px, 4vw, 32px);
+    }
+
+    .header p {
+      margin: 0;
+      color: #dcebe1;
+      line-height: 1.6;
+    }
+
+    .panel {
+      padding: 26px;
+      margin-bottom: 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(20, 50, 30, .04);
+    }
+
+    .panel h2 {
+      margin: 0 0 22px;
+      color: var(--green);
+      font-size: 21px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #40574a;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #d8e2da;
+      border-radius: 9px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #39815b;
+      box-shadow: 0 0 0 3px rgba(57, 129, 91, .10);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .hint {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .upload-box {
+      padding: 17px;
+      border: 1px dashed #a9c4b1;
+      border-radius: 12px;
+      background: #f8fbf8;
+    }
+
+    .upload-box input[type="file"] {
+      background: white;
+    }
+
+    .preview-wrap {
+      display: none;
+      margin-top: 15px;
+    }
+
+    .preview-wrap img {
+      display: block;
+      max-width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: white;
+    }
+
+    .preview-caption {
+      margin-top: 7px;
+      font-size: 12px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 19px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      filter: brightness(.96);
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+      transform: none;
+    }
+
+    .primary {
+      background: var(--green);
+      color: white;
+    }
+
+    .secondary {
+      background: #edf2ee;
+      color: var(--green);
+    }
+
+    .danger {
+      background: #fff0ef;
+      color: var(--red);
+    }
+
+    .status-message {
+      display: none;
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 9px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .status-message.success {
+      display: block;
+      color: #17613b;
+      background: #eaf7ef;
+    }
+
+    .status-message.error {
+      display: block;
+      color: #9b2929;
+      background: #fff0ef;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 750px;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--green);
+      background: #f5f8f5;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .active {
+      color: #17613b;
+      background: #e5f5e9;
+    }
+
+    .inactive {
+      color: #777;
+      background: #edf0ee;
+    }
+
+    .table-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .table-actions button {
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    .empty {
+      padding: 30px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .loading {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 15px 10px 35px;
+      }
+
+      .header, .panel {
+        padding: 19px;
+        border-radius: 13px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .actions button {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <header class="header">
+      <h1>Occasion Wishes Admin</h1>
+      <p>Polavaram Village Portal · Manage festivals, celebrations and special greetings.</p>
+    </header>
+
+    <section class="panel" id="formPanel">
+      <h2 id="formHeading">Create New Occasion</h2>
+
+      <form id="occasionForm">
+
+        <input type="hidden" id="occasionId">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="occasionName">Occasion Name *</label>
+            <input id="occasionName" required
+              placeholder="Example: Sri Pasipolamma Jatara">
+          </div>
+
+          <div class="field">
+            <label for="titleEn">Title – English *</label>
+            <input id="titleEn" required
+              placeholder="Example: Happy Festival">
+          </div>
+
+          <div class="field">
+            <label for="titleTe">Title – Telugu</label>
+            <input id="titleTe"
+              placeholder="తెలుగులో శీర్షిక">
+          </div>
+
+          <div class="field full">
+            <label for="messageEn">Message – English *</label>
+            <textarea id="messageEn" required
+              placeholder="Enter the English greeting message"></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="messageTe">Message – Telugu</label>
+            <textarea id="messageTe"
+              placeholder="తెలుగులో శుభాకాంక్షల సందేశం"></textarea>
+          </div>
+
+          <!-- DIRECT IMAGE UPLOAD -->
+
+          <div class="field full">
+            <label for="occasionImage">Occasion Image</label>
+
+            <div class="upload-box">
+
+              <input
+                id="occasionImage"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+              >
+
+              <div class="hint">
+                Select an image from your mobile gallery or computer.
+                JPG, PNG and WEBP supported. Maximum size: 5 MB.
+              </div>
+
+              <div class="preview-wrap" id="previewWrap">
+                <img id="occasionImagePreview"
+                  alt="Occasion image preview">
+
+                <div class="preview-caption" id="previewCaption"></div>
+
+                <button
+                  type="button"
+                  class="secondary"
+                  id="removeImageButton"
+                  style="margin-top:10px;">
+                  Remove Selected Image
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="startDate">Start Date & Time (IST) *</label>
+            <input id="startDate" type="datetime-local" required>
+          </div>
+
+          <div class="field">
+            <label for="endDate">End Date & Time (IST) *</label>
+            <input id="endDate" type="datetime-local" required>
+          </div>
+
+          <div class="field">
+            <label for="displayType">Display Type *</label>
+            <select id="displayType" required>
+              <option value="BANNER">Banner</option>
+              <option value="POPUP">Popup</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="status">Status *</label>
+            <select id="status" required>
+              <option value="ACTIVE">Active</option>
+              <option value="INACTIVE">Inactive</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="actions">
+
+          <button class="primary" id="saveButton" type="submit">
+            Save Occasion
+          </button>
+
+          <button class="secondary" type="button" onclick="resetForm()">
+            Clear Form
+          </button>
+
+          <button class="secondary" type="button" onclick="loadOccasions()">
+            Refresh List
+          </button>
+
+        </div>
+
+        <div id="formMessage" class="status-message" role="status"
+          aria-live="polite"></div>
+
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Saved Occasions</h2>
+
+      <div id="occasionList" class="loading">
+        Loading occasions...
+      </div>
+    </section>
+
+    <div class="footer">
+      Polavaram Village Portal · Occasion Management System
+    </div>
+
+  </main>
+
+  <script>
+
+    const form = document.getElementById('occasionForm');
+    const saveButton = document.getElementById('saveButton');
+
+    const imageInput = document.getElementById('occasionImage');
+    const imagePreview = document.getElementById('occasionImagePreview');
+    const previewWrap = document.getElementById('previewWrap');
+    const previewCaption = document.getElementById('previewCaption');
+
+    let selectedImageFile = null;
+    let existingImageUrl = '';
+
+    document.addEventListener('DOMContentLoaded', loadOccasions);
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      saveOccasion();
+    });
+
+    imageInput.addEventListener('change', handleImageSelection);
+
+    document.getElementById('removeImageButton')
+      .addEventListener('click', function() {
+        selectedImageFile = null;
+        existingImageUrl = '';
+        imageInput.value = '';
+        imagePreview.removeAttribute('src');
+        previewWrap.style.display = 'none';
+      });
+
+    function getFormData() {
+      return {
+        occasionName: valueOf('occasionName'),
+        titleEn: valueOf('titleEn'),
+        titleTe: valueOf('titleTe'),
+        messageEn: valueOf('messageEn'),
+        messageTe: valueOf('messageTe'),
+        imageUrl: existingImageUrl,
+        startDate: valueOf('startDate'),
+        endDate: valueOf('endDate'),
+        displayType: valueOf('displayType'),
+        status: valueOf('status')
+      };
+    }
+
+    function valueOf(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function handleImageSelection() {
+      const file = imageInput.files && imageInput.files[0];
+
+      if (!file) return;
+
+      const allowedTypes = [
+        'image/jpeg',
+        'image/png',
+        'image/webp'
+      ];
+
+      if (!allowedTypes.includes(file.type)) {
+        showMessage(
+          'Please select a JPG, PNG or WEBP image.',
+          'error'
+        );
+
+        imageInput.value = '';
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        showMessage(
+          'Image must be smaller than 5 MB.',
+          'error'
+        );
+
+        imageInput.value = '';
+        return;
+      }
+
+      selectedImageFile = file;
+
+      const reader = new FileReader();
+
+      reader.onload = function(event) {
+        imagePreview.src = event.target.result;
+        previewCaption.textContent =
+          file.name + ' · ' +
+          (file.size / 1024 / 1024).toFixed(2) + ' MB';
+
+        previewWrap.style.display = 'block';
+        clearMessage();
+      };
+
+      reader.onerror = function() {
+        showMessage('Unable to read the selected image.', 'error');
+      };
+
+      reader.readAsDataURL(file);
+    }
+
+    function uploadSelectedImage(callback) {
+
+      if (!selectedImageFile) {
+        callback(existingImageUrl);
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = function(event) {
+
+        const base64Data = event.target.result;
+
+        google.script.run
+
+          .withSuccessHandler(function(response) {
+
+            if (
+              !response ||
+              !response.success ||
+              !response.imageUrl
+            ) {
+              callback(null, 'Image upload failed.');
+              return;
+            }
+
+            callback(response.imageUrl, null);
+
+          })
+
+          .withFailureHandler(function(error) {
+            callback(null, getErrorMessage(error));
+          })
+
+          .uploadOccasionImage(
+            base64Data,
+            selectedImageFile.type,
+            selectedImageFile.name
+          );
+      };
+
+      reader.onerror = function() {
+        callback(null, 'Unable to read the selected image.');
+      };
+
+      reader.readAsDataURL(selectedImageFile);
+    }
+
+    function saveOccasion() {
+
+      const occasionId = valueOf('occasionId');
+      const data = getFormData();
+
+      if (!data.occasionName || !data.titleEn || !data.messageEn) {
+        showMessage('Please complete all required fields.', 'error');
+        return;
+      }
+
+      const start = new Date(data.startDate);
+      const end = new Date(data.endDate);
+
+      if (
+        !data.startDate ||
+        !data.endDate ||
+        isNaN(start.getTime()) ||
+        isNaN(end.getTime()) ||
+        end <= start
+      ) {
+        showMessage(
+          'End date must be later than start date.',
+          'error'
+        );
+        return;
+      }
+
+      saveButton.disabled = true;
+      saveButton.textContent = 'Uploading image...';
+
+      uploadSelectedImage(function(imageUrl, error) {
+
+        if (error) {
+          saveButton.disabled = false;
+          saveButton.textContent = occasionId
+            ? 'Update Occasion'
+            : 'Save Occasion';
+
+          showMessage(error, 'error');
+          return;
+        }
+
+        data.imageUrl = imageUrl || '';
+
+        saveButton.textContent = 'Saving occasion...';
+
+        const runner = google.script.run
+
+          .withSuccessHandler(function(result) {
+
+            saveButton.disabled = false;
+            saveButton.textContent = 'Save Occasion';
+
+            showMessage(
+              result && result.message
+                ? result.message
+                : 'Occasion saved successfully.',
+              'success'
+            );
+
+            resetForm();
+            loadOccasions();
+
+          })
+
+          .withFailureHandler(function(error) {
+
+            saveButton.disabled = false;
+            saveButton.textContent = occasionId
+              ? 'Update Occasion'
+              : 'Save Occasion';
+
+            showMessage(getErrorMessage(error), 'error');
+
+          });
+
+        if (occasionId) {
+          runner.updateOccasion(occasionId, data);
+        } else {
+          runner.createOccasion(data);
+        }
+
+      });
+    }
+
+    function loadOccasions() {
+
+      const container = document.getElementById('occasionList');
+
+      container.textContent = 'Loading occasions...';
+      container.className = 'loading';
+
+      google.script.run
+
+        .withSuccessHandler(function(records) {
+
+          console.log('ADMIN RESPONSE:', records);
+          console.log('IS ARRAY:', Array.isArray(records));
+          console.log('RECORD COUNT:', records && records.length);
+
+          renderOccasions(records || []);
+
+        })
+
+        .withFailureHandler(function(error) {
+
+          console.error('ADMIN LOAD ERROR:', error);
+
+          container.className = 'empty';
+          container.textContent =
+            'Unable to load occasions: ' + getErrorMessage(error);
+
+        })
+
+        .listOccasionsAdmin();
+    }
+
+    function renderOccasions(records) {
+
+      const container = document.getElementById('occasionList');
+
+      if (!records.length) {
+        container.className = 'empty';
+        container.textContent = 'No occasions have been created yet.';
+        return;
+      }
+
+      container.className = 'table-wrap';
+
+      const table = document.createElement('table');
+
+      const thead = document.createElement('thead');
+      const headerRow = document.createElement('tr');
+
+      [
+        'Occasion',
+        'Display',
+        'Start Date',
+        'End Date',
+        'Status',
+        'Actions'
+      ].forEach(function(label) {
+
+        const th = document.createElement('th');
+        th.textContent = label;
+        headerRow.appendChild(th);
+
+      });
+
+      thead.appendChild(headerRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement('tbody');
+
+      records.forEach(function(record) {
+
+        const tr = document.createElement('tr');
+
+        addCell(tr, record.occasionName || '');
+        addCell(tr, record.displayType || '');
+        addCell(tr, formatDate(record.startDate));
+        addCell(tr, formatDate(record.endDate));
+
+        const statusCell = document.createElement('td');
+        const pill = document.createElement('span');
+
+        const isActive = record.status === 'ACTIVE';
+
+        pill.className = 'pill ' +
+          (isActive ? 'active' : 'inactive');
+
+        pill.textContent = record.status || 'UNKNOWN';
+
+        statusCell.appendChild(pill);
+        tr.appendChild(statusCell);
+
+        const actionsCell = document.createElement('td');
+        const actions = document.createElement('div');
+
+        actions.className = 'table-actions';
+
+        const editButton = createButton(
+          'Edit',
+          'secondary',
+          function() {
+            editOccasion(record);
+          }
+        );
+
+        const statusButton = createButton(
+          isActive ? 'Deactivate' : 'Activate',
+          'secondary',
+          function() {
+            changeStatus(
+              record.occasionId,
+              isActive ? 'INACTIVE' : 'ACTIVE'
+            );
+          }
+        );
+
+        const deleteButton = createButton(
+          'Delete',
+          'danger',
+          function() {
+            removeOccasion(record.occasionId);
+          }
+        );
+
+        actions.append(editButton, statusButton, deleteButton);
+
+        actionsCell.appendChild(actions);
+        tr.appendChild(actionsCell);
+
+        tbody.appendChild(tr);
+
+      });
+
+      table.appendChild(tbody);
+      container.replaceChildren(table);
+    }
+
+    function addCell(row, text) {
+      const cell = document.createElement('td');
+      cell.textContent = String(text);
+      row.appendChild(cell);
+    }
+
+    function createButton(label, className, handler) {
+
+      const button = document.createElement('button');
+
+      button.type = 'button';
+      button.className = className;
+      button.textContent = label;
+
+      button.addEventListener('click', handler);
+
+      return button;
+    }
+
+    function editOccasion(record) {
+
+      document.getElementById('occasionId').value =
+        record.occasionId || '';
+
+      document.getElementById('occasionName').value =
+        record.occasionName || '';
+
+      document.getElementById('titleEn').value =
+        record.titleEn || '';
+
+      document.getElementById('titleTe').value =
+        record.titleTe || '';
+
+      document.getElementById('messageEn').value =
+        record.messageEn || '';
+
+      document.getElementById('messageTe').value =
+        record.messageTe || '';
+
+      existingImageUrl = record.imageUrl || '';
+      selectedImageFile = null;
+      imageInput.value = '';
+
+      if (existingImageUrl) {
+        imagePreview.src = existingImageUrl;
+        previewCaption.textContent =
+          'Existing occasion image. Select another image to replace it.';
+
+        previewWrap.style.display = 'block';
+      } else {
+        previewWrap.style.display = 'none';
+        imagePreview.removeAttribute('src');
+      }
+
+      document.getElementById('startDate').value =
+        toDateTimeLocal(record.startDate);
+
+      document.getElementById('endDate').value =
+        toDateTimeLocal(record.endDate);
+
+      document.getElementById('displayType').value =
+        record.displayType || 'BANNER';
+
+      document.getElementById('status').value =
+        record.status || 'ACTIVE';
+
+      document.getElementById('formHeading').textContent =
+        'Edit Occasion';
+
+      saveButton.textContent = 'Update Occasion';
+
+      document.getElementById('formPanel').scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+
+    function changeStatus(occasionId, status) {
+
+      if (!confirm('Change this occasion status to ' + status + '?')) {
+        return;
+      }
+
+      google.script.run
+
+        .withSuccessHandler(function() {
+          showMessage('Occasion status updated.', 'success');
+          loadOccasions();
+        })
+
+        .withFailureHandler(function(error) {
+          showMessage(getErrorMessage(error), 'error');
+        })
+
+        .setOccasionStatus(occasionId, status);
+    }
+
+    function removeOccasion(occasionId) {
+
+      if (!confirm('Are you sure you want to delete this occasion?')) {
+        return;
+      }
+
+      google.script.run
+
+        .withSuccessHandler(function() {
+          showMessage('Occasion deleted successfully.', 'success');
+          loadOccasions();
+        })
+
+        .withFailureHandler(function(error) {
+          showMessage(getErrorMessage(error), 'error');
+        })
+
+        .deleteOccasion(occasionId);
+    }
+
+    function resetForm() {
+
+      form.reset();
+
+      document.getElementById('occasionId').value = '';
+
+      selectedImageFile = null;
+      existingImageUrl = '';
+
+      imageInput.value = '';
+      imagePreview.removeAttribute('src');
+      previewWrap.style.display = 'none';
+
+      document.getElementById('formHeading').textContent =
+        'Create New Occasion';
+
+      saveButton.textContent = 'Save Occasion';
+
+      clearMessage();
+    }
+
+    function showMessage(message, type) {
+
+      const element = document.getElementById('formMessage');
+
+      element.textContent = message;
+      element.className = 'status-message ' + type;
+    }
+
+    function clearMessage() {
+
+      const element = document.getElementById('formMessage');
+
+      element.textContent = '';
+      element.className = 'status-message';
+    }
+
+    function getErrorMessage(error) {
+
+      return error && error.message
+        ? error.message
+        : String(error || 'Unknown error');
+    }
+
+    function formatDate(value) {
+
+      if (!value) return '—';
+
+      const date = new Date(value);
+
+      if (isNaN(date.getTime())) return String(value);
+
+      return new Intl.DateTimeFormat('en-IN', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+        timeZone: 'Asia/Kolkata'
+      }).format(date);
+    }
+
+    function toDateTimeLocal(value) {
+
+      if (!value) return '';
+
+      const date = new Date(value);
+
+      if (isNaN(date.getTime())) return '';
+
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+      }).formatToParts(date);
+
+      const map = {};
+
+      parts.forEach(function(part) {
+        map[part.type] = part.value;
+      });
+
+      return map.year + '-' + map.month + '-' + map.day +
+        'T' + map.hour + ':' + map.minute;
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: #f3f7f2;
+      color: #26372c;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    header {
+      background: #174d35;
+      color: white;
+      padding: 25px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+
+    header p {
+      margin: 0;
+      color: #d9eadf;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 15px rgba(0,0,0,.05);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+
+    .upload-area {
+      border: 2px dashed #a9c6b1;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      background: #f8fbf8;
+    }
+
+    input[type="file"] {
+      display: block;
+      width: 100%;
+      margin: 18px 0;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 19px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #17633f;
+      color: white;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .delete-button {
+      background: #b83232;
+    }
+
+    .refresh-button {
+      background: #e7efe9;
+      color: #174d35;
+    }
+
+    #status {
+      margin-top: 15px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .success {
+      color: #14743c;
+    }
+
+    .error {
+      color: #b83232;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .media-card {
+      border: 1px solid #e1e9e2;
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .media-preview {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+      background: #e9eee9;
+    }
+
+    .media-info {
+      padding: 13px;
+    }
+
+    .media-name {
+      font-size: 14px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+      margin-bottom: 8px;
+    }
+
+    .media-type {
+      color: #68776c;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .empty {
+      color: #68776c;
+      padding: 20px 0;
+    }
+
+    .identity {
+      font-size: 13px;
+      color: #d9eadf;
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      header {
+        padding: 20px;
+      }
+
+      header h1 {
+        font-size: 22px;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+
+      .media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .media-preview {
+        height: 125px;
+      }
+
+      .delete-button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <h1>Village Gallery Management</h1>
+      <p>Upload and manage Polavaram Village photos and videos.</p>
+      <div class="identity" id="identity">
+        Verifying administrator...
+      </div>
+    </header>
+
+    <section id="adminContent" style="display:none;">
+
+      <div class="panel">
+        <h2>Upload Media</h2>
+
+        <div class="upload-area">
+          <p>Select a photo or video to add to the village Gallery.</p>
+
+          <input
+            type="file"
+            id="mediaFile"
+            accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+          >
+
+          <p style="font-size:12px;color:#68776c;">
+            Supported: JPG, PNG, WEBP, MP4 and WEBM. Maximum 10 MB.
+          </p>
+
+          <button id="uploadButton" onclick="uploadMedia()">
+            + Upload Media
+          </button>
+
+          <div id="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Gallery Media</h2>
+
+        <button class="refresh-button" onclick="loadMedia()">
+          Refresh Gallery
+        </button>
+
+        <div id="mediaGrid" class="media-grid" style="margin-top:20px;">
+          Loading Gallery...
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const MAX_SIZE = 10 * 1024 * 1024;
+
+    function showStatus(message, type) {
+      const element = document.getElementById('status');
+      element.textContent = message;
+      element.className = type || '';
+    }
+
+    function verifyAdmin() {
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (!result || !result.authorised) {
+            document.getElementById('identity').textContent =
+              'Administrator verification failed.';
+            return;
+          }
+
+          document.getElementById('identity').textContent =
+            'Signed in as: ' + result.email;
+
+          document.getElementById('adminContent').style.display = 'block';
+
+          loadMedia();
+        })
+        .withFailureHandler(function(error) {
+          document.getElementById('identity').textContent =
+            'Access denied: ' + error.message;
+        })
+        .getGalleryAdminIdentity();
+    }
+
+    function uploadMedia() {
+      const input = document.getElementById('mediaFile');
+      const file = input.files[0];
+      const button = document.getElementById('uploadButton');
+
+      if (!file) {
+        showStatus('Please select a file first.', 'error');
+        return;
+      }
+
+      if (file.size > MAX_SIZE) {
+        showStatus('File size must not exceed 10 MB.', 'error');
+        return;
+      }
+
+      const allowedTypes = [
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'video/mp4',
+        'video/webm'
+      ];
+
+      if (!allowedTypes.includes(file.type.toLowerCase())) {
+        showStatus('This file format is not supported.', 'error');
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'Uploading...';
+      showStatus('Uploading media. Please wait...', '');
+
+      const reader = new FileReader();
+
+      reader.onload = function(event) {
+        const data = {
+          fileName: file.name,
+          mimeType: file.type,
+          data: event.target.result
+        };
+
+        google.script.run
+          .withSuccessHandler(function(result) {
+            button.disabled = false;
+            button.textContent = '+ Upload Media';
+
+            if (result && result.success) {
+              showStatus('Media uploaded successfully.', 'success');
+              input.value = '';
+              loadMedia();
+            } else {
+              showStatus('Upload could not be completed.', 'error');
+            }
+          })
+          .withFailureHandler(function(error) {
+            button.disabled = false;
+            button.textContent = '+ Upload Media';
+            showStatus(error.message || String(error), 'error');
+          })
+          .uploadGalleryMedia(data);
+      };
+
+      reader.onerror = function() {
+        button.disabled = false;
+        button.textContent = '+ Upload Media';
+        showStatus('Could not read the selected file.', 'error');
+      };
+
+      reader.readAsDataURL(file);
+    }
+
+    function loadMedia() {
+      const grid = document.getElementById('mediaGrid');
+      grid.textContent = 'Loading Gallery...';
+
+      google.script.run
+        .withSuccessHandler(function(items) {
+          renderMedia(items || []);
+        })
+        .withFailureHandler(function(error) {
+          grid.textContent =
+            'Could not load Gallery: ' + error.message;
+        })
+        .getGalleryAdminMedia();
+    }
+
+    function renderMedia(items) {
+      const grid = document.getElementById('mediaGrid');
+      grid.replaceChildren();
+
+      if (!items.length) {
+        const empty = document.createElement('p');
+        empty.className = 'empty';
+        empty.textContent = 'No photos or videos have been uploaded yet.';
+        grid.appendChild(empty);
+        return;
+      }
+
+      items.forEach(function(item) {
+        const card = document.createElement('article');
+        card.className = 'media-card';
+
+        let preview;
+
+        if (item.mediaType === 'video') {
+          preview = document.createElement('iframe');
+          preview.src = item.url;
+          preview.className = 'media-preview';
+          preview.title = item.fileName;
+          preview.setAttribute('allowfullscreen', '');
+        } else {
+          preview = document.createElement('img');
+          preview.src = item.url;
+          preview.alt = item.fileName;
+          preview.className = 'media-preview';
+          preview.loading = 'lazy';
+        }
+
+        const info = document.createElement('div');
+        info.className = 'media-info';
+
+        const name = document.createElement('div');
+        name.className = 'media-name';
+        name.textContent = item.fileName;
+
+        const type = document.createElement('div');
+        type.className = 'media-type';
+        type.textContent =
+          item.mediaType.toUpperCase() + ' • ' + item.status;
+
+        const deleteButton = document.createElement('button');
+        deleteButton.className = 'delete-button';
+        deleteButton.textContent = 'Delete';
+        deleteButton.onclick = function() {
+          deleteMedia(item.id, item.fileName);
+        };
+
+        info.appendChild(name);
+        info.appendChild(type);
+        info.appendChild(deleteButton);
+
+        card.appendChild(preview);
+        card.appendChild(info);
+        grid.appendChild(card);
+      });
+    }
+
+    function deleteMedia(id, fileName) {
+      if (!confirm('Delete "' + fileName + '" from the Gallery?')) {
+        return;
+      }
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          showStatus(
+            result.message || 'Media deleted.',
+            'success'
+          );
+          loadMedia();
+        })
+        .withFailureHandler(function(error) {
+          showStatus(error.message || String(error), 'error');
+        })
+        .deleteGalleryMedia(id);
+    }
+
+    verifyAdmin();
+  </script>
+</body>
+</html>

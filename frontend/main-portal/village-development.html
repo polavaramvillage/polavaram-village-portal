@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#287b4b">
+    <title>Village Development | Polavaram</title>
+    <link rel="stylesheet" href="css/village-development.css">
+</head>
+<body>
+
+<div class="ambient-background" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+</div>
+
+<header class="site-header">
+    <div class="header-left">
+        <img src="assets/polavaram-logo.png" alt="Polavaram Logo">
+        <div>
+            <h2>Polavaram Village Panchayat</h2>
+            <p>Tekkali Mandal, Srikakulam District</p>
+        </div>
+    </div>
+
+    <div class="header-center">జై పాసిపోలమ్మ తల్లి</div>
+    <a href="home.html" class="back-button">← Back to Home</a>
+</header>
+
+<main>
+    <section class="page-heading">
+        <span class="eyebrow">POLAVARAM VILLAGE PANCHAYAT</span>
+        <h1>Village Development</h1>
+        <p>
+            Explore our village development activities, projects
+            and rural employment initiatives.
+        </p>
+    </section>
+
+    <section id="roleSelection" class="role-section">
+        <h2>Choose Your Access</h2>
+        <p>Select how you want to access this section.</p>
+
+        <div class="role-cards">
+            <div class="role-card">
+                <div class="role-icon">👥</div>
+                <h3>Public / User</h3>
+                <p>
+                    View village projects, development progress
+                    and employment scheme information.
+                </p>
+                <button class="primary-button" id="userButton" type="button">
+                    Continue as User
+                </button>
+            </div>
+
+            <div class="role-card">
+                <div class="role-icon">🔐</div>
+                <h3>President</h3>
+                <p>
+                    Manage village development projects and
+                    employment scheme reports.
+                </p>
+                <button class="primary-button admin-button"
+                        id="adminButton" type="button">
+                    President Login
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="publicView" class="content-section hidden">
+        <div class="section-top">
+            <div>
+                <span class="eyebrow">PUBLIC INFORMATION</span>
+                <h2>Development Projects</h2>
+                <p>
+                    Follow the progress of development activities
+                    in our village.
+                </p>
+            </div>
+
+            <button class="outline-button"
+                    id="publicBackButton"
+                    type="button">
+                ← Change View
+            </button>
+        </div>
+
+        <div class="project-summary">
+            <div class="summary-card">
+                <span id="totalProjects">0</span>
+                <p>Total Projects</p>
+            </div>
+            <div class="summary-card">
+                <span id="ongoingProjects">0</span>
+                <p>Ongoing Projects</p>
+            </div>
+            <div class="summary-card">
+                <span id="completedProjects">0</span>
+                <p>Completed Projects</p>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <div>
+                <h3>Our Projects</h3>
+                <p>Explore published village development projects.</p>
+            </div>
+
+            <select id="projectFilter" aria-label="Filter projects">
+                <option value="All">All Projects</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Completed">Completed</option>
+                <option value="Planned">Planned</option>
+                <option value="On Hold">On Hold</option>
+            </select>
+        </div>
+
+        <div id="publicProjectList" class="project-grid">
+            <div class="empty-projects">
+                <div class="empty-icon">🏗️</div>
+                <h3>Loading Projects...</h3>
+                <p>Please wait while published project information is retrieved.</p>
+            </div>
+        </div>
+
+        <section class="scheme-section" id="employmentScheme">
+            <div class="scheme-heading">
+                <span class="eyebrow">RURAL EMPLOYMENT</span>
+                <h2>Employment Guarantee Scheme</h2>
+                <p>
+                    Employment information, monthly reports and
+                    village works undertaken under the scheme.
+                </p>
+            </div>
+
+            <div class="scheme-intro">
+                <h3>About the Scheme</h3>
+                <p>
+                    This section provides public information about
+                    rural employment opportunities, employment
+                    generated and works undertaken in Polavaram.
+                    Please contact the Gram Panchayat for official
+                    eligibility and application guidance.
+                </p>
+            </div>
+
+            <div class="scheme-subheading">
+                <h3>Employment Overview</h3>
+                <p id="schemePeriod">Latest published information</p>
+            </div>
+
+            <div class="scheme-grid">
+                <div class="scheme-card">
+                    <span>👷</span>
+                    <h3 id="schemeWorkers">Not published</h3>
+                    <p>Total Workers</p>
+                </div>
+
+                <div class="scheme-card">
+                    <span>📅</span>
+                    <h3 id="schemeDays">Not published</h3>
+                    <p>Total Workdays</p>
+                </div>
+
+                <div class="scheme-card">
+                    <span>💰</span>
+                    <h3 id="schemeExpenditure">Not published</h3>
+                    <p>Total Money Spent</p>
+                </div>
+            </div>
+
+            <div class="scheme-subsection">
+                <div class="scheme-subheading">
+                    <h3>Monthly Employment Reports</h3>
+                    <p>
+                        Month-wise employment information published
+                        by the authorised administrator.
+                    </p>
+                </div>
+
+                <div class="scheme-table-wrap">
+                    <table class="scheme-table">
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Workers</th>
+                                <th>Total Workdays</th>
+                                <th>Money Spent</th>
+                                <th>Payment Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="monthlyReportList">
+                            <tr>
+                                <td colspan="5" class="table-empty">
+                                    No monthly reports published yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="scheme-subsection">
+                <div class="scheme-subheading">
+                    <h3>Village Employment Works</h3>
+                    <p>
+                        View the works undertaken and their
+                        reported progress.
+                    </p>
+                </div>
+
+                <div id="employmentWorkList" class="employment-work-grid">
+                    <div class="empty-projects">
+                        <div class="empty-icon">🌱</div>
+                        <h3>No Works Published</h3>
+                        <p>
+                            Village employment work details will
+                            appear here after publication.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scheme-note">
+                <strong>Public information and privacy:</strong>
+                Only officially published aggregate figures and
+                village work information are displayed here.
+                Individual worker names, job card numbers, bank
+                account details and personal payment information
+                are not displayed.
+            </div>
+
+            <p class="scheme-updated" id="schemeLastUpdated">
+                Publication information will appear here when available.
+            </p>
+        </section>
+    </section>
+</main>
+
+<footer>
+    <p>
+        © <span id="currentYear"></span>
+        Polavaram Village Panchayat. All rights reserved.
+    </p>
+</footer>
+
+<script src="js/village-development.js"></script>
+
+</body>
+</html>

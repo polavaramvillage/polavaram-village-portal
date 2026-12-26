@@ -1,0 +1,953 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Achievements Admin | Polavaram</title>
+
+  <style>
+    :root {
+      --green: #075b25;
+      --green-light: #eaf5eb;
+      --text: #203b29;
+      --muted: #738078;
+      --border: #e3eae3;
+      --bg: #f6f9f5;
+      --danger: #b42318;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    header {
+      padding: 22px 5%;
+      background: var(--green);
+      color: white;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    header p {
+      margin: 7px 0 0;
+      color: #d9eddb;
+      font-size: 13px;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 28px auto;
+    }
+
+    .account-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 15px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: white;
+      font-size: 13px;
+    }
+
+    .panel {
+      margin-bottom: 22px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 5px 18px rgba(20, 65, 30, .04);
+    }
+
+    .panel h2 {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: 20px;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 43px;
+      padding: 11px 12px;
+      border: 1px solid #dce5dc;
+      border-radius: 8px;
+      outline: none;
+      background: white;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #389653;
+      box-shadow: 0 0 0 3px rgba(56, 150, 83, .1);
+    }
+
+    input[type="file"] {
+      padding: 9px;
+      font-size: 12px;
+    }
+
+    .hint {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    button {
+      min-height: 40px;
+      padding: 10px 17px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .primary {
+      color: white;
+      background: var(--green);
+    }
+
+    .secondary {
+      color: var(--green);
+      background: var(--green-light);
+    }
+
+    .danger {
+      color: var(--danger);
+      background: #fff0ee;
+    }
+
+    .small {
+      min-height: 34px;
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    .status-message {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .status-message.success {
+      display: block;
+      color: #17632d;
+      background: #eaf7ed;
+    }
+
+    .status-message.error {
+      display: block;
+      color: #a3261c;
+      background: #fff0ee;
+    }
+
+    .records-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 17px;
+    }
+
+    .records-header h2 {
+      margin: 0;
+    }
+
+    .record {
+      margin-top: 13px;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #fff;
+    }
+
+    .record-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .record h3 {
+      margin: 0 0 7px;
+      color: var(--green);
+      font-size: 16px;
+    }
+
+    .record p {
+      margin: 5px 0;
+      color: #657269;
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .record-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .4px;
+      white-space: nowrap;
+    }
+
+    .pending {
+      color: #8b5a00;
+      background: #fff5dc;
+    }
+
+    .published {
+      color: #17632d;
+      background: #e8f5e9;
+    }
+
+    .empty {
+      padding: 25px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .loading {
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      padding: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 20px 18px;
+      }
+
+      .container {
+        width: calc(100% - 22px);
+        margin: 16px auto;
+      }
+
+      .panel {
+        padding: 17px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .record-top {
+        flex-direction: column;
+      }
+
+      .actions button {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🏆 Polavaram Achievements & Awards</h1>
+  <p>Administrator Management Dashboard</p>
+</header>
+
+<main class="container hidden" id="dashboard">
+
+  <div class="account-bar">
+    <div>
+      <strong>Administrator:</strong>
+      <span id="adminEmail">Checking access...</span>
+    </div>
+
+    <button class="secondary small" onclick="loadRecords()">
+      ↻ Refresh Records
+    </button>
+  </div>
+
+  <!-- ADD ACHIEVEMENT -->
+
+  <section class="panel">
+
+    <h2>Add New Achievement</h2>
+
+    <p class="subtitle">
+      Enter the achievement details below. New records will be saved
+      as pending until they are verified and published.
+    </p>
+
+    <form id="achievementForm">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="personName">Student / Person Name *</label>
+          <input id="personName" required maxlength="150"
+                 placeholder="Enter full name">
+        </div>
+
+        <div class="field">
+          <label for="school">School / Organisation *</label>
+          <input id="school" required maxlength="200"
+                 placeholder="Enter school name">
+        </div>
+
+        <div class="field">
+          <label for="category">Achievement Category *</label>
+          <select id="category" required>
+            <option value="">Select category</option>
+            <option value="Panchayat Awards">Panchayat Awards</option>
+            <option value="Government Recognition">Government Recognition</option>
+            <option value="Clean & Green Village">Clean & Green Village</option>
+            <option value="Development Achievements">Development Achievements</option>
+            <option value="Community Service">Community Service</option>
+            <option value="Notable Contributions">Notable Contributions</option>
+            <option value="Sports & National Achievements">
+              Sports & National Achievements
+            </option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sportOrEvent">Sport / Event</label>
+          <input id="sportOrEvent" maxlength="200"
+                 placeholder="Example: Athletics">
+        </div>
+
+        <div class="field">
+          <label for="achievement">Award / Achievement *</label>
+          <input id="achievement" required maxlength="250"
+                 placeholder="Example: National Gold Medal">
+        </div>
+
+        <div class="field">
+          <label for="competitionLevel">Competition Level</label>
+          <select id="competitionLevel">
+            <option value="">Select level</option>
+            <option>National</option>
+            <option>International</option>
+            <option>State</option>
+            <option>District</option>
+            <option>Mandal</option>
+            <option>Village</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="year">Year *</label>
+          <input id="year" type="number" required
+                 min="1900" max="2100" placeholder="2026">
+        </div>
+
+        <div class="field">
+          <label for="issuingAuthority">Issuing Authority</label>
+          <input id="issuingAuthority" maxlength="200"
+                 placeholder="Organisation / Federation">
+        </div>
+
+        <div class="field full">
+          <label for="description">Description</label>
+          <textarea id="description" maxlength="2000"
+                    placeholder="Describe the achievement and relevant details..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="photo">Achievement Photograph</label>
+          <input id="photo" type="file"
+                 accept="image/jpeg,image/png,image/webp">
+          <span class="hint">JPG, PNG or WEBP. Maximum 10 MB.</span>
+        </div>
+
+        <div class="field">
+          <label for="certificate">Certificate / Proof</label>
+          <input id="certificate" type="file"
+                 accept="application/pdf,image/jpeg,image/png,image/webp">
+          <span class="hint">PDF or image. Maximum 10 MB.</span>
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary" id="saveButton">
+          Save Achievement
+        </button>
+
+        <button type="reset" class="secondary">
+          Clear Form
+        </button>
+      </div>
+
+      <div id="formMessage" class="status-message"></div>
+
+    </form>
+
+  </section>
+
+
+  <!-- EXISTING RECORDS -->
+
+  <section class="panel">
+
+    <div class="records-header">
+      <h2>Achievement Records</h2>
+
+      <button class="secondary small" onclick="loadRecords()">
+        Refresh
+      </button>
+    </div>
+
+    <div id="recordsList" class="loading">
+      Loading achievement records...
+    </div>
+
+  </section>
+
+</main>
+
+<div id="accessError" class="container hidden">
+  <section class="panel">
+    <h2>Access Restricted</h2>
+    <p id="accessErrorText">
+      You are not authorised to access this dashboard.
+    </p>
+  </section>
+</div>
+
+<footer>
+  Polavaram Village Panchayat | Achievements & Awards
+</footer>
+
+
+<script>
+  let currentRecords = [];
+  let saving = false;
+
+  document.addEventListener("DOMContentLoaded", function () {
+    checkAdminAccess();
+  });
+
+
+  /********************************************************
+   * ADMIN ACCESS
+   ********************************************************/
+
+  function checkAdminAccess() {
+    google.script.run
+      .withSuccessHandler(function (result) {
+
+        document.getElementById("dashboard")
+          .classList.remove("hidden");
+
+        document.getElementById("adminEmail").textContent =
+          result.email;
+
+        loadRecords();
+
+      })
+      .withFailureHandler(function (error) {
+
+        document.getElementById("accessError")
+          .classList.remove("hidden");
+
+        document.getElementById("accessErrorText").textContent =
+          error.message || "Administrator access denied.";
+
+      })
+      .getCurrentAdmin();
+  }
+
+
+  /********************************************************
+   * SAVE ACHIEVEMENT
+   ********************************************************/
+
+  document.getElementById("achievementForm")
+    .addEventListener("submit", function (event) {
+
+      event.preventDefault();
+
+      if (saving) return;
+
+      saving = true;
+
+      const button = document.getElementById("saveButton");
+      button.disabled = true;
+      button.textContent = "Saving...";
+
+      const data = {
+        personName: value("personName"),
+        school: value("school"),
+        category: value("category"),
+        sportOrEvent: value("sportOrEvent"),
+        achievement: value("achievement"),
+        competitionLevel: value("competitionLevel"),
+        year: value("year"),
+        issuingAuthority: value("issuingAuthority"),
+        description: value("description")
+      };
+
+      google.script.run
+        .withSuccessHandler(async function (result) {
+
+          try {
+            showMessage(
+              "formMessage",
+              result.message,
+              "success"
+            );
+
+            await uploadSelectedFiles(result.id);
+
+            document.getElementById("achievementForm").reset();
+
+            await loadRecords();
+
+          } catch (error) {
+            showMessage(
+              "formMessage",
+              "Record saved, but a file upload failed: " + error.message,
+              "error"
+            );
+          } finally {
+            saving = false;
+            button.disabled = false;
+            button.textContent = "Save Achievement";
+          }
+
+        })
+        .withFailureHandler(function (error) {
+
+          showMessage(
+            "formMessage",
+            error.message || "Unable to save achievement.",
+            "error"
+          );
+
+          saving = false;
+          button.disabled = false;
+          button.textContent = "Save Achievement";
+
+        })
+        .adminAddAchievement(data);
+
+    });
+
+
+  /********************************************************
+   * UPLOAD SELECTED FILES
+   ********************************************************/
+
+  async function uploadSelectedFiles(id) {
+
+    const photo = document.getElementById("photo").files[0];
+    const certificate =
+      document.getElementById("certificate").files[0];
+
+    if (photo) {
+      await uploadFile(id, photo, "PHOTO");
+    }
+
+    if (certificate) {
+      await uploadFile(id, certificate, "CERTIFICATE");
+    }
+  }
+
+
+  function uploadFile(id, file, fileType) {
+
+    if (file.size > 10 * 1024 * 1024) {
+      return Promise.reject(
+        new Error(file.name + " exceeds the 10 MB limit.")
+      );
+    }
+
+    return new Promise(function (resolve, reject) {
+
+      const reader = new FileReader();
+
+      reader.onload = function () {
+
+        const base64 = String(reader.result).split(",")[1];
+
+        google.script.run
+          .withSuccessHandler(resolve)
+          .withFailureHandler(function (error) {
+            reject(new Error(error.message || "Upload failed."));
+          })
+          .adminUploadAchievementFile({
+            id: id,
+            fileName: file.name,
+            mimeType: file.type,
+            base64: base64,
+            fileType: fileType
+          });
+      };
+
+      reader.onerror = function () {
+        reject(new Error("Could not read " + file.name));
+      };
+
+      reader.readAsDataURL(file);
+
+    });
+  }
+
+
+  /********************************************************
+   * LOAD RECORDS
+   ********************************************************/
+
+ 
+function loadRecords() {
+  const list = document.getElementById("recordsList");
+
+  list.innerHTML = '<div class="loading">Loading records...</div>';
+
+  google.script.run
+    .withSuccessHandler(function (result) {
+      console.log("adminGetAchievements response:", result);
+
+      if (!result || result.success !== true) {
+        list.textContent =
+          "Unable to load records: Invalid response from server.";
+        return;
+      }
+
+      if (!Array.isArray(result.achievements)) {
+        list.textContent =
+          "Unable to load records: Achievement data is not an array.";
+        return;
+      }
+
+      currentRecords = result.achievements;
+      renderRecords();
+    })
+    .withFailureHandler(function (error) {
+      console.error("adminGetAchievements error:", error);
+
+      list.textContent =
+        "Unable to load records: " +
+        (error && error.message
+          ? error.message
+          : String(error || "Unknown error."));
+    })
+    .adminGetAchievements();
+}
+
+
+
+  /********************************************************
+   * DISPLAY RECORDS
+   ********************************************************/
+
+  function renderRecords() {
+
+    const list = document.getElementById("recordsList");
+
+    if (!currentRecords.length) {
+      list.innerHTML =
+        '<div class="empty">No achievement records added yet.</div>';
+      return;
+    }
+
+    list.replaceChildren();
+
+    currentRecords.forEach(function (record) {
+
+      const item = document.createElement("article");
+      item.className = "record";
+
+      const top = document.createElement("div");
+      top.className = "record-top";
+
+      const details = document.createElement("div");
+
+      const title = document.createElement("h3");
+      title.textContent = record.personName || "Achievement";
+
+      const school = document.createElement("p");
+      school.textContent = "School / Organisation: " + (record.school || "-");
+
+      const achievement = document.createElement("p");
+      achievement.textContent = "Achievement: " + (record.achievement || "-");
+
+      const category = document.createElement("p");
+      category.textContent = "Category: " + (record.category || "-");
+
+      const event = document.createElement("p");
+      event.textContent = "Sport / Event: " + (record.sportOrEvent || "-");
+
+      const level = document.createElement("p");
+      level.textContent = "Level: " + (record.competitionLevel || "-");
+
+      const year = document.createElement("p");
+      year.textContent = "Year: " + (record.year || "-");
+
+      const authority = document.createElement("p");
+      authority.textContent =
+        "Issuing Authority: " + (record.issuingAuthority || "-");
+
+      details.append(
+        title, school, achievement, category,
+        event, level, year, authority
+      );
+
+      const status = document.createElement("span");
+      const isPublished = record.status === "PUBLISHED";
+
+      status.className = "status " +
+        (isPublished ? "published" : "pending");
+
+      status.textContent = isPublished ? "PUBLISHED" : "PENDING";
+
+      top.append(details, status);
+      item.append(top);
+
+      if (record.description) {
+        const description = document.createElement("p");
+        description.textContent = "Description: " + record.description;
+        item.append(description);
+      }
+
+      if (record.photoUrl) {
+        const photoLink = document.createElement("a");
+        photoLink.href = record.photoUrl;
+        photoLink.target = "_blank";
+        photoLink.rel = "noopener noreferrer";
+        photoLink.textContent = "View Photograph";
+        item.append(photoLink);
+      }
+
+      if (record.certificateUrl) {
+        const certificateLink = document.createElement("a");
+        certificateLink.href = record.certificateUrl;
+        certificateLink.target = "_blank";
+        certificateLink.rel = "noopener noreferrer";
+        certificateLink.textContent = "View Certificate";
+        certificateLink.style.marginLeft = "14px";
+        item.append(certificateLink);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "record-actions";
+
+      if (!isPublished) {
+        const publish = makeButton(
+          "Publish",
+          "primary",
+          function () {
+            changeStatus(record.id, "publish");
+          }
+        );
+
+        actions.append(publish);
+
+      } else {
+        const unpublish = makeButton(
+          "Unpublish",
+          "secondary",
+          function () {
+            changeStatus(record.id, "unpublish");
+          }
+        );
+
+        actions.append(unpublish);
+      }
+
+      const remove = makeButton(
+        "Delete",
+        "danger",
+        function () {
+          deleteRecord(record.id);
+        }
+      );
+
+      actions.append(remove);
+      item.append(actions);
+      list.append(item);
+
+    });
+  }
+
+
+  /********************************************************
+   * ADMIN ACTIONS
+   ********************************************************/
+
+  function changeStatus(id, action) {
+
+    const confirmed = action === "publish"
+      ? confirm("Have you verified this achievement and its supporting evidence? Publish it now?")
+      : confirm("Unpublish this achievement?");
+
+    if (!confirmed) return;
+
+    const runner = google.script.run
+      .withSuccessHandler(function (result) {
+        alert(result.message);
+        loadRecords();
+      })
+      .withFailureHandler(showActionError);
+
+    if (action === "publish") {
+      runner.adminPublishAchievement(id);
+    } else {
+      runner.adminUnpublishAchievement(id);
+    }
+  }
+
+
+  function deleteRecord(id) {
+
+    if (!confirm(
+      "Are you sure you want to permanently delete this achievement and its uploaded files?"
+    )) {
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function (result) {
+        alert(result.message);
+        loadRecords();
+      })
+      .withFailureHandler(showActionError)
+      .adminDeleteAchievement(id);
+  }
+
+
+  /********************************************************
+   * HELPERS
+   ********************************************************/
+
+  function value(id) {
+    return document.getElementById(id).value.trim();
+  }
+
+
+  function makeButton(label, className, callback) {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = className + " small";
+    button.textContent = label;
+    button.addEventListener("click", callback);
+
+    return button;
+  }
+
+
+  function showMessage(id, message, type) {
+
+    const element = document.getElementById(id);
+
+    element.textContent = message;
+    element.className = "status-message " + type;
+  }
+
+
+  function showActionError(error) {
+    alert(error.message || "The requested action failed.");
+  }
+
+</script>
+
+</body>
+</html>

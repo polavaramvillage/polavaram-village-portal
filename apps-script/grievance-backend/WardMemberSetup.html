@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Ward Member Account Setup | Polavaram Village</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px 16px;
+      font-family: Arial, sans-serif;
+      background: #f3f7f2;
+      color: #193c27;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 25px auto;
+      background: #fff;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.07);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+    }
+
+    .subtitle {
+      color: #647568;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .notice {
+      background: #edf6ee;
+      border-left: 4px solid #39834e;
+      padding: 13px;
+      border-radius: 7px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .ward-row {
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid #e9eee9;
+    }
+
+    .ward-label {
+      font-weight: 700;
+    }
+
+    .ward-label small {
+      display: block;
+      color: #778579;
+      font-weight: 400;
+      margin-top: 5px;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d6dfd7;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #39834e;
+      box-shadow: 0 0 0 3px rgba(57,131,78,.10);
+    }
+
+    .actions {
+      margin-top: 25px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 9px;
+      background: #246c3b;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    #message.success {
+      display: block;
+      background: #e9f7ec;
+      color: #17642c;
+    }
+
+    #message.error {
+      display: block;
+      background: #fff0ef;
+      color: #a32d25;
+    }
+
+    #progress {
+      margin-top: 14px;
+      color: #647568;
+      font-size: 14px;
+    }
+
+    .security-note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #788579;
+      line-height: 1.5;
+    }
+
+    @media(max-width: 550px) {
+      .container {
+        padding: 20px 15px;
+        margin: 5px auto;
+      }
+
+      .ward-row {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      h1 {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <h1>Ward Member Account Setup</h1>
+
+    <p class="subtitle">
+      Polavaram Village Grievance Management Portal
+      <br>
+      Configure individual passwords for Ward 1 to Ward 10.
+    </p>
+
+    <div class="notice">
+      <strong>Security information</strong><br>
+      Create a unique password for each Ward Member.
+      Passwords must contain at least 12 characters.
+      Passwords are sent to the server for hashing and
+      are not stored as plain text in the spreadsheet.
+    </div>
+
+    <form id="setupForm">
+
+      <div id="wardFields"></div>
+
+      <div class="actions">
+        <button type="submit" id="saveButton">
+          Save Ward Member Passwords
+        </button>
+      </div>
+
+    </form>
+
+    <div id="progress" aria-live="polite"></div>
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <p class="security-note">
+      This page should only be opened by the authorized President.
+      Never share Ward Member passwords through email or chat.
+    </p>
+
+  </main>
+
+  <script>
+    "use strict";
+
+    const wardContainer =
+      document.getElementById("wardFields");
+
+    const setupForm =
+      document.getElementById("setupForm");
+
+    const saveButton =
+      document.getElementById("saveButton");
+
+    const progress =
+      document.getElementById("progress");
+
+    const message =
+      document.getElementById("message");
+
+    let isSaving = false;
+
+    // Create password fields for all ten wards.
+    for (let ward = 1; ward <= 10; ward++) {
+
+      const row = document.createElement("div");
+      row.className = "ward-row";
+
+      const label = document.createElement("div");
+      label.className = "ward-label";
+      label.textContent = "Ward " + ward;
+
+      const username = document.createElement("small");
+      username.textContent = "Username: ward" + ward;
+
+      label.appendChild(username);
+
+      const input = document.createElement("input");
+
+      input.type = "password";
+      input.id = "password" + ward;
+      input.name = "password" + ward;
+      input.placeholder = "Enter unique password";
+      input.minLength = 12;
+      input.maxLength = 128;
+      input.autocomplete = "new-password";
+      input.required = true;
+
+      row.appendChild(label);
+      row.appendChild(input);
+
+      wardContainer.appendChild(row);
+    }
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = type;
+    }
+
+    function clearPasswords() {
+      for (let ward = 1; ward <= 10; ward++) {
+        document.getElementById(
+          "password" + ward
+        ).value = "";
+      }
+    }
+
+    function setSavingState(saving) {
+      isSaving = saving;
+      saveButton.disabled = saving;
+
+      saveButton.textContent = saving
+        ? "Saving accounts..."
+        : "Save Ward Member Passwords";
+    }
+
+    setupForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (isSaving) return;
+
+      const passwords = [];
+
+      // Validate all ten passwords before sending anything.
+      for (let ward = 1; ward <= 10; ward++) {
+
+        const field = document.getElementById(
+          "password" + ward
+        );
+
+        const password = field.value;
+
+        if (password.length < 12 || password.length > 128) {
+          showMessage(
+            "Ward " + ward +
+            ": Password must contain between 12 and 128 characters.",
+            "error"
+          );
+
+          field.focus();
+          return;
+        }
+
+        passwords.push({
+          username: "ward" + ward,
+          password: password
+        });
+      }
+
+      // Prevent accidental submission.
+      const confirmed = window.confirm(
+        "You are about to configure all ten Ward Member accounts. Continue?"
+      );
+
+      if (!confirmed) return;
+
+      setSavingState(true);
+      showMessage("", "");
+      progress.textContent = "Starting account setup...";
+
+      let index = 0;
+      let completed = 0;
+
+      function finishSuccessfully() {
+
+        clearPasswords();
+        passwords.forEach(account => {
+          account.password = "";
+        });
+
+        setSavingState(false);
+
+        progress.textContent = "Setup completed.";
+
+        showMessage(
+          "Successfully configured " + completed +
+          " Ward Member accounts. All ten accounts are active.",
+          "success"
+        );
+      }
+
+      function finishWithError(errorMessage) {
+
+        clearPasswords();
+
+        passwords.forEach(account => {
+          account.password = "";
+        });
+
+        setSavingState(false);
+
+        progress.textContent = "Setup stopped.";
+
+        showMessage(
+          errorMessage +
+          " Successfully saved: " + completed +
+          " account(s). Please verify the spreadsheet before retrying.",
+          "error"
+        );
+      }
+
+      function saveNextAccount() {
+
+        if (index >= passwords.length) {
+          finishSuccessfully();
+          return;
+        }
+
+        const account = passwords[index];
+
+        progress.textContent =
+          "Saving Ward Member account " +
+          (index + 1) + " of 10...";
+
+        google.script.run
+
+          .withSuccessHandler(function(result) {
+
+            if (!result || result.success !== true) {
+              finishWithError(
+                "Unable to confirm saving " + account.username + "."
+              );
+              return;
+            }
+
+            completed++;
+            index++;
+
+            // Remove the completed password from memory.
+            account.password = "";
+
+            saveNextAccount();
+          })
+
+          .withFailureHandler(function(error) {
+
+            finishWithError(
+              "Could not save " + account.username +
+              ". " +
+              (error && error.message
+                ? error.message
+                : "Unknown server error.")
+            );
+
+          })
+
+          .setWardMemberPassword(
+            account.username,
+            account.password
+          );
+      }
+
+      saveNextAccount();
+    });
+
+  </script>
+
+</body>
+</html>

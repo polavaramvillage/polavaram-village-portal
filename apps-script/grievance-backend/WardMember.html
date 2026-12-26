@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Ward Member Portal | Polavaram</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #eef5ef 0%, #f7faf7 100%);
+      color: #203b28;
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #123d29, #207047);
+      color: white;
+      padding: 25px 16px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(15, 58, 36, .15);
+    }
+
+    header p {
+      margin: 6px 0 0;
+      opacity: .88;
+    }
+
+    header h2 {
+      margin: 0;
+    }
+
+    .container {
+      width: min(1000px, calc(100% - 28px));
+      margin: 28px auto;
+    }
+
+    .panel {
+      background: white;
+      padding: 24px;
+      border: 1px solid #e3ece4;
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(25, 66, 39, .06);
+      margin-bottom: 20px;
+    }
+
+    .login-panel {
+      max-width: 420px;
+      margin: 45px auto;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0 16px;
+      border: 1px solid #ccd8ce;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: #17633c;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 4px;
+    }
+
+    button:hover {
+      background: #10472b;
+    }
+
+    button.secondary {
+      background: #53665a;
+    }
+
+    button.danger {
+      background: #a43b32;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(35, 126, 76, .22);
+      outline-offset: 2px;
+    }
+
+    .empty-state {
+      padding: 22px;
+      border: 1px dashed #cbd9cd;
+      border-radius: 12px;
+      background: #f8fbf8;
+      color: #607265;
+      text-align: center;
+    }
+
+    .complaint {
+      background: #fff;
+      overflow-wrap: anywhere;
+    }
+
+    .complaint p {
+      margin: 8px 0;
+    }
+
+    .field-label {
+      color: #607265;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .complaint textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .actions button {
+      margin: 0;
+    }
+
+    .loading {
+      color: #607265;
+      padding: 18px 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .message {
+      padding: 12px;
+      border-radius: 8px;
+      margin: 12px 0;
+      background: #e8f2e9;
+      color: #174d32;
+      white-space: pre-wrap;
+    }
+
+    .error {
+      background: #fcebea;
+      color: #9a2929;
+    }
+
+    .complaint {
+      border: 1px solid #e0e9e1;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+
+    .complaint h3 {
+      margin-top: 0;
+    }
+
+    .meta {
+      color: #64746a;
+      font-size: 13px;
+      margin: 6px 0;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: #e7f2e9;
+      color: #17633c;
+      font-size: 12px;
+      margin: 6px 0;
+    }
+
+    .actions {
+      margin-top: 14px;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .notification-panel { border-left: 4px solid #17633c; }
+    .notification-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .notification-count { display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:26px; padding:0 8px; border-radius:20px; background:#b8322a; color:#fff; font-weight:700; font-size:13px; }
+    .notification-item { padding:13px 0; border-bottom:1px solid #e5ece6; overflow-wrap:anywhere; }
+    .notification-item:last-child { border-bottom:0; }
+    .notification-item.unread { background:#f3faf4; padding:13px; border-radius:8px; }
+    .notification-meta { color:#68786d; font-size:12px; margin-top:5px; }
+    .notification-item p { margin:6px 0; white-space:pre-wrap; }
+    .notification-item button { padding:7px 11px; font-size:12px; }
+
+    @media (max-width: 600px) {
+      .panel {
+        padding: 17px;
+      }
+
+      .topline {
+        align-items: flex-start;
+      }
+
+      button {
+        width: 100%;
+        margin: 5px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>Polavaram Village</h2>
+  <p>Ward Member Portal</p>
+</header>
+
+<main class="container">
+
+  <!-- LOGIN -->
+  <section id="loginSection" class="panel login-panel">
+    <h2>Ward Member Login</h2>
+    <p>Sign in using your assigned account.</p>
+
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input
+        id="username"
+        type="text"
+        placeholder="Example: ward1"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button id="loginButton" type="submit">
+        Login
+      </button>
+    </form>
+
+    <div id="loginMessage" class="message hidden"></div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboardSection" class="hidden">
+
+    <div class="panel">
+      <div class="topline">
+        <div>
+          <h2>Ward Member Dashboard</h2>
+          <p id="memberInfo"></p>
+        </div>
+
+        <div>
+          <button class="secondary" type="button" onclick="loadDashboard()">
+            Refresh
+          </button>
+          <button class="danger" type="button" onclick="logout()">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div id="dashboardMessage" class="message hidden"></div>
+    </div>
+
+    <div class="panel notification-panel">
+      <div class="notification-toolbar">
+        <h2>Notifications <span id="wardUnreadCount" class="notification-count">0</span></h2>
+        <button class="secondary" type="button" onclick="loadWardNotifications()">Refresh Notifications</button>
+      </div>
+      <div id="wardNotificationList">Loading notifications...</div>
+    </div>
+
+    <div class="panel">
+      <h2>Assigned Complaints</h2>
+      <div id="complaintList">
+        Loading complaints...
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+  let wardToken = sessionStorage.getItem("wardMemberToken") || "";
+
+  const loginSection = document.getElementById("loginSection");
+  const dashboardSection = document.getElementById("dashboardSection");
+  const loginMessage = document.getElementById("loginMessage");
+  const dashboardMessage = document.getElementById("dashboardMessage");
+
+  function showMessage(element, message, isError) {
+    element.textContent = message;
+    element.classList.remove("hidden", "error");
+
+    if (isError) {
+      element.classList.add("error");
+    }
+  }
+
+  function hideMessage(element) {
+    element.classList.add("hidden");
+  }
+
+  function showLogin() {
+    loginSection.classList.remove("hidden");
+    dashboardSection.classList.add("hidden");
+  }
+
+  function showDashboard() {
+    loginSection.classList.add("hidden");
+    dashboardSection.classList.remove("hidden");
+  }
+
+  document.getElementById("loginForm").addEventListener(
+    "submit",
+    function(event) {
+      event.preventDefault();
+
+      const username =
+        document.getElementById("username").value.trim();
+
+      const password =
+        document.getElementById("password").value;
+
+      const button =
+        document.getElementById("loginButton");
+
+      button.disabled = true;
+      button.textContent = "Signing in...";
+
+      hideMessage(loginMessage);
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          button.disabled = false;
+          button.textContent = "Login";
+          console.log("LOGIN RESPONSE:", result);
+
+          document.getElementById("password").value = "";
+
+          if (!result || !result.success || !result.token) {
+            showMessage(
+              loginMessage,
+              "Unable to sign in. Check your credentials.",
+              true
+            );
+            return;
+          }
+
+          wardToken = result.token;
+
+          sessionStorage.setItem(
+            "wardMemberToken",
+            wardToken
+          );
+
+          loadDashboard();
+        })
+        .withFailureHandler(function(error) {
+          button.disabled = false;
+          button.textContent = "Login";
+
+          document.getElementById("password").value = "";
+
+          showMessage(
+            loginMessage,
+            error.message || "Login failed.",
+            true
+          );
+        })
+        .loginWardMember(username, password);
+    }
+  );
+
+  function loadDashboard() {
+    if (!wardToken) {
+      showLogin();
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function(result) {
+        if (!result || !result.success) {
+          console.log("DASHBOARD RESPONSE:", result);
+          logoutLocal();
+          return;
+        }
+
+        showDashboard();
+
+        document.getElementById("memberInfo").textContent =
+          result.username + " | Ward " + result.wardNumber;
+
+        renderComplaints(result.complaints || []);
+        loadWardNotifications();
+      })
+      .withFailureHandler(function(error) {
+        showLogin();
+
+        showMessage(
+          loginMessage,
+          error.message || "Session expired. Please log in again.",
+          true
+        );
+
+        logoutLocal();
+      })
+      .getWardMemberDashboard(wardToken);
+  }
+
+  function renderComplaints(complaints) {
+    const container =
+      document.getElementById("complaintList");
+
+    container.replaceChildren();
+    container.classList.remove("loading");
+
+    if (!complaints.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty-state";
+      empty.textContent =
+        "No confirmed complaints are currently assigned to your account. Complaints will appear here after the President assigns them to your ward account.";
+      container.appendChild(empty);
+      return;
+    }
+
+    complaints.forEach(function(item) {
+      const card = document.createElement("article");
+      card.className = "complaint";
+
+      const heading = document.createElement("h3");
+      heading.textContent = "Complaint: " + item.complaintId;
+      card.appendChild(heading);
+
+      if (item.submittedDate) addText(card, "Submitted: ", item.submittedDate);
+      if (item.requestType) addText(card, "Request type: ", item.requestType);
+      addText(card, "Category: ", item.category);
+      addText(card, "Location: ", item.location);
+      addText(card, "Description: ", item.description);
+      addText(card, "Complaint status: ", item.complaintStatus);
+      addText(card, "Work status: ", item.workStatus);
+      addText(card, "Work remarks: ", item.workRemarks);
+
+      if (item.hasPhoto) {
+  const photoButton = document.createElement("button");
+  photoButton.type = "button";
+  photoButton.textContent = "View complaint photo";
+
+  photoButton.addEventListener("click", function() {
+    photoButton.disabled = true;
+    photoButton.textContent = "Loading photo...";
+
+    google.script.run
+      .withSuccessHandler(function(response) {
+        photoButton.disabled = false;
+photoButton.textContent = "View complaint photo";
+
+if (!response || !response.success || !response.dataUrl) {
+  alert("Unable to load complaint photo.");
+  return;
+}
+
+const image = document.createElement("img");
+image.src = response.dataUrl;
+image.alt = "Complaint photo";
+image.style.cssText =
+  "display:block;max-width:100%;max-height:500px;margin-top:12px;border-radius:10px;";
+
+card.appendChild(image);
+photoButton.disabled = true;
+photoButton.textContent = "Photo loaded";
+      })
+      .withFailureHandler(function(error) {
+        photoButton.disabled = false;
+        photoButton.textContent = "View complaint photo";
+        alert(error.message || "Photo access denied.");
+      })
+      .getWardMemberComplaintPhoto(wardToken, item.complaintId);
+  });
+
+  card.appendChild(photoButton);
+}
+
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = item.workStatus || "Not Started";
+      card.appendChild(status);
+
+      if (
+        item.workStatus !== "Resolution Requested" &&
+        item.workStatus !== "Closed"
+      ) {
+        const remarks = document.createElement("textarea");
+        remarks.placeholder = "Enter work progress or resolution details...";
+        remarks.maxLength = 2000;
+        remarks.rows = 3;
+
+        card.appendChild(remarks);
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const progressButton = document.createElement("button");
+        progressButton.textContent = "Update Progress";
+
+        progressButton.addEventListener("click", function() {
+          updateProgress(item.complaintId, remarks.value);
+        });
+
+        const resolutionButton = document.createElement("button");
+        resolutionButton.textContent = "Submit Resolution";
+        resolutionButton.className = "secondary";
+
+        resolutionButton.addEventListener("click", function() {
+          if (!confirm(
+            "Submit this complaint for President approval?"
+          )) return;
+
+          requestResolution(item.complaintId, remarks.value);
+        });
+
+        actions.appendChild(progressButton);
+        actions.appendChild(resolutionButton);
+        card.appendChild(actions);
+      }
+
+      if (item.workStatus === "Resolution Requested") {
+        addText(
+          card,
+          "President decision: ",
+          item.presidentDecision || "Pending"
+        );
+      }
+
+      container.appendChild(card);
+    });
+  }
+
+  function addText(parent, label, value) {
+    const paragraph = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = label;
+
+    paragraph.appendChild(strong);
+    paragraph.appendChild(
+      document.createTextNode(
+        value === null || value === undefined ? "" : String(value)
+      )
+    );
+
+    parent.appendChild(paragraph);
+  }
+
+  function updateProgress(complaintId, remarks) {
+    if (!remarks.trim()) {
+      alert("Please enter work progress.");
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function(result) {
+        showMessage(
+          dashboardMessage,
+          result.message || "Progress updated.",
+          false
+        );
+
+        loadDashboard();
+      })
+      .withFailureHandler(function(error) {
+        showMessage(
+          dashboardMessage,
+          error.message || "Unable to update progress.",
+          true
+        );
+      })
+      .updateWardMemberProgress(
+        wardToken,
+        complaintId,
+        remarks
+      );
+  }
+
+  function requestResolution(complaintId, remarks) {
+    if (!remarks.trim()) {
+      alert("Please enter resolution details.");
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function(result) {
+        showMessage(
+          dashboardMessage,
+          result.message || "Resolution submitted.",
+          false
+        );
+
+        loadDashboard();
+      })
+      .withFailureHandler(function(error) {
+        showMessage(
+          dashboardMessage,
+          error.message || "Unable to submit resolution.",
+          true
+        );
+      })
+      .requestWardMemberResolution(
+        wardToken,
+        complaintId,
+        remarks
+      );
+  }
+
+  function loadWardNotifications() {
+    const list = document.getElementById("wardNotificationList");
+    if (!list || !wardToken) return;
+    list.textContent = "Loading notifications...";
+
+    google.script.run
+      .withSuccessHandler(function(result) {
+        if (!result || !result.success) {
+          list.textContent = "Unable to load notifications.";
+          return;
+        }
+        document.getElementById("wardUnreadCount").textContent =
+          String(result.unreadCount || 0);
+        list.replaceChildren();
+
+        const notifications = result.notifications || [];
+        if (!notifications.length) {
+          list.textContent = "No notifications yet.";
+          return;
+        }
+
+        notifications.forEach(function(item) {
+          const article = document.createElement("article");
+          article.className = "notification-item" + (item.isRead ? "" : " unread");
+          const heading = document.createElement("strong");
+          heading.textContent = item.title || "Notification";
+          const message = document.createElement("p");
+          message.textContent = item.message || "";
+          const meta = document.createElement("div");
+          meta.className = "notification-meta";
+          meta.textContent = (item.complaintId ? "Complaint: " + item.complaintId + " · " : "") + (item.createdAt || "");
+          article.append(heading, message, meta);
+          if (!item.isRead) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = "Mark as read";
+            button.addEventListener("click", function() {
+              button.disabled = true;
+              google.script.run
+                .withSuccessHandler(loadWardNotifications)
+                .withFailureHandler(function(error) {
+                  button.disabled = false;
+                  showMessage(dashboardMessage, error.message || "Unable to mark notification as read.", true);
+                })
+                .markNotificationRead(item.notificationId, wardToken);
+            });
+            article.appendChild(button);
+          }
+          list.appendChild(article);
+        });
+      })
+      .withFailureHandler(function(error) {
+        list.textContent = "Unable to load notifications: " + (error.message || "Unknown error");
+      })
+      .getWardMemberNotifications(wardToken, 50);
+  }
+
+  function logoutLocal() {
+    sessionStorage.removeItem("wardMemberToken");
+    wardToken = "";
+    showLogin();
+  }
+
+  function logout() {
+    if (!wardToken) {
+      logoutLocal();
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function() {
+        logoutLocal();
+      })
+      .withFailureHandler(function() {
+        logoutLocal();
+      })
+      .logoutWardMember(wardToken);
+  }
+
+  if (wardToken) {
+    loadDashboard();
+  } else {
+    showLogin();
+  }
+</script>
+
+</body>
+</html>

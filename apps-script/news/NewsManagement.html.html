@@ -1,0 +1,1409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polavaram Village | News Management</title>
+
+  <style>
+    :root {
+      --green: #174b2b;
+      --green-dark: #10371f;
+      --green-light: #eaf3ec;
+      --gold: #c59b45;
+      --gold-light: #f7f0df;
+      --text: #24352a;
+      --muted: #718076;
+      --border: #e1e9e2;
+      --surface: #ffffff;
+      --background: #f5f8f5;
+      --danger: #b83232;
+      --shadow: 0 8px 28px rgba(23, 75, 43, 0.07);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .topbar {
+      background: linear-gradient(120deg, var(--green-dark), var(--green));
+      color: #fff;
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 4px 18px rgba(16, 55, 31, 0.16);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 14px;
+      color: #f4d994;
+      font-size: 25px;
+      background: rgba(255,255,255,.08);
+    }
+
+    .brand h1 {
+      font-size: 19px;
+      margin: 0 0 5px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: #d9e8dc;
+    }
+
+    .account {
+      text-align: right;
+      font-size: 12px;
+      color: #e1eee4;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .account strong {
+      color: #fff;
+    }
+
+    .page {
+      width: min(1250px, calc(100% - 36px));
+      margin: 30px auto 55px;
+    }
+
+    .welcome {
+      margin-bottom: 23px;
+    }
+
+    .welcome h2 {
+      margin: 0 0 8px;
+      color: var(--green-dark);
+      font-size: 26px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 23px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 19px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 12px;
+      display: block;
+      margin-bottom: 9px;
+    }
+
+    .stat-card strong {
+      font-size: 27px;
+      color: var(--green);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(340px, .95fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 23px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .panel-heading h3 {
+      margin: 0;
+      color: var(--green-dark);
+      font-size: 18px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 6px 0 0;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #34483a;
+      margin-bottom: 8px;
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="file"],
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid #dce5dd;
+      border-radius: 9px;
+      padding: 12px 13px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #6c9b78;
+      box-shadow: 0 0 0 3px rgba(69, 130, 82, .1);
+    }
+
+    textarea {
+      min-height: 145px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .help {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    .file-box {
+      border: 1px dashed #b9cbbd;
+      background: #f8fbf8;
+      border-radius: 11px;
+      padding: 14px;
+    }
+
+    .file-box input {
+      padding: 7px 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .existing-file {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--green-light);
+      border-radius: 8px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .existing-file a {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .remove-file {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .remove-file input {
+      width: auto;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 21px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 17px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .15s, opacity .15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .btn-gold {
+      color: #35280f;
+      background: #e4c477;
+    }
+
+    .btn-light {
+      color: var(--green);
+      background: var(--green-light);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      background: #fff0f0;
+    }
+
+    .list-tools {
+      display: flex;
+      gap: 9px;
+      margin-bottom: 15px;
+    }
+
+    .list-tools input {
+      min-width: 0;
+      flex: 1;
+      padding: 10px 11px;
+      font-size: 12px;
+    }
+
+    .list-tools select {
+      width: 125px;
+      padding: 10px;
+      font-size: 12px;
+    }
+
+    .announcement-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .announcement {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      background: #fff;
+    }
+
+    .announcement-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .announcement h4 {
+      color: var(--green-dark);
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0 0 7px;
+      overflow-wrap: anywhere;
+    }
+
+    .announcement-meta {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-published {
+      background: #e7f5e9;
+      color: #216a32;
+    }
+
+    .status-draft {
+      background: var(--gold-light);
+      color: #80601c;
+    }
+
+    .announcement-description {
+      font-size: 12px;
+      color: #58675d;
+      line-height: 1.6;
+      margin: 10px 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .announcement-attachment {
+      font-size: 11px;
+      margin: 9px 0;
+    }
+
+    .announcement-attachment a {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .announcement-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      border-top: 1px solid #edf1ed;
+      padding-top: 11px;
+      margin-top: 10px;
+    }
+
+    .announcement-actions button {
+      font-size: 11px;
+      padding: 7px 10px;
+    }
+
+    .empty-state {
+      padding: 30px 15px;
+      border: 1px dashed #d4e0d5;
+      border-radius: 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .message {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 9px;
+      margin-bottom: 17px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .message.success {
+      display: block;
+      background: #e9f6eb;
+      color: #216a32;
+      border: 1px solid #cce8d0;
+    }
+
+    .message.error {
+      display: block;
+      background: #fff0f0;
+      color: #9d2929;
+      border: 1px solid #f0cece;
+    }
+
+    .message.info {
+      display: block;
+      background: #edf4fa;
+      color: #315c7b;
+      border: 1px solid #d4e4f0;
+    }
+
+    .loading {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 22px 10px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #89958c;
+      font-size: 11px;
+      margin-top: 30px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 850px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 15px 18px;
+        align-items: flex-start;
+      }
+
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+        font-size: 21px;
+      }
+
+      .brand h1 {
+        font-size: 15px;
+      }
+
+      .brand p {
+        font-size: 10px;
+      }
+
+      .account {
+        max-width: 125px;
+        font-size: 10px;
+      }
+
+      .page {
+        width: calc(100% - 24px);
+        margin-top: 22px;
+      }
+
+      .welcome h2 {
+        font-size: 22px;
+      }
+
+      .stats {
+        gap: 8px;
+      }
+
+      .stat-card {
+        padding: 13px 10px;
+        border-radius: 11px;
+      }
+
+      .stat-card span {
+        font-size: 10px;
+        line-height: 1.4;
+      }
+
+      .stat-card strong {
+        font-size: 22px;
+      }
+
+      .panel {
+        padding: 17px 14px;
+        border-radius: 13px;
+      }
+
+      .panel-heading h3 {
+        font-size: 16px;
+      }
+
+      .actions .btn {
+        flex: 1;
+      }
+
+      .list-tools {
+        flex-direction: column;
+      }
+
+      .list-tools select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <div>
+        <h1>Polavaram Village</h1>
+        <p>News & Announcements Management</p>
+      </div>
+    </div>
+
+    <div class="account">
+      <div>Signed in as</div>
+      <strong id="accountEmail">Verifying account...</strong>
+      <div id="accountRole">Checking access...</div>
+    </div>
+  </header>
+
+  <main class="page" id="dashboard" hidden>
+    <section class="welcome">
+      <h2>News Management Dashboard</h2>
+      <p>Create and manage official village announcements from one place.</p>
+    </section>
+
+    <div id="globalMessage" class="message" role="status" aria-live="polite"></div>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span>Total announcements</span>
+        <strong id="totalCount">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Published announcements</span>
+        <strong id="publishedCount">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Draft announcements</span>
+        <strong id="draftCount">0</strong>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3 id="formHeading">Create Announcement</h3>
+            <p class="section-subtitle">Add the official information to publish on the village website.</p>
+          </div>
+        </div>
+
+        <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+
+        <form id="announcementForm">
+          <input type="hidden" id="announcementId">
+
+          <div class="form-group">
+            <label for="title">Announcement title <span class="required">*</span></label>
+            <input
+              type="text"
+              id="title"
+              maxlength="180"
+              placeholder="Enter announcement title"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description <span class="required">*</span></label>
+            <textarea
+              id="description"
+              placeholder="Write the complete announcement details..."
+              required
+            ></textarea>
+            <div class="help">Use clear, accurate and official language. Avoid publishing private personal information.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category <span class="required">*</span></label>
+            <select id="category" required>
+              <option value="">Select announcement category</option>
+              <option value="latest">Latest Announcements</option>
+              <option value="gram-sabha">Gram Sabha Meetings</option>
+              <option value="public-notices">Public Notices</option>
+              <option value="schemes">Government Schemes</option>
+              <option value="events">Events & Programmes</option>
+              <option value="tenders">Tenders & Quotations</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="publicationDate">Publication date <span class="required">*</span></label>
+            <input type="date" id="publicationDate" required>
+          </div>
+
+          <div class="form-group">
+            <label for="attachment">Attachment (optional)</label>
+            <div class="file-box">
+              <input
+                type="file"
+                id="attachment"
+                accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
+              >
+              <div class="help">Accepted formats: PDF, JPG, JPEG, PNG and WEBP. Maximum file size: 10 MB.</div>
+              <div id="existingFile" class="existing-file"></div>
+              <label class="remove-file" id="removeFileLabel" hidden>
+                <input type="checkbox" id="removeExistingFile">
+                Remove the existing attachment from this announcement
+              </label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-light" id="clearButton">Clear form</button>
+            <button type="button" class="btn btn-gold" id="draftButton">Save as Draft</button>
+            <button type="submit" class="btn btn-primary" id="publishButton">Publish Announcement</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Manage Announcements</h3>
+            <p class="section-subtitle">Review, edit or delete existing announcements.</p>
+          </div>
+          <button type="button" class="btn btn-light" id="refreshButton">Refresh</button>
+        </div>
+
+        <div class="list-tools">
+          <input type="text" id="searchInput" placeholder="Search announcements...">
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="PUBLISHED">Published</option>
+            <option value="DRAFT">Draft</option>
+          </select>
+        </div>
+
+        <div id="announcementList" class="announcement-list">
+          <div class="loading">Loading announcements...</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer">
+      Polavaram Village Panchayat · News & Announcements Administration
+    </div>
+  </main>
+
+  <section id="accessDenied" class="page" hidden>
+    <div class="panel">
+      <h2 style="color:#a52b2b;">Access unavailable</h2>
+      <p id="accessError" style="line-height:1.7;color:#68766c;">
+        Your account could not be verified for News & Announcements management.
+      </p>
+      <p style="font-size:13px;color:#68766c;">
+        Please sign in using an authorised Google account and reopen this management page.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    "use strict";
+
+    const state = {
+      announcements: [],
+      editing: false,
+      busy: false,
+      identity: null,
+      existingAttachment: {
+        url: "",
+        name: "",
+        type: ""
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const allowedCategories = [
+      "latest",
+      "gram-sabha",
+      "public-notices",
+      "schemes",
+      "events",
+      "tenders"
+    ];
+
+    const categoryLabels = {
+      "latest": "Latest Announcements",
+      "gram-sabha": "Gram Sabha Meetings",
+      "public-notices": "Public Notices",
+      "schemes": "Government Schemes",
+      "events": "Events & Programmes",
+      "tenders": "Tenders & Quotations"
+    };
+
+    function showMessage(elementId, message, type) {
+      const element = $(elementId);
+      element.textContent = message;
+      element.className = "message " + type;
+    }
+
+    function clearMessage(elementId) {
+      const element = $(elementId);
+      element.textContent = "";
+      element.className = "message";
+    }
+
+    function errorText(error) {
+      if (!error) return "An unexpected error occurred.";
+      return error.message || String(error);
+    }
+
+    function escapeText(value) {
+      return String(value == null ? "" : value);
+    }
+
+    function normaliseStatus(value) {
+      const status = String(value || "").trim().toUpperCase();
+      return status === "PUBLISHED" ? "PUBLISHED" : "DRAFT";
+    }
+
+    function getRecordId(item) {
+      return item.id || item.announcementId || item["Announcement ID"] || "";
+    }
+
+    function getField(item, camelName, sheetName) {
+      if (item[camelName] !== undefined) return item[camelName];
+      return item[sheetName] !== undefined ? item[sheetName] : "";
+    }
+
+    function normaliseRecord(item) {
+      return {
+        id: getRecordId(item),
+        title: getField(item, "title", "Title"),
+        description: getField(item, "description", "Description"),
+        category: getField(item, "category", "Category"),
+        publicationDate: getField(item, "publicationDate", "Publication Date"),
+        status: normaliseStatus(getField(item, "status", "Status")),
+        attachmentUrl: getField(item, "attachmentUrl", "Attachment URL"),
+        attachmentName: getField(item, "attachmentName", "Attachment Name"),
+        attachmentType: getField(item, "attachmentType", "Attachment Type"),
+        createdBy: getField(item, "createdBy", "Created By"),
+        createdAt: getField(item, "createdAt", "Created At"),
+        updatedAt: getField(item, "updatedAt", "Updated At")
+      };
+    }
+
+    function runServer(functionName, args, onSuccess, onFailure) {
+      if (!google || !google.script || !google.script.run) {
+        onFailure(new Error("This page must be opened through the deployed Google Apps Script web app."));
+        return;
+      }
+
+      let runner = google.script.run
+        .withSuccessHandler(onSuccess)
+        .withFailureHandler(onFailure);
+
+      if (args === undefined) {
+        runner[functionName]();
+      } else {
+        runner[functionName](args);
+      }
+    }
+
+    function verifyIdentity() {
+      runServer(
+        "getNewsManagementIdentity",
+        undefined,
+        function(identity) {
+          if (!identity || identity.success === false) {
+            showAccessDenied("Your Google account was not authorised.");
+            return;
+          }
+
+          state.identity = identity;
+
+          const email = identity.email || identity.signedInAs || "Verified Google account";
+          const role = identity.role || "AUTHORISED";
+
+          $("accountEmail").textContent = email;
+          $("accountRole").textContent = "Role: " + role;
+
+          $("dashboard").hidden = false;
+          $("accessDenied").hidden = true;
+
+          loadAnnouncements();
+        },
+        function(error) {
+          showAccessDenied(errorText(error));
+        }
+      );
+    }
+
+    function showAccessDenied(message) {
+      $("dashboard").hidden = true;
+      $("accessDenied").hidden = false;
+      $("accessError").textContent = message;
+      $("accountEmail").textContent = "Not verified";
+      $("accountRole").textContent = "Access restricted";
+    }
+
+    function loadAnnouncements() {
+      $("announcementList").innerHTML =
+        '<div class="loading">Loading announcements...</div>';
+
+      runServer(
+        "getAllNewsAnnouncements",
+        undefined,
+        function(result) {
+          let records = result;
+
+          if (result && !Array.isArray(result)) {
+            if (result.success === false) {
+              showMessage("globalMessage", result.message || "Could not load announcements.", "error");
+              $("announcementList").innerHTML =
+                '<div class="empty-state">Unable to load announcements.</div>';
+              return;
+            }
+
+            records = result.announcements || result.data || [];
+          }
+
+          state.announcements = (Array.isArray(records) ? records : [])
+            .map(normaliseRecord);
+
+          updateStats();
+          renderAnnouncements();
+        },
+        function(error) {
+          $("announcementList").innerHTML =
+            '<div class="empty-state">Could not load announcements. Please refresh the page.</div>';
+          showMessage("globalMessage", errorText(error), "error");
+        }
+      );
+    }
+
+    function updateStats() {
+      const total = state.announcements.length;
+      const published = state.announcements.filter(
+        item => item.status === "PUBLISHED"
+      ).length;
+
+      $("totalCount").textContent = total;
+      $("publishedCount").textContent = published;
+      $("draftCount").textContent = total - published;
+    }
+
+    function renderAnnouncements() {
+      const list = $("announcementList");
+      const query = $("searchInput").value.trim().toLowerCase();
+      const filter = $("statusFilter").value;
+
+      const filtered = state.announcements.filter(item => {
+        const matchesStatus = filter === "all" || item.status === filter;
+        const searchable = [
+          item.title,
+          item.description,
+          categoryLabels[item.category] || item.category
+        ].join(" ").toLowerCase();
+
+        return matchesStatus && searchable.includes(query);
+      });
+
+      list.replaceChildren();
+
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = state.announcements.length
+          ? "No announcements match your search or filter."
+          : "No announcements have been created yet. Use the form to create the first announcement.";
+        list.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "announcement";
+
+        const top = document.createElement("div");
+        top.className = "announcement-top";
+
+        const details = document.createElement("div");
+        details.style.minWidth = "0";
+
+        const heading = document.createElement("h4");
+        heading.textContent = item.title || "Untitled announcement";
+
+        const meta = document.createElement("div");
+        meta.className = "announcement-meta";
+        meta.textContent =
+          (categoryLabels[item.category] || item.category || "Uncategorised") +
+          " · " + (item.publicationDate || "No date");
+
+        details.append(heading, meta);
+
+        const status = document.createElement("span");
+        status.className = "status " +
+          (item.status === "PUBLISHED" ? "status-published" : "status-draft");
+        status.textContent = item.status;
+
+        top.append(details, status);
+        card.appendChild(top);
+
+        const description = document.createElement("p");
+        description.className = "announcement-description";
+        const fullDescription = String(item.description || "");
+        description.textContent = fullDescription.length > 240
+          ? fullDescription.substring(0, 240) + "..."
+          : fullDescription;
+        card.appendChild(description);
+
+        if (item.attachmentUrl) {
+          const attachment = document.createElement("div");
+          attachment.className = "announcement-attachment";
+
+          const link = document.createElement("a");
+          link.href = item.attachmentUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "View attachment: " + (item.attachmentName || "Open file");
+
+          attachment.appendChild(link);
+          card.appendChild(attachment);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "announcement-actions";
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "btn btn-light";
+        editButton.textContent = "Edit";
+        editButton.addEventListener("click", () => editAnnouncement(item.id));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "btn btn-danger";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", () => deleteAnnouncement(item.id));
+
+        actions.append(editButton, deleteButton);
+        card.appendChild(actions);
+
+        list.appendChild(card);
+      });
+    }
+
+    function editAnnouncement(id) {
+      const item = state.announcements.find(record => String(record.id) === String(id));
+
+      if (!item) {
+        showMessage("globalMessage", "Announcement could not be found.", "error");
+        return;
+      }
+
+      state.editing = true;
+      state.existingAttachment = {
+        url: item.attachmentUrl || "",
+        name: item.attachmentName || "",
+        type: item.attachmentType || ""
+      };
+
+      $("announcementId").value = item.id || "";
+      $("title").value = item.title || "";
+      $("description").value = item.description || "";
+      $("category").value = item.category || "";
+      $("publicationDate").value = normaliseDate(item.publicationDate);
+
+      $("attachment").value = "";
+      $("removeExistingFile").checked = false;
+
+      const existingFile = $("existingFile");
+      existingFile.replaceChildren();
+
+      if (item.attachmentUrl) {
+        const link = document.createElement("a");
+        link.href = item.attachmentUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = item.attachmentName || "Open current attachment";
+
+        existingFile.append("Current attachment: ", link);
+        existingFile.style.display = "block";
+        $("removeFileLabel").hidden = false;
+      } else {
+        existingFile.style.display = "none";
+        $("removeFileLabel").hidden = true;
+      }
+
+      $("formHeading").textContent = "Edit Announcement";
+      $("publishButton").textContent = "Save & Publish";
+      $("draftButton").textContent = "Save as Draft";
+      clearMessage("formMessage");
+
+      $("formHeading").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function normaliseDate(value) {
+      if (!value) return "";
+
+      if (Object.prototype.toString.call(value) === "[object Date]") {
+        if (!isNaN(value.getTime())) {
+          return [
+            value.getFullYear(),
+            String(value.getMonth() + 1).padStart(2, "0"),
+            String(value.getDate()).padStart(2, "0")
+          ].join("-");
+        }
+      }
+
+      const text = String(value).trim();
+
+      if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+
+      const parsed = new Date(text);
+      if (!isNaN(parsed.getTime())) {
+        return [
+          parsed.getFullYear(),
+          String(parsed.getMonth() + 1).padStart(2, "0"),
+          String(parsed.getDate()).padStart(2, "0")
+        ].join("-");
+      }
+
+      return text;
+    }
+
+    function clearForm() {
+      $("announcementForm").reset();
+      $("announcementId").value = "";
+      $("existingFile").replaceChildren();
+      $("existingFile").style.display = "none";
+      $("removeFileLabel").hidden = true;
+      $("removeExistingFile").checked = false;
+
+      state.editing = false;
+      state.existingAttachment = {
+        url: "",
+        name: "",
+        type: ""
+      };
+
+      $("formHeading").textContent = "Create Announcement";
+      $("publishButton").textContent = "Publish Announcement";
+
+      clearMessage("formMessage");
+    }
+
+    function getFormData(status, attachment) {
+      const data = {
+        id: $("announcementId").value.trim(),
+        title: $("title").value.trim(),
+        description: $("description").value.trim(),
+        category: $("category").value,
+        publicationDate: $("publicationDate").value,
+        status: status,
+        attachmentUrl: attachment.url || "",
+        attachmentName: attachment.name || "",
+        attachmentType: attachment.type || ""
+      };
+
+      return data;
+    }
+
+    function validateForm() {
+      const title = $("title").value.trim();
+      const description = $("description").value.trim();
+      const category = $("category").value;
+      const publicationDate = $("publicationDate").value;
+
+      if (!title) {
+        showMessage("formMessage", "Please enter an announcement title.", "error");
+        $("title").focus();
+        return false;
+      }
+
+      if (!description) {
+        showMessage("formMessage", "Please enter the announcement description.", "error");
+        $("description").focus();
+        return false;
+      }
+
+      if (!allowedCategories.includes(category)) {
+        showMessage("formMessage", "Please select one of the six approved categories.", "error");
+        $("category").focus();
+        return false;
+      }
+
+      if (!publicationDate) {
+        showMessage("formMessage", "Please select the publication date.", "error");
+        $("publicationDate").focus();
+        return false;
+      }
+
+      const file = $("attachment").files[0];
+
+      if (file && file.size > 10 * 1024 * 1024) {
+        showMessage("formMessage", "The selected file is larger than 10 MB.", "error");
+        return false;
+      }
+
+      if (file) {
+        const validTypes = [
+          "application/pdf",
+          "image/jpeg",
+          "image/png",
+          "image/webp"
+        ];
+
+        if (!validTypes.includes(file.type)) {
+          showMessage("formMessage", "Please select a PDF, JPG, PNG or WEBP file.", "error");
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function setBusy(isBusy) {
+      state.busy = isBusy;
+
+      $("draftButton").disabled = isBusy;
+      $("publishButton").disabled = isBusy;
+      $("clearButton").disabled = isBusy;
+      $("refreshButton").disabled = isBusy;
+
+      $("draftButton").textContent = isBusy ? "Please wait..." : "Save as Draft";
+      $("publishButton").textContent = isBusy
+        ? "Saving..."
+        : (state.editing ? "Save & Publish" : "Publish Announcement");
+    }
+
+    function saveAnnouncement(status) {
+      if (state.busy) return;
+
+      clearMessage("formMessage");
+
+      if (!validateForm()) return;
+
+      setBusy(true);
+      showMessage(
+        "formMessage",
+        status === "PUBLISHED"
+          ? "Preparing your announcement for publication..."
+          : "Saving your announcement as a draft...",
+        "info"
+      );
+
+      const selectedFile = $("attachment").files[0];
+
+      const continueSaving = function(attachment) {
+        const data = getFormData(status, attachment);
+
+        runServer(
+          "saveNewsAnnouncement",
+          data,
+          function(result) {
+            setBusy(false);
+
+            if (result && result.success === false) {
+              showMessage(
+                "formMessage",
+                result.message || "The announcement could not be saved.",
+                "error"
+              );
+              return;
+            }
+
+            showMessage(
+              "globalMessage",
+              status === "PUBLISHED"
+                ? "Announcement published successfully."
+                : "Announcement saved as draft successfully.",
+              "success"
+            );
+
+            clearForm();
+            loadAnnouncements();
+          },
+          function(error) {
+            setBusy(false);
+            showMessage("formMessage", errorText(error), "error");
+          }
+        );
+      };
+
+      if (selectedFile) {
+        showMessage("formMessage", "Uploading attachment. Please wait...", "info");
+
+        readFileAsBase64(selectedFile)
+          .then(function(base64) {
+            const fileData = {
+              fileName: selectedFile.name,
+              mimeType: selectedFile.type,
+              base64: base64
+            };
+
+            runServer(
+              "uploadNewsAttachment",
+              fileData,
+              function(result) {
+                if (!result || result.success === false) {
+                  setBusy(false);
+                  showMessage(
+                    "formMessage",
+                    (result && result.message) || "Attachment upload failed.",
+                    "error"
+                  );
+                  return;
+                }
+
+                const uploaded = normaliseUploadResult(result);
+
+                if (!uploaded.url) {
+                  setBusy(false);
+                  showMessage(
+                    "formMessage",
+                    "The attachment upload response did not contain a file URL. Please check the backend upload function.",
+                    "error"
+                  );
+                  return;
+                }
+
+                continueSaving(uploaded);
+              },
+              function(error) {
+                setBusy(false);
+                showMessage("formMessage", errorText(error), "error");
+              }
+            );
+          })
+          .catch(function(error) {
+            setBusy(false);
+            showMessage("formMessage", errorText(error), "error");
+          });
+
+        return;
+      }
+
+      if ($("removeExistingFile").checked) {
+        continueSaving({ url: "", name: "", type: "" });
+      } else {
+        continueSaving(state.existingAttachment);
+      }
+    }
+
+    function normaliseUploadResult(result) {
+      const file = result.file || result.attachment || result.data || result;
+
+      return {
+        url: file.url || file.attachmentUrl || file.fileUrl || file.webViewLink || "",
+        name: file.fileName || file.attachmentName || file.name || "",
+        type: file.mimeType || file.attachmentType || file.type || ""
+      };
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise(function(resolve, reject) {
+        const reader = new FileReader();
+
+        reader.onload = function() {
+          const dataUrl = String(reader.result || "");
+          const commaIndex = dataUrl.indexOf(",");
+
+          if (commaIndex < 0) {
+            reject(new Error("Could not read the selected attachment."));
+            return;
+          }
+
+          resolve(dataUrl.substring(commaIndex + 1));
+        };
+
+        reader.onerror = function() {
+          reject(new Error("There was a problem reading the selected file."));
+        };
+
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function deleteAnnouncement(id) {
+      const item = state.announcements.find(
+        record => String(record.id) === String(id)
+      );
+
+      if (!item) return;
+
+      const confirmed = window.confirm(
+        'Are you sure you want to delete "' +
+        (item.title || "this announcement") +
+        '"?\n\nThis action cannot be undone.'
+      );
+
+      if (!confirmed) return;
+
+      showMessage("globalMessage", "Deleting announcement...", "info");
+
+      runServer(
+        "deleteNewsAnnouncement",
+        id,
+        function(result) {
+          if (result && result.success === false) {
+            showMessage(
+              "globalMessage",
+              result.message || "The announcement could not be deleted.",
+              "error"
+            );
+            return;
+          }
+
+          showMessage("globalMessage", "Announcement deleted successfully.", "success");
+          loadAnnouncements();
+
+          if (String($("announcementId").value) === String(id)) {
+            clearForm();
+          }
+        },
+        function(error) {
+          showMessage("globalMessage", errorText(error), "error");
+        }
+      );
+    }
+
+    $("announcementForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      saveAnnouncement("PUBLISHED");
+    });
+
+    $("draftButton").addEventListener("click", function() {
+      saveAnnouncement("DRAFT");
+    });
+
+    $("clearButton").addEventListener("click", clearForm);
+
+    $("refreshButton").addEventListener("click", function() {
+      clearMessage("globalMessage");
+      loadAnnouncements();
+    });
+
+    $("searchInput").addEventListener("input", renderAnnouncements);
+    $("statusFilter").addEventListener("change", renderAnnouncements);
+
+    verifyIdentity();
+  </script>
+</body>
+</html>
