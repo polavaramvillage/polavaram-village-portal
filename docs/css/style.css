@@ -125,12 +125,12 @@ body {
 }
 
 /* =========================================================
-   CLICKABLE GOLDEN BUTTON — DESKTOP
+   CLICKABLE TELUGU TEXT
 ========================================================= */
 
 .enter-button {
     position: absolute;
-    z-index: 100;
+    z-index: 1000;
 
     left: 50%;
     top: 79%;
@@ -172,6 +172,8 @@ body {
     height: 100%;
 
     overflow: hidden;
+
+    /* Decorations must never block the link */
     pointer-events: none;
 }
 
@@ -404,30 +406,30 @@ body {
         object-position: center center;
     }
 
-    /* MOBILE CLICKABLE GOLDEN BUTTON */
+    /* MOBILE CLICKABLE TELUGU TEXT */
 
     .enter-button {
-        position: absolute !important;
+        position: absolute;
 
-        z-index: 100 !important;
+        z-index: 1000;
 
-        left: 50% !important;
-        top: 51% !important;
+        left: 50%;
+        top: 51%;
 
-        transform: translate(-50%, -50%) !important;
+        transform: translate(-50%, -50%);
 
-        width: 88% !important;
-        height: 12% !important;
+        width: 88%;
+        height: 12%;
 
         min-height: 40px;
 
-        display: block !important;
+        display: block;
 
-        background: transparent !important;
-        border: none !important;
+        background: transparent;
+        border: none;
 
         cursor: pointer;
-        pointer-events: auto !important;
+        pointer-events: auto;
     }
 
     /* MOBILE DECORATIONS */
