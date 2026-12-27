@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080503">
+    <meta name="theme-color" content="#210806">
 
     <title>Welcome | Polavaram Village</title>
 
@@ -16,16 +16,28 @@
 
     <main class="welcome-screen">
 
-        <!-- IMAGE AND CLICKABLE BUTTON -->
+        <!-- RESPONSIVE WELCOME IMAGE -->
+
         <div class="welcome-visual">
 
-            <img
-                src="assets/welcome-screen3.png"
-                class="welcome-art"
-                alt="Welcome to Polavaram Village"
-            >
+            <picture class="welcome-picture">
 
-            <!-- CLICKABLE AREA OVER THE GOLDEN BUTTON -->
+                <!-- MOBILE PORTRAIT IMAGE -->
+                <source
+                    media="(max-width: 600px)"
+                    srcset="assets/welcome-screen-mobile1.png"
+                >
+
+                <!-- DESKTOP LANDSCAPE IMAGE -->
+                <img
+                    src="assets/welcome-screen3.png"
+                    class="welcome-art"
+                    alt="Welcome to Polavaram Village"
+                >
+
+            </picture>
+
+            <!-- CLICKABLE GOLDEN BUTTON -->
             <a
                 href="signin.html"
                 class="enter-button"
@@ -35,7 +47,8 @@
 
         </div>
 
-        <!-- FLOATING FLOWERS AND GOLDEN PARTICLES -->
+        <!-- FLOATING DECORATIONS -->
+
         <div class="welcome-decorations" aria-hidden="true">
 
             <span class="welcome-flower flower-one">✿</span>
