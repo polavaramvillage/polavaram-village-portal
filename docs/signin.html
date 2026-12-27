@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f8f6eb">
+    <meta name="theme-color" content="#f8f8f1">
 
     <title>Sign In | Polavaram Village</title>
 
@@ -19,13 +19,20 @@
         <!-- VILLAGE BANNER -->
         <section class="village-side" aria-label="Polavaram Village scenery">
             <div class="scene-overlay"></div>
+
+            <div class="village-caption">
+                <span class="caption-label">WELCOME TO</span>
+                <h1>Polavaram Village</h1>
+                <p>మన పోలవరం వైభవం</p>
+            </div>
         </section>
 
-        <!-- SIGN IN FORM -->
+        <!-- SIGN IN SECTION -->
         <section class="form-side">
 
             <div class="login-card">
 
+                <!-- BRAND MARK -->
                 <div class="leaf-mark" aria-hidden="true">
                     <span>❧</span>
                 </div>
@@ -40,57 +47,70 @@
                     Welcome back. Please sign in to continue.
                 </p>
 
+                <!-- SIGN IN FORM -->
                 <form id="signinForm">
 
-                    <label class="field-label" for="email">
-                        Email address
-                    </label>
+                    <div class="form-group">
 
-                    <div class="input-wrap">
-                        <span class="field-icon" aria-hidden="true">✉</span>
+                        <label class="field-label" for="email">
+                            Email address
+                        </label>
 
-                        <input
-                            id="email"
-                            name="email"
-                            type="email"
-                            placeholder="Enter your email address"
-                            autocomplete="email"
-                            required
-                        >
+                        <div class="input-wrap">
+                            <span class="field-icon" aria-hidden="true">✉</span>
+
+                            <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
                     </div>
 
-                    <label class="field-label" for="password">
-                        Password
-                    </label>
+                    <div class="form-group">
 
-                    <div class="input-wrap">
-                        <span class="field-icon" aria-hidden="true">♙</span>
+                        <label class="field-label" for="password">
+                            Password
+                        </label>
 
-                        <input
-                            id="password"
-                            name="password"
-                            type="password"
-                            placeholder="Enter your password"
-                            autocomplete="current-password"
-                            required
-                        >
+                        <div class="input-wrap">
+                            <span class="field-icon" aria-hidden="true">♙</span>
 
-                        <button
-                            class="show-password"
-                            type="button"
-                            id="togglePassword"
-                            aria-label="Show password">
-                            Show
-                        </button>
+                            <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                class="show-password"
+                                type="button"
+                                id="togglePassword"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
+                        </div>
+
                     </div>
 
+                    <!-- REMEMBER / FORGOT PASSWORD -->
                     <div class="form-options">
 
                         <label class="remember">
                             <input
                                 type="checkbox"
                                 id="remember"
-                                name="remember">
+                                name="remember"
+                            >
                             <span>Remember me</span>
                         </label>
 
@@ -100,13 +120,15 @@
 
                     </div>
 
+                    <!-- SIGN IN BUTTON -->
                     <button class="signin-button" type="submit">
-                        Sign In
-                        <span aria-hidden="true">→</span>
+                        <span>Sign In</span>
+                        <span class="button-arrow" aria-hidden="true">→</span>
                     </button>
 
                 </form>
 
+                <!-- CREATE ACCOUNT -->
                 <div class="signup-prompt">
                     <span>New to Polavaram?</span>
 
@@ -115,6 +137,7 @@
                     </a>
                 </div>
 
+                <!-- FOOTER NOTE -->
                 <p class="secure-note">
                     <span aria-hidden="true">✦</span>
                     A community space for our village
@@ -126,14 +149,16 @@
 
     </main>
 
+    <!-- PASSWORD VISIBILITY AND FORM HANDLING -->
     <script>
-
-        // SHOW / HIDE PASSWORD
 
         const passwordInput = document.getElementById("password");
         const togglePassword = document.getElementById("togglePassword");
+        const signinForm = document.getElementById("signinForm");
 
-        togglePassword.addEventListener("click", () => {
+        // SHOW / HIDE PASSWORD
+
+        togglePassword.addEventListener("click", function () {
 
             const isPassword = passwordInput.type === "password";
 
@@ -146,14 +171,17 @@
                 isPassword ? "Hide password" : "Show password"
             );
 
+            togglePassword.setAttribute(
+                "aria-pressed",
+                isPassword ? "true" : "false"
+            );
+
         });
 
-
         // TEMPORARY SIGN IN NAVIGATION
+        // Replace this with actual authentication when backend login is connected.
 
-        const signinForm = document.getElementById("signinForm");
-
-        signinForm.addEventListener("submit", (event) => {
+        signinForm.addEventListener("submit", function (event) {
 
             event.preventDefault();
 
