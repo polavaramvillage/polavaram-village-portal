@@ -1,6 +1,6 @@
+
 /* =========================================================
    POLAVARAM VILLAGE — RESPONSIVE WELCOME SCREEN
-
    Desktop: Landscape image
    Mobile: Portrait image
    Click target: Lower Telugu text only
@@ -78,9 +78,7 @@ body {
     animation: backgroundGlow 8s ease-in-out infinite alternate;
 }
 
-/* =========================================================
-   IMAGE FRAME
-========================================================= */
+/* IMAGE AREA */
 
 .welcome-visual {
     position: relative;
@@ -127,7 +125,8 @@ body {
 }
 
 /* =========================================================
-   DESKTOP — LOWER TELUGU TEXT CLICK AREA
+   DESKTOP CLICK TARGET
+   Positioned over the lower Telugu banner.
 ========================================================= */
 
 .enter-button {
@@ -144,11 +143,10 @@ body {
 
     display: block;
 
-    background: rgba(0, 255, 0, 0.35);
-    outline: 2px solid red;
+    background: transparent;
     border: none;
     border-radius: 10px;
-  
+
     cursor: pointer;
     text-decoration: none;
     pointer-events: auto;
@@ -161,9 +159,7 @@ body {
     outline-offset: 4px;
 }
 
-/* =========================================================
-   DECORATIONS
-========================================================= */
+/* DECORATIONS */
 
 .welcome-decorations {
     position: absolute;
@@ -337,6 +333,7 @@ body {
 
 /* =========================================================
    MOBILE — PORTRAIT IMAGE
+   Click target centred on lower Telugu banner.
 ========================================================= */
 
 @media screen and (max-width: 600px) {
@@ -361,19 +358,21 @@ body {
         object-fit: fill;
     }
 
-    /* ONLY THE LOWER TELUGU WORDS */
+    /* ONLY LOWER TELUGU WORDS */
 
     .enter-button {
         left: 50%;
-        top: 49%;
+        top: 60%;
 
         transform: translate(-50%, -50%);
 
         width: 78%;
-        height: 4%;
+        height: 6%;
 
         min-height: 0;
 
+        background: transparent;
+        border: none;
         border-radius: 8px;
     }
 
