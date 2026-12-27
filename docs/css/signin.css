@@ -1,12 +1,11 @@
 
 /* =========================================================
    POLAVARAM VILLAGE PORTAL
-   SIGN IN PAGE — CLEAN RESPONSIVE DESIGN
+   SIGN IN PAGE — RESPONSIVE PREMIUM DESIGN
+
+   Desktop: Village banner on left, sign-in form on right
+   Mobile: Village banner on top, sign-in form below
 ========================================================= */
-
-/* GOOGLE FONTS */
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap');
 
 
 /* =========================================================
@@ -51,7 +50,7 @@ body {
     min-height: 100vh;
     min-height: 100dvh;
 
-    font-family: 'DM Sans', 'Noto Sans Telugu', sans-serif;
+    font-family: 'DM Sans', 'Noto Sans Telugu', Arial, sans-serif;
 
     color: var(--ink);
     background: var(--cream);
@@ -83,6 +82,12 @@ input {
 
 /* =========================================================
    VILLAGE BANNER
+
+   IMPORTANT:
+   The existing banner image contains both village scenery
+   and a sign-in mockup.
+
+   We crop the left portion to avoid showing that mockup.
 ========================================================= */
 
 .village-side {
@@ -96,97 +101,9 @@ input {
     background-image:
         url('../assets/polavaram-village-scene.png');
 
-    background-size: cover;
-    background-position: center;
+    background-size: 300% 100%;
+    background-position: left center;
     background-repeat: no-repeat;
-}
-
-.village-side::after {
-    content: "";
-
-    position: absolute;
-    inset: 0;
-
-    pointer-events: none;
-
-    background:
-        linear-gradient(
-            180deg,
-            rgba(10, 38, 18, 0.02) 35%,
-            rgba(10, 38, 18, 0.40) 100%
-        );
-}
-
-
-/* BANNER OVERLAY */
-
-.scene-overlay {
-    position: absolute;
-    inset: 0;
-
-    z-index: 1;
-    pointer-events: none;
-}
-
-.scene-overlay::before {
-    content: "";
-
-    position: absolute;
-    inset: -30% -50%;
-
-    background:
-        linear-gradient(
-            110deg,
-            transparent 35%,
-            rgba(255, 238, 175, 0.22) 48%,
-            transparent 60%
-        );
-
-    animation: sunlight-drift 8s ease-in-out infinite alternate;
-}
-
-
-/* BANNER CAPTION */
-
-.village-caption {
-    position: absolute;
-
-    z-index: 3;
-
-    left: 35px;
-    right: 35px;
-    bottom: 55px;
-
-    text-align: center;
-    color: white;
-
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-}
-
-.caption-label {
-    display: block;
-
-    margin-bottom: 8px;
-
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 4px;
-}
-
-.village-caption h1 {
-    font-family: Georgia, serif;
-
-    font-size: clamp(28px, 3vw, 45px);
-    font-weight: 700;
-}
-
-.village-caption p {
-    margin-top: 8px;
-
-    font-family: 'Noto Sans Telugu', sans-serif;
-
-    font-size: 17px;
-    font-weight: 600;
 }
 
 
@@ -643,18 +560,6 @@ input {
     }
 }
 
-@keyframes sunlight-drift {
-    from {
-        transform: translateX(-12%);
-        opacity: 0.5;
-    }
-
-    to {
-        transform: translateX(12%);
-        opacity: 1;
-    }
-}
-
 
 /* =========================================================
    TABLET
@@ -687,6 +592,7 @@ input {
     body {
         width: 100%;
         min-height: 100%;
+
         height: auto;
 
         overflow-x: hidden;
@@ -695,6 +601,7 @@ input {
 
     .signin-page {
         width: 100%;
+
         min-height: 100vh;
         min-height: 100dvh;
 
@@ -717,29 +624,12 @@ input {
 
         flex: 0 0 165px;
 
-        background-size: cover;
-        background-position: center 48%;
-    }
+        background-image:
+            url('../assets/polavaram-village-scene.png');
 
-    .village-caption {
-        left: 15px;
-        right: 15px;
-        bottom: 15px;
-    }
-
-    .caption-label {
-        font-size: 8px;
-        letter-spacing: 3px;
-        margin-bottom: 4px;
-    }
-
-    .village-caption h1 {
-        font-size: 25px;
-    }
-
-    .village-caption p {
-        margin-top: 4px;
-        font-size: 13px;
+        background-size: 300% 100%;
+        background-position: left center;
+        background-repeat: no-repeat;
     }
 
 
@@ -747,10 +637,12 @@ input {
 
     .form-side {
         width: 100%;
+
         min-width: 0;
         min-height: 0;
 
         height: auto;
+
         flex: 1 0 auto;
 
         display: flex;
@@ -776,10 +668,6 @@ input {
 
         box-shadow:
             0 12px 35px rgba(29, 67, 38, 0.09);
-    }
-
-    .login-card:hover {
-        transform: none;
     }
 
 
@@ -824,8 +712,10 @@ input {
 
     .input-wrap {
         min-height: 49px;
+
         padding: 0 11px;
         gap: 9px;
+
         border-radius: 11px;
     }
 
@@ -848,7 +738,9 @@ input {
 
     .form-options {
         margin: 2px 0 19px;
+
         gap: 7px;
+
         font-size: 10px;
     }
 
@@ -870,6 +762,7 @@ input {
 
     .signin-button {
         min-height: 50px;
+
         font-size: 15px;
         border-radius: 11px;
     }
@@ -884,6 +777,7 @@ input {
     .signup-prompt {
         margin-top: 17px;
         padding-top: 14px;
+
         font-size: 11px;
         gap: 6px;
     }
@@ -898,7 +792,7 @@ input {
     }
 
 
-    /* REMOVE DECORATIVE CIRCLES */
+    /* DECORATIONS */
 
     .form-side::before,
     .form-side::after {
@@ -918,10 +812,6 @@ input {
         height: 145px;
         min-height: 145px;
         flex-basis: 145px;
-    }
-
-    .village-caption h1 {
-        font-size: 22px;
     }
 
     .form-side {
@@ -996,6 +886,9 @@ input:focus-visible {
     outline: 3px solid rgba(42, 125, 62, 0.45);
     outline-offset: 3px;
 }
+
+
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
 
