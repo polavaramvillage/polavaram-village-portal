@@ -1,9 +1,10 @@
 
 /* =========================================================
    POLAVARAM VILLAGE — RESPONSIVE WELCOME SCREEN
+
    Desktop: Landscape image
    Mobile: Portrait image
-   Click target: Telugu welcome text only
+   Click target: Lower Telugu text only
 ========================================================= */
 
 /* RESET */
@@ -21,7 +22,7 @@ body {
 }
 
 body {
-    overflow-x: hidden;
+    overflow: hidden;
     background: #210806;
     font-family: Georgia, "Noto Sans Telugu", serif;
 }
@@ -31,18 +32,29 @@ body {
 .welcome-screen {
     position: relative;
     isolation: isolate;
+
     width: 100%;
     height: 100vh;
     height: 100dvh;
+
     overflow: hidden;
 
-    background:
-        radial-gradient(ellipse at 50% 50%,
-            rgba(255, 145, 45, 0.18), transparent 55%),
-        linear-gradient(180deg,
-            #210806 0%, #571707 50%, #842b0b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    border-radius: 0 0 30px 30px;
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(255, 145, 45, 0.18),
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #210806 0%,
+            #571707 50%,
+            #842b0b 100%
+        );
 }
 
 .welcome-screen::before {
@@ -53,64 +65,94 @@ body {
     pointer-events: none;
 
     background:
-        radial-gradient(circle at 50% 65%,
-            rgba(255, 190, 85, 0.10), transparent 40%),
-        radial-gradient(circle at 85% 90%,
-            rgba(255, 90, 25, 0.12), transparent 30%);
+        radial-gradient(
+            circle at 50% 65%,
+            rgba(255, 190, 85, 0.10),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 85% 90%,
+            rgba(255, 90, 25, 0.12),
+            transparent 30%
+        );
 
     animation: backgroundGlow 8s ease-in-out infinite alternate;
 }
 
-/* IMAGE AREA */
+/* =========================================================
+   IMAGE FRAME
+
+   Frame follows the actual image aspect ratio.
+   This prevents the click target from shifting due to
+   object-fit letterboxing.
+========================================================= */
 
 .welcome-visual {
     position: relative;
     z-index: 2;
+
     width: 100%;
     height: 100%;
+
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+.welcome-image-frame {
+    position: relative;
+    flex: 0 0 auto;
+
+    width: min(100vw, 177.586dvh);
+    height: min(100dvh, 56.311vw);
+
+    aspect-ratio: 1648 / 928;
+}
+
 .welcome-picture {
     display: block;
-    position: relative;
+    position: absolute;
+    inset: 0;
+
     width: 100%;
     height: 100%;
 }
 
 .welcome-art {
     display: block;
+
     width: 100%;
     height: 100%;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    object-position: center;
+
+    object-fit: fill;
+
     user-select: none;
     -webkit-user-drag: none;
     pointer-events: none;
 }
 
 /* =========================================================
-   CLICKABLE TELUGU TEXT — DESKTOP
-   Initial target: centered over Telugu line on the board.
+   DESKTOP CLICK TARGET
+
+   Lower Telugu text:
+   Approximate image position: 25%–75% width,
+   72%–86% height.
 ========================================================= */
 
 .enter-button {
     position: absolute;
-    z-index: 1000;
+    z-index: 10;
 
     left: 50%;
-    top: 39%;
+    top: 79%;
 
     transform: translate(-50%, -50%);
 
-    width: 39%;
-    height: 8%;
+    width: 50%;
+    height: 14%;
 
     display: block;
+
     background: transparent;
     border: none;
     border-radius: 12px;
@@ -118,6 +160,7 @@ body {
     cursor: pointer;
     text-decoration: none;
     pointer-events: auto;
+
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -126,14 +169,18 @@ body {
     outline-offset: 4px;
 }
 
-/* DECORATIONS */
+/* =========================================================
+   DECORATIONS
+========================================================= */
 
 .welcome-decorations {
     position: absolute;
     inset: 0;
     z-index: 5;
+
     width: 100%;
     height: 100%;
+
     overflow: hidden;
     pointer-events: none;
 }
@@ -142,6 +189,7 @@ body {
 
 .welcome-flower {
     position: absolute;
+
     color: #ff5798;
     font-size: 29px;
 
@@ -205,8 +253,10 @@ body {
 
 .gold-particle {
     position: absolute;
+
     width: 7px;
     height: 7px;
+
     border-radius: 50%;
     background: #ffd45c;
 
@@ -295,74 +345,49 @@ body {
 
 /* =========================================================
    MOBILE — PORTRAIT IMAGE
+
+   Mobile image ratio: 1020 / 1820
+   Lower Telugu text: approximately 49% image height.
 ========================================================= */
 
 @media screen and (max-width: 600px) {
-
-    html,
-    body {
-        width: 100%;
-        min-height: 100%;
-    }
-
-    body {
-        overflow-x: hidden;
-    }
 
     .welcome-screen {
         width: 100%;
         height: 100vh;
         height: 100dvh;
-        min-height: 0;
-        overflow: hidden;
-        border-radius: 0;
     }
 
-    .welcome-visual {
-        width: 100%;
-        height: 100%;
-        min-height: 0;
-    }
+    .welcome-image-frame {
+        width: min(100vw, 56.044dvh);
+        height: min(100dvh, 178.431vw);
 
-    .welcome-picture {
-        width: 100%;
-        height: 100%;
+        aspect-ratio: 1020 / 1820;
     }
 
     .welcome-art {
         width: 100%;
         height: 100%;
-        object-fit: contain;
-        object-position: center center;
+        object-fit: fill;
     }
 
-    /* MOBILE TELUGU TEXT CLICK TARGET */
+    /* LOWER TELUGU TEXT ONLY */
 
     .enter-button {
         left: 50%;
-        top: 37%;
+        top: 49%;
 
         transform: translate(-50%, -50%);
 
-        width: 58%;
-        height: 7%;
+        width: 80%;
+        height: 8%;
 
-        min-height: 34px;
-        border-radius: 8px;
+        min-height: 0;
+        border-radius: 10px;
     }
 
     .welcome-flower {
         font-size: 20px;
-    }
-
-    .flower-three,
-    .flower-five {
-        font-size: 18px;
-    }
-
-    .gold-particle {
-        width: 4px;
-        height: 4px;
     }
 }
 
@@ -370,14 +395,15 @@ body {
 
 @media screen and (min-width: 601px) and (max-width: 1024px) {
 
-    .welcome-art {
-        object-fit: contain;
+    .welcome-image-frame {
+        width: min(100vw, 177.586dvh);
+        height: min(100dvh, 56.311vw);
     }
 
     .enter-button {
-        width: 43%;
-        height: 8%;
-        top: 39%;
+        top: 79%;
+        width: 50%;
+        height: 14%;
     }
 }
 
