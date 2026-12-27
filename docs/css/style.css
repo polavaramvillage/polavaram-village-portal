@@ -3,6 +3,7 @@
    POLAVARAM VILLAGE — RESPONSIVE WELCOME SCREEN
    Desktop: Landscape image
    Mobile: Portrait image
+   Click target: Telugu welcome text only
 ========================================================= */
 
 /* RESET */
@@ -25,37 +26,24 @@ body {
     font-family: Georgia, "Noto Sans Telugu", serif;
 }
 
-/* =========================================================
-   MAIN SCREEN
-========================================================= */
+/* MAIN SCREEN */
 
 .welcome-screen {
     position: relative;
     isolation: isolate;
-
     width: 100%;
-    min-height: 100vh;
-    min-height: 100dvh;
-
+    height: 100vh;
+    height: 100dvh;
     overflow: hidden;
 
     background:
-        radial-gradient(
-            ellipse at 50% 50%,
-            rgba(255, 145, 45, 0.18),
-            transparent 55%
-        ),
-        linear-gradient(
-            180deg,
-            #210806 0%,
-            #571707 50%,
-            #842b0b 100%
-        );
+        radial-gradient(ellipse at 50% 50%,
+            rgba(255, 145, 45, 0.18), transparent 55%),
+        linear-gradient(180deg,
+            #210806 0%, #571707 50%, #842b0b 100%);
 
     border-radius: 0 0 30px 30px;
 }
-
-/* BACKGROUND GLOW */
 
 .welcome-screen::before {
     content: "";
@@ -65,67 +53,49 @@ body {
     pointer-events: none;
 
     background:
-        radial-gradient(
-            circle at 50% 65%,
-            rgba(255, 190, 85, 0.10),
-            transparent 40%
-        ),
-        radial-gradient(
-            circle at 85% 90%,
-            rgba(255, 90, 25, 0.12),
-            transparent 30%
-        );
+        radial-gradient(circle at 50% 65%,
+            rgba(255, 190, 85, 0.10), transparent 40%),
+        radial-gradient(circle at 85% 90%,
+            rgba(255, 90, 25, 0.12), transparent 30%);
 
     animation: backgroundGlow 8s ease-in-out infinite alternate;
 }
 
-/* =========================================================
-   IMAGE CONTAINER
-========================================================= */
+/* IMAGE AREA */
 
 .welcome-visual {
     position: relative;
     z-index: 2;
-
     width: 100%;
-    height: 100vh;
-    height: 100dvh;
-
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-/* PICTURE */
-
 .welcome-picture {
     display: block;
     position: relative;
-
     width: 100%;
     height: 100%;
 }
-
-/* IMAGE */
 
 .welcome-art {
     display: block;
-
     width: 100%;
     height: 100%;
-
     max-width: 100%;
     max-height: 100%;
-
     object-fit: contain;
     object-position: center;
-
     user-select: none;
     -webkit-user-drag: none;
+    pointer-events: none;
 }
 
 /* =========================================================
-   CLICKABLE TELUGU TEXT
+   CLICKABLE TELUGU TEXT — DESKTOP
+   Initial target: centered over Telugu line on the board.
 ========================================================= */
 
 .enter-button {
@@ -133,57 +103,45 @@ body {
     z-index: 1000;
 
     left: 50%;
-    top: 79%;
+    top: 39%;
 
     transform: translate(-50%, -50%);
 
-    width: 48%;
-    height: 14%;
+    width: 39%;
+    height: 8%;
 
     display: block;
-
     background: transparent;
     border: none;
-    border-radius: 50px;
+    border-radius: 12px;
 
     cursor: pointer;
     text-decoration: none;
-
     pointer-events: auto;
     -webkit-tap-highlight-color: transparent;
 }
 
 .enter-button:focus-visible {
     outline: 3px solid #ffd76a;
-    outline-offset: 5px;
+    outline-offset: 4px;
 }
 
-/* =========================================================
-   FLOATING DECORATIONS
-========================================================= */
+/* DECORATIONS */
 
 .welcome-decorations {
     position: absolute;
     inset: 0;
-
     z-index: 5;
-
     width: 100%;
     height: 100%;
-
     overflow: hidden;
-
-    /* Decorations must never block the link */
     pointer-events: none;
 }
 
-/* =========================================================
-   FLOWERS
-========================================================= */
+/* FLOWERS */
 
 .welcome-flower {
     position: absolute;
-
     color: #ff5798;
     font-size: 29px;
 
@@ -197,7 +155,6 @@ body {
 .flower-one {
     top: 25%;
     left: 8%;
-    animation-delay: 0s;
 }
 
 .flower-two {
@@ -244,18 +201,13 @@ body {
     }
 }
 
-/* =========================================================
-   GOLDEN PARTICLES
-========================================================= */
+/* GOLD PARTICLES */
 
 .gold-particle {
     position: absolute;
-
     width: 7px;
     height: 7px;
-
     border-radius: 50%;
-
     background: #ffd45c;
 
     box-shadow:
@@ -268,7 +220,6 @@ body {
 .particle-one {
     top: 32%;
     left: 17%;
-    animation-delay: 0s;
 }
 
 .particle-two {
@@ -330,9 +281,7 @@ body {
     }
 }
 
-/* =========================================================
-   BACKGROUND ANIMATION
-========================================================= */
+/* BACKGROUND ANIMATION */
 
 @keyframes backgroundGlow {
     from {
@@ -362,30 +311,17 @@ body {
 
     .welcome-screen {
         width: 100%;
-
         height: 100vh;
         height: 100dvh;
-
         min-height: 0;
-
         overflow: hidden;
-
-        border-radius: 0 0 20px 20px;
+        border-radius: 0;
     }
 
     .welcome-visual {
-        position: relative;
-
         width: 100%;
-
-        height: 100vh;
-        height: 100dvh;
-
+        height: 100%;
         min-height: 0;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
     }
 
     .welcome-picture {
@@ -394,48 +330,25 @@ body {
     }
 
     .welcome-art {
-        display: block;
-
         width: 100%;
         height: 100%;
-
-        max-width: 100%;
-        max-height: 100%;
-
         object-fit: contain;
         object-position: center center;
     }
 
-    /* MOBILE CLICKABLE TELUGU TEXT */
+    /* MOBILE TELUGU TEXT CLICK TARGET */
 
     .enter-button {
-        position: absolute;
-
-        z-index: 1000;
-
         left: 50%;
-        top: 51%;
+        top: 37%;
 
         transform: translate(-50%, -50%);
 
-        width: 88%;
-        height: 12%;
+        width: 58%;
+        height: 7%;
 
-        min-height: 40px;
-
-        display: block;
-
-        background: transparent;
-        border: none;
-
-        cursor: pointer;
-        pointer-events: auto;
-    }
-
-    /* MOBILE DECORATIONS */
-
-    .welcome-decorations {
-        pointer-events: none;
+        min-height: 34px;
+        border-radius: 8px;
     }
 
     .welcome-flower {
@@ -453,30 +366,22 @@ body {
     }
 }
 
-/* =========================================================
-   TABLET
-========================================================= */
+/* TABLET */
 
 @media screen and (min-width: 601px) and (max-width: 1024px) {
-
-    .welcome-visual {
-        height: 100vh;
-        height: 100dvh;
-    }
 
     .welcome-art {
         object-fit: contain;
     }
 
     .enter-button {
-        width: 55%;
-        height: 14%;
+        width: 43%;
+        height: 8%;
+        top: 39%;
     }
 }
 
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
 
