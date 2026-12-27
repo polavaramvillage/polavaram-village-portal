@@ -1,37 +1,25 @@
 
 /* =========================================================
    POLAVARAM VILLAGE PORTAL
-   SIGN IN PAGE — RESPONSIVE PREMIUM DESIGN
+   SIGN IN PAGE — RESPONSIVE DESIGN
 
-   Desktop: Village banner on left, sign-in form on right
-   Mobile: Village banner on top, sign-in form below
-========================================================= */
-
-
-/* =========================================================
-   ROOT VARIABLES
+   Desktop: Village banner left, sign-in form right
+   Mobile: Village banner top, sign-in form below
 ========================================================= */
 
 :root {
     --green: #176b37;
     --green-dark: #104b29;
-    --green-light: #eaf4e9;
-
     --ink: #203328;
     --muted: #778078;
-
     --line: #e0e6dc;
     --cream: #f8f8f1;
     --white: #ffffff;
-
-    --shadow:
-        0 20px 55px rgba(29, 67, 38, 0.10);
+    --shadow: 0 20px 55px rgba(29, 67, 38, 0.10);
 }
 
 
-/* =========================================================
-   RESET
-========================================================= */
+/* RESET */
 
 * {
     margin: 0;
@@ -49,12 +37,9 @@ body {
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
-
     font-family: 'DM Sans', 'Noto Sans Telugu', Arial, sans-serif;
-
     color: var(--ink);
     background: var(--cream);
-
     overflow-x: hidden;
 }
 
@@ -72,36 +57,26 @@ input {
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
-
     display: grid;
     grid-template-columns: 1fr 1fr;
-
     overflow: hidden;
 }
 
 
 /* =========================================================
-   VILLAGE BANNER
+   VILLAGE BANNER — DESKTOP
 
-   IMPORTANT:
-   The existing banner image contains both village scenery
-   and a sign-in mockup.
-
-   We crop the left portion to avoid showing that mockup.
+   Reduced zoom to show more of the signboard.
 ========================================================= */
 
 .village-side {
     position: relative;
-
     min-width: 0;
     min-height: 100vh;
-
     overflow: hidden;
 
-    background-image:
-        url('../assets/polavaram-village-scene.png');
-
-    background-size: 300% 100%;
+    background-image: url('../assets/polavaram-village-scene.png');
+    background-size: 180% 100%;
     background-position: left center;
     background-repeat: no-repeat;
 }
@@ -113,7 +88,6 @@ input {
 
 .form-side {
     position: relative;
-
     min-width: 0;
     min-height: 100vh;
 
@@ -144,9 +118,7 @@ input {
 .form-side::before,
 .form-side::after {
     content: "";
-
     position: absolute;
-
     border-radius: 50%;
     pointer-events: none;
 }
@@ -154,20 +126,16 @@ input {
 .form-side::before {
     width: 280px;
     height: 280px;
-
     top: -150px;
     right: -120px;
-
     background: rgba(125, 170, 93, 0.09);
 }
 
 .form-side::after {
     width: 240px;
     height: 240px;
-
     bottom: -130px;
     left: -120px;
-
     background: rgba(210, 190, 125, 0.12);
 }
 
@@ -187,43 +155,31 @@ input {
     padding: 36px 36px 28px;
 
     background: var(--white);
-
     border: 1px solid rgba(255, 255, 255, 0.95);
     border-radius: 25px;
-
     box-shadow: var(--shadow);
 
     animation: fade-up 0.65s ease both;
 }
 
 
-/* =========================================================
-   BRAND ICON
-========================================================= */
+/* BRAND ICON */
 
 .leaf-mark {
     width: 58px;
     height: 58px;
-
     margin: 0 auto 15px;
 
     display: grid;
     place-items: center;
 
     border-radius: 18px;
-
     color: white;
     font-size: 31px;
 
-    background:
-        linear-gradient(
-            145deg,
-            #55a449,
-            #17602f
-        );
+    background: linear-gradient(145deg, #55a449, #17602f);
 
-    box-shadow:
-        0 9px 23px rgba(29, 100, 49, 0.20);
+    box-shadow: 0 9px 23px rgba(29, 100, 49, 0.20);
 }
 
 
@@ -231,12 +187,9 @@ input {
 
 .card-kicker {
     text-align: center;
-
     color: #527354;
-
     font-size: 10px;
     font-weight: 800;
-
     letter-spacing: 2.5px;
 }
 
@@ -245,11 +198,8 @@ input {
 
 .login-card h2 {
     margin-top: 8px;
-
     text-align: center;
-
     color: var(--green-dark);
-
     font-family: Georgia, serif;
     font-size: 43px;
     font-weight: 700;
@@ -257,9 +207,7 @@ input {
 
 .intro {
     margin: 8px 0 27px;
-
     color: var(--muted);
-
     font-size: 14px;
     text-align: center;
     line-height: 1.6;
@@ -267,7 +215,7 @@ input {
 
 
 /* =========================================================
-   FORM
+   FORM FIELDS
 ========================================================= */
 
 #signinForm {
@@ -280,22 +228,13 @@ input {
     margin-bottom: 19px;
 }
 
-
-/* LABEL */
-
 .field-label {
     display: block;
-
     margin-bottom: 8px;
-
     color: #304638;
-
     font-size: 13px;
     font-weight: 700;
 }
-
-
-/* INPUT CONTAINER */
 
 .input-wrap {
     width: 100%;
@@ -304,57 +243,41 @@ input {
 
     display: flex;
     align-items: center;
-
     gap: 12px;
+
     padding: 0 15px;
 
     border: 1.5px solid var(--line);
     border-radius: 12px;
-
     background: #fff;
 
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .input-wrap:focus-within {
     border-color: #6b9d69;
-
-    box-shadow:
-        0 0 0 4px rgba(83, 143, 78, 0.11);
+    box-shadow: 0 0 0 4px rgba(83, 143, 78, 0.11);
 }
-
-
-/* INPUT ICON */
 
 .field-icon {
     width: 23px;
     flex-shrink: 0;
-
     color: #6a9567;
-
     font-size: 19px;
     text-align: center;
 }
 
-
-/* INPUT */
-
 .input-wrap input {
     flex: 1;
-
     width: 100%;
     min-width: 0;
     height: 50px;
 
     border: none;
     outline: none;
-
     background: transparent;
 
     color: #27392c;
-
     font-size: 13px;
 }
 
@@ -368,17 +291,14 @@ input {
 
 .show-password {
     flex-shrink: 0;
-
     padding: 7px 0 7px 7px;
 
     border: none;
     background: transparent;
 
     color: var(--green);
-
     font-size: 12px;
     font-weight: 800;
-
     cursor: pointer;
 }
 
@@ -397,18 +317,15 @@ input {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     gap: 10px;
 
     margin: 3px 0 23px;
-
     font-size: 12px;
 }
 
 .remember {
     display: flex;
     align-items: center;
-
     gap: 8px;
 
     color: #637065;
@@ -418,9 +335,7 @@ input {
 .remember input {
     width: 16px;
     height: 16px;
-
     flex-shrink: 0;
-
     accent-color: var(--green);
     cursor: pointer;
 }
@@ -428,7 +343,6 @@ input {
 .form-options a,
 .signup-prompt a {
     color: var(--green);
-
     font-weight: 700;
     text-decoration: none;
 }
@@ -454,39 +368,26 @@ input {
     display: flex;
     justify-content: center;
     align-items: center;
-
     gap: 12px;
 
     border: none;
     border-radius: 12px;
 
-    background:
-        linear-gradient(
-            110deg,
-            #12652f,
-            #188441
-        );
-
+    background: linear-gradient(110deg, #12652f, #188441);
     color: white;
 
     font-size: 16px;
     font-weight: 800;
-
     cursor: pointer;
 
-    box-shadow:
-        0 9px 22px rgba(21, 91, 43, 0.19);
+    box-shadow: 0 9px 22px rgba(21, 91, 43, 0.19);
 
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .signin-button:hover {
     transform: translateY(-2px);
-
-    box-shadow:
-        0 13px 26px rgba(21, 91, 43, 0.25);
+    box-shadow: 0 13px 26px rgba(21, 91, 43, 0.25);
 }
 
 .signin-button:active {
@@ -508,7 +409,6 @@ input {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-
     gap: 7px;
 
     margin-top: 21px;
@@ -525,15 +425,11 @@ input {
 }
 
 
-/* =========================================================
-   FOOTER NOTE
-========================================================= */
+/* FOOTER NOTE */
 
 .secure-note {
     margin-top: 17px;
-
     color: #9aa397;
-
     font-size: 10px;
     text-align: center;
 }
@@ -592,57 +488,43 @@ input {
     body {
         width: 100%;
         min-height: 100%;
-
         height: auto;
-
         overflow-x: hidden;
         overflow-y: auto;
     }
 
     .signin-page {
         width: 100%;
-
         min-height: 100vh;
         min-height: 100dvh;
-
         height: auto;
 
         display: flex;
         flex-direction: column;
-
         overflow: visible;
     }
-
 
     /* MOBILE VILLAGE BANNER */
 
     .village-side {
         width: 100%;
-
         height: 165px;
         min-height: 165px;
-
         flex: 0 0 165px;
 
-        background-image:
-            url('../assets/polavaram-village-scene.png');
-
+        background-image: url('../assets/polavaram-village-scene.png');
         background-size: 300% 100%;
         background-position: left center;
         background-repeat: no-repeat;
     }
 
-
     /* MOBILE FORM PANEL */
 
     .form-side {
         width: 100%;
-
         min-width: 0;
         min-height: 0;
-
         height: auto;
-
         flex: 1 0 auto;
 
         display: flex;
@@ -650,10 +532,8 @@ input {
         justify-content: center;
 
         padding: 22px 15px 30px;
-
         overflow: visible;
     }
-
 
     /* MOBILE CARD */
 
@@ -663,22 +543,15 @@ input {
         min-width: 0;
 
         padding: 27px 23px 23px;
-
         border-radius: 23px;
 
-        box-shadow:
-            0 12px 35px rgba(29, 67, 38, 0.09);
+        box-shadow: 0 12px 35px rgba(29, 67, 38, 0.09);
     }
-
-
-    /* BRAND */
 
     .leaf-mark {
         width: 49px;
         height: 49px;
-
         margin-bottom: 11px;
-
         border-radius: 15px;
         font-size: 27px;
     }
@@ -698,9 +571,6 @@ input {
         font-size: 12px;
     }
 
-
-    /* INPUTS */
-
     .form-group {
         margin-bottom: 16px;
     }
@@ -712,10 +582,8 @@ input {
 
     .input-wrap {
         min-height: 49px;
-
         padding: 0 11px;
         gap: 9px;
-
         border-radius: 11px;
     }
 
@@ -733,14 +601,9 @@ input {
         font-size: 11px;
     }
 
-
-    /* OPTIONS */
-
     .form-options {
         margin: 2px 0 19px;
-
         gap: 7px;
-
         font-size: 10px;
     }
 
@@ -757,12 +620,8 @@ input {
         font-size: 10px;
     }
 
-
-    /* BUTTON */
-
     .signin-button {
         min-height: 50px;
-
         font-size: 15px;
         border-radius: 11px;
     }
@@ -771,13 +630,9 @@ input {
         font-size: 20px;
     }
 
-
-    /* SIGN UP */
-
     .signup-prompt {
         margin-top: 17px;
         padding-top: 14px;
-
         font-size: 11px;
         gap: 6px;
     }
@@ -790,9 +645,6 @@ input {
         margin-top: 13px;
         font-size: 10px;
     }
-
-
-    /* DECORATIONS */
 
     .form-side::before,
     .form-side::after {
