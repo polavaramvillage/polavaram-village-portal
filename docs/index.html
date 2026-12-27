@@ -18,34 +18,35 @@
 
         <div class="welcome-visual">
 
-            <picture class="welcome-picture">
+            <div class="welcome-image-frame">
 
-                <!-- MOBILE PORTRAIT IMAGE -->
-                <source
-                    media="(max-width: 600px)"
-                    srcset="assets/welcome-screen-mobile1.png"
-                >
+                <picture class="welcome-picture">
 
-                <!-- DESKTOP LANDSCAPE IMAGE -->
-                <img
-                    src="assets/welcome-screen3.png"
-                    class="welcome-art"
-                    alt="Welcome to Polavaram Village"
-                >
+                    <source
+                        media="(max-width: 600px)"
+                        srcset="assets/welcome-screen-mobile1.png"
+                    >
 
-            </picture>
+                    <img
+                        src="assets/welcome-screen3.png"
+                        class="welcome-art"
+                        alt="Welcome to Polavaram Village"
+                    >
 
-            <!-- ONLY THE TELUGU WELCOME TEXT IS CLICKABLE -->
-            <a
-                href="./signin.html"
-                class="enter-button"
-                aria-label="మన పోలవరం వైభవం - Sign In"
-                title="మన పోలవరం వైభవం"
-            ></a>
+                </picture>
+
+                <!-- Only the lower Telugu text is clickable -->
+                <a
+                    href="./signin.html"
+                    class="enter-button"
+                    aria-label="మన పోలవరం వైభవం"
+                    title="మన పోలవరం వైభవం"
+                ></a>
+
+            </div>
 
         </div>
 
-        <!-- FLOATING DECORATIONS -->
         <div class="welcome-decorations" aria-hidden="true">
 
             <span class="welcome-flower flower-one">✿</span>
