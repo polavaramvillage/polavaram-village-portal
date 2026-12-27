@@ -1,12 +1,7 @@
 
 /* =========================================================
    POLAVARAM VILLAGE — RESPONSIVE WELCOME SCREEN
-   Desktop: Landscape image
-   Mobile: Portrait image
-   Click target: Lower Telugu text only
 ========================================================= */
-
-/* RESET */
 
 * {
     margin: 0;
@@ -31,11 +26,9 @@ body {
 .welcome-screen {
     position: relative;
     isolation: isolate;
-
     width: 100%;
     height: 100vh;
     height: 100dvh;
-
     overflow: hidden;
 
     display: flex;
@@ -43,17 +36,10 @@ body {
     justify-content: center;
 
     background:
-        radial-gradient(
-            ellipse at 50% 50%,
-            rgba(255, 145, 45, 0.18),
-            transparent 55%
-        ),
-        linear-gradient(
-            180deg,
-            #210806 0%,
-            #571707 50%,
-            #842b0b 100%
-        );
+        radial-gradient(ellipse at 50% 50%,
+            rgba(255, 145, 45, 0.18), transparent 55%),
+        linear-gradient(180deg,
+            #210806 0%, #571707 50%, #842b0b 100%);
 }
 
 .welcome-screen::before {
@@ -64,16 +50,10 @@ body {
     pointer-events: none;
 
     background:
-        radial-gradient(
-            circle at 50% 65%,
-            rgba(255, 190, 85, 0.10),
-            transparent 40%
-        ),
-        radial-gradient(
-            circle at 85% 90%,
-            rgba(255, 90, 25, 0.12),
-            transparent 30%
-        );
+        radial-gradient(circle at 50% 65%,
+            rgba(255, 190, 85, 0.10), transparent 40%),
+        radial-gradient(circle at 85% 90%,
+            rgba(255, 90, 25, 0.12), transparent 30%);
 
     animation: backgroundGlow 8s ease-in-out infinite alternate;
 }
@@ -83,7 +63,6 @@ body {
 .welcome-visual {
     position: relative;
     z-index: 2;
-
     width: 100%;
     height: 100%;
 
@@ -106,17 +85,14 @@ body {
     display: block;
     position: absolute;
     inset: 0;
-
     width: 100%;
     height: 100%;
 }
 
 .welcome-art {
     display: block;
-
     width: 100%;
     height: 100%;
-
     object-fit: fill;
 
     user-select: none;
@@ -124,10 +100,7 @@ body {
     pointer-events: none;
 }
 
-/* =========================================================
-   DESKTOP CLICK TARGET
-   Positioned over the lower Telugu banner.
-========================================================= */
+/* DESKTOP CLICK TARGET */
 
 .enter-button {
     position: absolute;
@@ -142,7 +115,6 @@ body {
     height: 10%;
 
     display: block;
-
     background: transparent;
     border: none;
     border-radius: 10px;
@@ -150,7 +122,6 @@ body {
     cursor: pointer;
     text-decoration: none;
     pointer-events: auto;
-
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -165,10 +136,8 @@ body {
     position: absolute;
     inset: 0;
     z-index: 5;
-
     width: 100%;
     height: 100%;
-
     overflow: hidden;
     pointer-events: none;
 }
@@ -177,7 +146,6 @@ body {
 
 .welcome-flower {
     position: absolute;
-
     color: #ff5798;
     font-size: 29px;
 
@@ -241,10 +209,8 @@ body {
 
 .gold-particle {
     position: absolute;
-
     width: 7px;
     height: 7px;
-
     border-radius: 50%;
     background: #ffd45c;
 
@@ -331,10 +297,7 @@ body {
     }
 }
 
-/* =========================================================
-   MOBILE — PORTRAIT IMAGE
-   Click target centred on lower Telugu banner.
-========================================================= */
+/* MOBILE — PORTRAIT IMAGE */
 
 @media screen and (max-width: 600px) {
 
@@ -345,11 +308,13 @@ body {
         overflow: hidden;
     }
 
-    .welcome-image-frame {
-        width: min(100vw, 56.044dvh);
-        height: min(100dvh, 178.431vw);
+    /* Actual portrait image dimensions: 1033 × 1522 */
 
-        aspect-ratio: 1020 / 1820;
+    .welcome-image-frame {
+        width: min(100vw, 67.87dvh);
+        height: min(100dvh, 147.63vw);
+
+        aspect-ratio: 1033 / 1522;
     }
 
     .welcome-art {
@@ -358,19 +323,18 @@ body {
         object-fit: fill;
     }
 
-    /* ONLY LOWER TELUGU WORDS */
+    /* ONLY LOWER TELUGU BANNER */
 
     .enter-button {
         left: 50%;
-        top: 60%;
+        top: 59%;
 
         transform: translate(-50%, -50%);
 
-        width: 78%;
-        height: 6%;
+        width: 80%;
+        height: 7%;
 
         min-height: 0;
-
         background: transparent;
         border: none;
         border-radius: 8px;
