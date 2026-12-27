@@ -17,14 +17,9 @@
     <main class="signin-page">
 
         <!-- VILLAGE BANNER -->
-        <section class="village-side" aria-label="Polavaram Village scenery">
-            <div class="scene-overlay"></div>
-
-            <div class="village-caption">
-                <span class="caption-label">WELCOME TO</span>
-                <h1>Polavaram Village</h1>
-                <p>మన పోలవరం వైభవం</p>
-            </div>
+        <section
+            class="village-side"
+            aria-label="Polavaram Village scenery">
         </section>
 
         <!-- SIGN IN SECTION -->
@@ -32,7 +27,7 @@
 
             <div class="login-card">
 
-                <!-- BRAND MARK -->
+                <!-- BRAND ICON -->
                 <div class="leaf-mark" aria-hidden="true">
                     <span>❧</span>
                 </div>
@@ -50,6 +45,7 @@
                 <!-- SIGN IN FORM -->
                 <form id="signinForm">
 
+                    <!-- EMAIL -->
                     <div class="form-group">
 
                         <label class="field-label" for="email">
@@ -57,6 +53,7 @@
                         </label>
 
                         <div class="input-wrap">
+
                             <span class="field-icon" aria-hidden="true">✉</span>
 
                             <input
@@ -67,10 +64,12 @@
                                 autocomplete="email"
                                 required
                             >
+
                         </div>
 
                     </div>
 
+                    <!-- PASSWORD -->
                     <div class="form-group">
 
                         <label class="field-label" for="password">
@@ -78,6 +77,7 @@
                         </label>
 
                         <div class="input-wrap">
+
                             <span class="field-icon" aria-hidden="true">♙</span>
 
                             <input
@@ -98,20 +98,24 @@
                             >
                                 Show
                             </button>
+
                         </div>
 
                     </div>
 
-                    <!-- REMEMBER / FORGOT PASSWORD -->
+                    <!-- REMEMBER ME / FORGOT PASSWORD -->
                     <div class="form-options">
 
                         <label class="remember">
+
                             <input
                                 type="checkbox"
                                 id="remember"
                                 name="remember"
                             >
+
                             <span>Remember me</span>
+
                         </label>
 
                         <a href="forgot-password.html">
@@ -122,25 +126,35 @@
 
                     <!-- SIGN IN BUTTON -->
                     <button class="signin-button" type="submit">
+
                         <span>Sign In</span>
-                        <span class="button-arrow" aria-hidden="true">→</span>
+
+                        <span class="button-arrow" aria-hidden="true">
+                            →
+                        </span>
+
                     </button>
 
                 </form>
 
                 <!-- CREATE ACCOUNT -->
                 <div class="signup-prompt">
+
                     <span>New to Polavaram?</span>
 
                     <a href="signup.html">
                         Create an Account
                     </a>
+
                 </div>
 
-                <!-- FOOTER NOTE -->
+                <!-- FOOTER -->
                 <p class="secure-note">
+
                     <span aria-hidden="true">✦</span>
+
                     A community space for our village
+
                 </p>
 
             </div>
@@ -152,19 +166,28 @@
     <!-- PASSWORD VISIBILITY AND FORM HANDLING -->
     <script>
 
-        const passwordInput = document.getElementById("password");
-        const togglePassword = document.getElementById("togglePassword");
-        const signinForm = document.getElementById("signinForm");
+        const passwordInput =
+            document.getElementById("password");
+
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const signinForm =
+            document.getElementById("signinForm");
+
 
         // SHOW / HIDE PASSWORD
 
         togglePassword.addEventListener("click", function () {
 
-            const isPassword = passwordInput.type === "password";
+            const isPassword =
+                passwordInput.type === "password";
 
-            passwordInput.type = isPassword ? "text" : "password";
+            passwordInput.type =
+                isPassword ? "text" : "password";
 
-            togglePassword.textContent = isPassword ? "Hide" : "Show";
+            togglePassword.textContent =
+                isPassword ? "Hide" : "Show";
 
             togglePassword.setAttribute(
                 "aria-label",
@@ -178,16 +201,20 @@
 
         });
 
+
         // TEMPORARY SIGN IN NAVIGATION
-        // Replace this with actual authentication when backend login is connected.
+        // Actual authentication is not connected here yet.
 
         signinForm.addEventListener("submit", function (event) {
 
             event.preventDefault();
 
             if (!signinForm.checkValidity()) {
+
                 signinForm.reportValidity();
+
                 return;
+
             }
 
             window.location.assign("./sacred-tree.html");
