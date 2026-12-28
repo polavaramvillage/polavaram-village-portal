@@ -9,17 +9,32 @@
 
     <title>Sign In | Polavaram Village</title>
 
-    <link rel="stylesheet" href="css/signin.css">
+    <link rel="stylesheet" href="css/signin.css?v=20261228-1">
 </head>
 
 <body>
 
     <main class="signin-page">
 
-        <!-- VILLAGE BANNER -->
+        <!-- VILLAGE IMAGE BANNER -->
         <section
             class="village-side"
             aria-label="Polavaram Village scenery">
+
+            <div class="village-overlay">
+                <p class="village-caption">
+                    Welcome to
+                </p>
+
+                <h1>
+                    Polavaram Village
+                </h1>
+
+                <p class="village-subtitle">
+                    మన పోలవరం గ్రామం
+                </p>
+            </div>
+
         </section>
 
         <!-- SIGN IN SECTION -->
@@ -27,7 +42,6 @@
 
             <div class="login-card">
 
-                <!-- BRAND ICON -->
                 <div class="leaf-mark" aria-hidden="true">
                     <span>❧</span>
                 </div>
@@ -42,7 +56,6 @@
                     Welcome back. Please sign in to continue.
                 </p>
 
-                <!-- SIGN IN FORM -->
                 <form id="signinForm">
 
                     <!-- EMAIL -->
@@ -94,8 +107,7 @@
                                 type="button"
                                 id="togglePassword"
                                 aria-label="Show password"
-                                aria-pressed="false"
-                            >
+                                aria-pressed="false">
                                 Show
                             </button>
 
@@ -103,7 +115,7 @@
 
                     </div>
 
-                    <!-- REMEMBER ME / FORGOT PASSWORD -->
+                    <!-- REMEMBER / FORGOT -->
                     <div class="form-options">
 
                         <label class="remember">
@@ -124,7 +136,7 @@
 
                     </div>
 
-                    <!-- SIGN IN BUTTON -->
+                    <!-- SIGN IN -->
                     <button class="signin-button" type="submit">
 
                         <span>Sign In</span>
@@ -150,11 +162,8 @@
 
                 <!-- FOOTER -->
                 <p class="secure-note">
-
                     <span aria-hidden="true">✦</span>
-
                     A community space for our village
-
                 </p>
 
             </div>
@@ -203,18 +212,15 @@
 
 
         // TEMPORARY SIGN IN NAVIGATION
-        // Actual authentication is not connected here yet.
+        // Actual authentication is not connected yet.
 
         signinForm.addEventListener("submit", function (event) {
 
             event.preventDefault();
 
             if (!signinForm.checkValidity()) {
-
                 signinForm.reportValidity();
-
                 return;
-
             }
 
             window.location.assign("./sacred-tree.html");
