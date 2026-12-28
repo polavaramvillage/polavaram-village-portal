@@ -68,8 +68,8 @@
 
 .leadership-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
   margin: 0 20px 28px;
 }
 
@@ -111,14 +111,25 @@
   object-position: center;
 }
 
+/* Keep the Vice President photo fully inside the portrait frame.
+   The original image file is unchanged. */
+.leadership-card:nth-child(3) .leadership-portrait img {
+  object-fit: contain;
+  object-position: center;
+}
+
 .leadership-info {
   min-width: 0;
   text-align: center;
 }
 
 .leadership-info h2 {
-  display: inline-block;
-  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 230px);
+  min-height: 52px;
+  box-sizing: border-box;
   margin: 0 0 18px;
   padding: 10px 17px;
   border: 2px solid #a77a18;
@@ -275,20 +286,19 @@
   overflow-wrap: anywhere;
 }
 
-/* WARD 09 — VICE PRESIDENT */
-
-.ward-card-vice .ward-portrait {
-  flex-shrink: 0;
-}
-
-.ward-card-vice h3 {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
+/* Ward 09 uses the same standard card styling as every other ward. */
 
 /* LARGE LAPTOPS */
 
 @media (max-width: 1450px) {
+
+  .leadership-card {
+    grid-template-columns: minmax(105px, 34%) minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .leadership-portrait { height: 190px; }
 
   .ward-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
