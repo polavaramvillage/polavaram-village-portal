@@ -9,7 +9,7 @@
 
     <title>Sign In | Polavaram Village</title>
 
-    <link rel="stylesheet" href="css/signin.css?v=20261228-2">
+    <link rel="stylesheet" href="css/signin.css">
 </head>
 
 <body>
@@ -17,32 +17,18 @@
     <main class="signin-page">
 
         <!-- VILLAGE IMAGE -->
-        <section class="village-side" aria-label="Polavaram Village">
-
-            <picture class="village-picture">
-
-                <!-- MOBILE PORTRAIT IMAGE -->
-                <source
-                    media="(max-width: 600px)"
-                    srcset="assets/polavaram-village-scene-mobile.jpg">
-
-                <!-- DESKTOP IMAGE -->
-                <img
-                    src="assets/polavaram-village-scene-desktop.jpg"
-                    class="village-image"
-                    alt="Beautiful view of Polavaram Village">
-
-            </picture>
-
+        <section
+            class="village-side"
+            aria-label="Polavaram Village scenery">
         </section>
 
-        <!-- SIGN IN FORM -->
+        <!-- SIGN IN SECTION -->
         <section class="form-side">
 
             <div class="login-card">
 
                 <div class="leaf-mark" aria-hidden="true">
-                    ❧
+                    <span>❧</span>
                 </div>
 
                 <p class="card-kicker">
@@ -60,7 +46,7 @@
                     <!-- EMAIL -->
                     <div class="form-group">
 
-                        <label for="email" class="field-label">
+                        <label class="field-label" for="email">
                             Email address
                         </label>
 
@@ -74,7 +60,8 @@
                                 type="email"
                                 placeholder="Enter your email address"
                                 autocomplete="email"
-                                required>
+                                required
+                            >
 
                         </div>
 
@@ -83,7 +70,7 @@
                     <!-- PASSWORD -->
                     <div class="form-group">
 
-                        <label for="password" class="field-label">
+                        <label class="field-label" for="password">
                             Password
                         </label>
 
@@ -97,14 +84,16 @@
                                 type="password"
                                 placeholder="Enter your password"
                                 autocomplete="current-password"
-                                required>
+                                required
+                            >
 
                             <button
                                 class="show-password"
                                 type="button"
                                 id="togglePassword"
                                 aria-label="Show password"
-                                aria-pressed="false">
+                                aria-pressed="false"
+                            >
                                 Show
                             </button>
 
@@ -120,7 +109,8 @@
                             <input
                                 type="checkbox"
                                 id="remember"
-                                name="remember">
+                                name="remember"
+                            >
 
                             <span>Remember me</span>
 
@@ -132,17 +122,20 @@
 
                     </div>
 
-                    <!-- SUBMIT -->
+                    <!-- SIGN IN -->
                     <button class="signin-button" type="submit">
 
                         <span>Sign In</span>
-                        <span class="button-arrow" aria-hidden="true">→</span>
+
+                        <span class="button-arrow" aria-hidden="true">
+                            →
+                        </span>
 
                     </button>
 
                 </form>
 
-                <!-- SIGN UP -->
+                <!-- CREATE ACCOUNT -->
                 <div class="signup-prompt">
 
                     <span>New to Polavaram?</span>
@@ -155,8 +148,11 @@
 
                 <!-- FOOTER -->
                 <p class="secure-note">
+
                     <span aria-hidden="true">✦</span>
+
                     A community space for our village
+
                 </p>
 
             </div>
@@ -165,7 +161,7 @@
 
     </main>
 
-    <!-- EXISTING PASSWORD AND FORM BEHAVIOUR -->
+    <!-- PASSWORD VISIBILITY AND FORM HANDLING -->
     <script>
 
         const passwordInput =
@@ -212,8 +208,11 @@
             event.preventDefault();
 
             if (!signinForm.checkValidity()) {
+
                 signinForm.reportValidity();
+
                 return;
+
             }
 
             window.location.assign("./sacred-tree.html");
