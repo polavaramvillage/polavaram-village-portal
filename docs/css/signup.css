@@ -1,7 +1,6 @@
-
 /* =========================================
-   POLAVARAM VILLAGE - SIGNUP PAGE
-   COMPACT RESPONSIVE DESIGN
+   POLAVARAM VILLAGE — SIGN UP PAGE
+   Desktop styling retained; mobile spacing refined.
 ========================================= */
 
 :root {
@@ -12,663 +11,47 @@
     --ink: #302719;
 }
 
-/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html,
-body {
-    min-height: 100%;
-}
+html, body { min-height: 100%; }
 
 body {
     font-family: "DM Sans", sans-serif;
     color: var(--ink);
 }
 
-/* =========================================
-   PAGE BACKGROUND
-========================================= */
+/* PAGE BACKGROUND */
 
 .signup-page {
     min-height: 100vh;
     min-height: 100dvh;
     width: 100%;
-
     padding: 55px 15px 25px;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     position: relative;
     overflow-x: hidden;
-
     background:
-        radial-gradient(
-            ellipse at 10% 80%,
-            #c4d98a 0%,
-            transparent 32%
-        ),
-        radial-gradient(
-            ellipse at 90% 20%,
-            #a5ca83 0%,
-            transparent 30%
-        ),
-        linear-gradient(
-            135deg,
-            #477c43,
-            #9cbd72 50%,
-            #477c43
-        );
+        radial-gradient(ellipse at 10% 80%, #c4d98a 0%, transparent 32%),
+        radial-gradient(ellipse at 90% 20%, #a5ca83 0%, transparent 30%),
+        linear-gradient(135deg, #477c43, #9cbd72 50%, #477c43);
 }
 
-/* =========================================
-   DECORATIVE LEAVES
-========================================= */
+/* DECORATIVE LEAVES AND FLOWERS */
 
-.leaf {
+.leaf, .flower {
     position: absolute;
-    width: 150px;
-    height: 80px;
-
-    background: rgba(20, 79, 34, 0.22);
-
-    border-radius: 100% 0 100% 0;
-    transform: rotate(-25deg);
-
-    pointer-events: none;
-}
-
-.leaf-one {
-    top: 10px;
-    left: -40px;
-}
-
-.leaf-two {
-    right: -40px;
-    bottom: 15px;
-    transform: rotate(155deg);
-}
-
-/* DECORATIVE FLOWERS */
-
-.flower {
-    position: absolute;
-
-    color: #f5b1b2;
-    font-size: 48px;
-    opacity: 0.75;
-
-    pointer-events: none;
-}
-
-.flower-one {
-    left: 5%;
-    bottom: 12%;
-}
-
-.flower-two {
-    right: 5%;
-    top: 10%;
-}
-
-/* =========================================
-   MAIN SIGNUP CARD
-========================================= */
-
-.signup-card {
-    position: relative;
-    z-index: 2;
-
-    width: 100%;
-    max-width: 560px;
-
-    padding: 22px 30px 17px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #fffaf0,
-            #f9e8c4
-        );
-
-    border: 6px solid #80502a;
-    border-radius: 18px;
-
-    outline: 2px solid var(--gold);
-    outline-offset: -6px;
-
-    box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.30),
-        inset 0 0 22px rgba(185, 127, 48, 0.12);
-}
-
-/* =========================================
-   WOODEN ROOF
-========================================= */
-
-.roof {
-    position: absolute;
-    z-index: -1;
-
-    width: calc(100% + 36px);
-    height: 48px;
-
-    left: -18px;
-    top: -41px;
-
-    background:
-        repeating-linear-gradient(
-            170deg,
-            #a65d20 0px,
-            #d99a39 5px,
-            #754019 9px,
-            #b8752a 13px
-        );
-
-    clip-path: polygon(
-        0 100%,
-        8% 55%,
-        20% 27%,
-        50% 0,
-        80% 27%,
-        92% 55%,
-        100% 100%
-    );
-
-    filter:
-        drop-shadow(0 5px 4px rgba(0, 0, 0, 0.3));
-}
-
-/* =========================================
-   HEADER
-========================================= */
-
-.signup-header {
-    text-align: center;
-    margin-bottom: 14px;
-}
-
-.logo {
-    width: 44px;
-    height: 44px;
-
-    margin: 0 auto 5px;
-
-    display: grid;
-    place-items: center;
-
-    font-size: 24px;
-
-    border-radius: 50%;
-
-    background:
-        linear-gradient(
-            145deg,
-            #fff7cf,
-            #e7c568
-        );
-
-    border: 2px solid var(--gold);
-
-    box-shadow:
-        0 4px 12px rgba(125, 91, 27, 0.2);
-}
-
-.brand {
-    color: #687e4b;
-
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.signup-header h1 {
-    margin-top: 5px;
-
-    color: var(--dark-green);
-
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 30px;
-}
-
-.subtitle {
-    margin-top: 3px;
-
-    color: #776748;
-    font-size: 12px;
-}
-
-.ornament {
-    margin-top: 7px;
-
-    color: #c38a29;
-    letter-spacing: 3px;
-}
-
-/* =========================================
-   FORM GRID
-========================================= */
-
-.form-grid {
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 9px 14px;
-}
-
-.form-group {
-    min-width: 0;
-}
-
-.full-width {
-    grid-column: 1 / -1;
-}
-
-/* LABELS */
-
-.form-group label {
-    display: block;
-
-    margin-bottom: 4px;
-
-    font-size: 11px;
-    font-weight: 700;
-
-    color: #443c2b;
-}
-
-/* INPUTS AND DROPDOWN */
-
-.form-group input,
-.form-group select {
-    width: 100%;
-    height: 36px;
-
-    padding: 0 10px;
-
-    border: 1px solid #dfcda8;
-    border-radius: 8px;
-
-    background: #fffdf8;
-    color: var(--ink);
-
-    font-family: inherit;
-    font-size: 12px;
-
-    outline: none;
-
-    transition:
-        border-color 0.2s,
-        box-shadow 0.2s;
-}
-
-.form-group input::placeholder {
-    color: #a49c8d;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-    border-color: #6b9a4d;
-
-    box-shadow:
-        0 0 0 3px rgba(85, 147, 61, 0.14);
-}
-
-.form-group select {
-    cursor: pointer;
-}
-
-/* =========================================
-   PASSWORD FIELDS
-========================================= */
-
-.password-wrap {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-}
-
-.password-wrap input {
-    padding-right: 55px;
-}
-
-.toggle-password {
-    position: absolute;
-
-    right: 9px;
-
-    border: none;
-    background: transparent;
-
-    color: var(--green);
-
-    font-family: inherit;
-    font-size: 10px;
-    font-weight: 700;
-
-    cursor: pointer;
-}
-
-/* =========================================
-   TERMS AND CONDITIONS
-========================================= */
-
-.terms-row {
-    display: flex;
-    align-items: flex-start;
-
-    gap: 7px;
-
-    margin: 11px 0;
-
-    color: #514b3d;
-
-    font-size: 11px;
-    line-height: 1.5;
-
-    cursor: pointer;
-}
-
-.terms-row input {
-    width: 14px;
-    height: 14px;
-
-    margin-top: 1px;
-
-    flex-shrink: 0;
-
-    accent-color: var(--green);
-}
-
-.terms-row a {
-    color: var(--green);
-
-    font-weight: 700;
-    text-decoration: underline;
-}
-
-/* =========================================
-   SIGNUP BUTTON
-========================================= */
-
-.signup-button {
-    width: 100%;
-    min-height: 42px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    gap: 12px;
-
-    border: 2px solid #e5b943;
-    border-radius: 30px;
-
-    background:
-        linear-gradient(
-            110deg,
-            #104c22,
-            #21813b
-        );
-
-    color: white;
-
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-
-    cursor: pointer;
-
-    box-shadow:
-        0 5px 13px rgba(21, 83, 37, 0.25);
-
-    transition:
-        transform 0.2s,
-        box-shadow 0.2s;
-}
-
-.signup-button:hover {
-    transform: translateY(-2px);
-
-    box-shadow:
-        0 9px 18px rgba(21, 83, 37, 0.3);
-}
-
-/* =========================================
-   SIGN IN LINK
-========================================= */
-
-.signin-prompt {
-    margin-top: 11px;
-
-    text-align: center;
-
-    color: #716957;
-    font-size: 11px;
-}
-
-.signin-prompt a {
-    margin-left: 5px;
-
-    color: var(--green);
-
-    font-weight: 700;
-    text-decoration: underline;
-}
-
-/* FOOTER */
-
-.footer-note {
-    margin-top: 10px;
-
-    padding-top: 8px;
-
-    border-top: 1px solid #e7d8bb;
-
-    color: #98602b;
-
-    text-align: center;
-
-    font-size: 10px;
-    font-weight: 600;
-}
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
-button:focus-visible,
-a:focus-visible {
-    outline: 3px solid var(--gold);
-    outline-offset: 3px;
-}
-
-/* =========================================
-   TABLET
-========================================= */
-
-@media (max-width: 700px) {
-
-    .signup-page {
-        padding: 55px 14px 25px;
-        align-items: flex-start;
-    }
-
-    .signup-card {
-        max-width: 500px;
-        padding: 25px 22px 20px;
-    }
-
-}
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 520px) {
-
-    .signup-page {
-        padding: 48px 12px 22px;
-        align-items: flex-start;
-    }
-
-    .signup-card {
-        max-width: 420px;
-
-        padding: 23px 17px 18px;
-
-        border-width: 6px;
-        border-radius: 17px;
-    }
-
-    .roof {
-        height: 50px;
-        top: -42px;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-
-    .full-width {
-        grid-column: auto;
-    }
-
-    .signup-header {
-        margin-bottom: 18px;
-    }
-
-    .signup-header h1 {
-        font-size: 27px;
-    }
-
-    .form-group input,
-    .form-group select {
-        height: 42px;
-        font-size: 13px;
-    }
-
-    .terms-row {
-        font-size: 11px;
-        margin: 15px 0;
-    }
-
-    .signup-button {
-        min-height: 46px;
-        font-size: 14px;
-    }
-
-    .flower {
-        font-size: 35px;
-    }
-
-}
-
-/* =========================================
-   SMALL MOBILE
-========================================= */
-
-@media (max-width: 360px) {
-
-    .signup-page {
-        padding-left: 8px;
-        padding-right: 8px;
-    }
-
-    .signup-card {
-        padding: 20px 13px 16px;
-    }
-
-    .signup-header h1 {
-        font-size: 24px;
-    }
-
-}
-
-/* =========================================
-   REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        transition: none !important;
-        animation: none !important;
-    }
-
-}
-
-
-/* =========================================
-   FLOATING LEAVES AND FLOWERS
-========================================= */
-
-.leaf,
-.flower {
-    z-index: 0;
+    z-index: 1;
     pointer-events: none;
     will-change: transform;
 }
 
-.leaf-one {
-    animation: floatLeafOne 7s ease-in-out infinite;
-}
-
-.leaf-two {
-    animation: floatLeafTwo 9s ease-in-out infinite;
-}
-
-.flower-one {
-    animation: floatFlowerOne 6s ease-in-out infinite;
-}
-
-.flower-two {
-    animation: floatFlowerTwo 8s ease-in-out infinite;
-}
-
-/* Leaf movement */
-
-@keyframes floatLeafOne {
-    0%, 100% {
-        transform: rotate(-25deg) translate(0, 0);
-    }
-    50% {
-        transform: rotate(-12deg) translate(12px, -18px);
-    }
-}
-
-@keyframes floatLeafTwo {
-    0%, 100% {
-        transform: rotate(155deg) translate(0, 0);
-    }
-    50% {
-        transform: rotate(170deg) translate(-12px, 16px);
-    }
-}
-
-/* =========================================
-   FLOATING LEAVES AND FLOWERS
-========================================= */
-
 .leaf {
-    position: absolute;
-    z-index: 1;
     width: 190px;
     height: 100px;
     background: rgba(20, 79, 34, 0.30);
     border-radius: 100% 0 100% 0;
-    pointer-events: none;
 }
 
 .leaf-one {
@@ -683,59 +66,6 @@ a:focus-visible {
     transform: rotate(155deg);
     animation: floatLeafTwo 9s ease-in-out infinite;
 }
-
-.flower {
-    position: absolute;
-    z-index: 1;
-    color: #f5b1b2;
-    font-size: 65px;
-    opacity: 0.85;
-    pointer-events: none;
-}
-
-.flower-one {
-    left: 5%;
-    bottom: 12%;
-    animation: floatFlowerOne 6s ease-in-out infinite;
-}
-
-.flower-two {
-    right: 5%;
-    top: 10%;
-    animation: floatFlowerTwo 8s ease-in-out infinite;
-}
-
-/* Animations */
-
-@keyframes floatLeafOne {
-    0%, 100% { transform: rotate(-25deg) translateY(0); }
-    50% { transform: rotate(-12deg) translateY(-18px); }
-}
-
-@keyframes floatLeafTwo {
-    0%, 100% { transform: rotate(155deg) translateY(0); }
-    50% { transform: rotate(170deg) translateY(16px); }
-}
-
-@keyframes floatFlowerOne {
-    0%, 100% { transform: translateY(0) rotate(0); }
-    50% { transform: translateY(-16px) rotate(12deg); }
-}
-
-@keyframes floatFlowerTwo {
-    0%, 100% { transform: translateY(0) rotate(0); }
-    50% { transform: translateY(14px) rotate(-12deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .leaf, .flower {
-        animation: none !important;
-    }
-}
-
-/* =========================================
-   ADDITIONAL FLOATING LEAVES
-========================================= */
 
 .leaf-three {
     top: 28%;
@@ -765,7 +95,288 @@ a:focus-visible {
     animation: leafDriftSix 4.5s ease-in-out infinite;
 }
 
-/* Additional leaf movement */
+.flower {
+    color: #f5b1b2;
+    font-size: 65px;
+    opacity: 0.85;
+}
+
+.flower-one {
+    left: 5%;
+    bottom: 12%;
+    animation: floatFlowerOne 2.2s ease-in-out infinite;
+}
+
+.flower-two {
+    right: 5%;
+    top: 10%;
+    animation: floatFlowerTwo 2.8s ease-in-out infinite;
+}
+
+/* MAIN SIGN UP CARD */
+
+.signup-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 560px;
+    padding: 22px 30px 17px;
+    background: linear-gradient(145deg, #fffaf0, #f9e8c4);
+    border: 6px solid #80502a;
+    border-radius: 18px;
+    outline: 2px solid var(--gold);
+    outline-offset: -6px;
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.30),
+        inset 0 0 22px rgba(185, 127, 48, 0.12);
+}
+
+/* WOODEN ROOF */
+
+.roof {
+    position: absolute;
+    z-index: -1;
+    width: calc(100% + 36px);
+    height: 48px;
+    left: -18px;
+    top: -41px;
+    background: repeating-linear-gradient(
+        170deg,
+        #a65d20 0px,
+        #d99a39 5px,
+        #754019 9px,
+        #b8752a 13px
+    );
+    clip-path: polygon(
+        0 100%, 8% 55%, 20% 27%, 50% 0,
+        80% 27%, 92% 55%, 100% 100%
+    );
+    filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* HEADER */
+
+.signup-header {
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.logo {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 5px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fff7cf, #e7c568);
+    border: 2px solid var(--gold);
+    box-shadow: 0 4px 12px rgba(125, 91, 27, 0.2);
+}
+
+.brand {
+    color: #687e4b;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.signup-header h1 {
+    margin-top: 5px;
+    color: var(--dark-green);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 30px;
+}
+
+.subtitle {
+    margin-top: 3px;
+    color: #776748;
+    font-size: 12px;
+}
+
+.ornament {
+    margin-top: 7px;
+    color: #c38a29;
+    letter-spacing: 3px;
+}
+
+/* FORM GRID */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 14px;
+}
+
+.form-group { min-width: 0; }
+
+.full-width { grid-column: 1 / -1; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #443c2b;
+}
+
+/* INPUTS */
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #dfcda8;
+    border-radius: 8px;
+    background: #fffdf8;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder { color: #a49c8d; }
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #6b9a4d;
+    box-shadow: 0 0 0 3px rgba(85, 147, 61, 0.14);
+}
+
+.form-group select { cursor: pointer; }
+
+/* PASSWORD FIELDS */
+
+.password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrap input { padding-right: 55px; }
+
+.toggle-password {
+    position: absolute;
+    right: 9px;
+    border: none;
+    background: transparent;
+    color: var(--green);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* TERMS */
+
+.terms-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin: 11px 0;
+    color: #514b3d;
+    font-size: 11px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.terms-row input {
+    width: 14px;
+    height: 14px;
+    margin-top: 1px;
+    flex-shrink: 0;
+    accent-color: var(--green);
+}
+
+.terms-row a {
+    color: var(--green);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* SIGN UP BUTTON */
+
+.signup-button {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border: 2px solid #e5b943;
+    border-radius: 30px;
+    background: linear-gradient(110deg, #104c22, #21813b);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 13px rgba(21, 83, 37, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.signup-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 18px rgba(21, 83, 37, 0.3);
+}
+
+/* SIGN IN LINK AND FOOTER */
+
+.signin-prompt {
+    margin-top: 11px;
+    text-align: center;
+    color: #716957;
+    font-size: 11px;
+}
+
+.signin-prompt a {
+    margin-left: 5px;
+    color: var(--green);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.footer-note {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #e7d8bb;
+    color: #98602b;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* ANIMATIONS */
+
+@keyframes floatLeafOne {
+    0%, 100% { transform: rotate(-25deg) translateY(0); }
+    50% { transform: rotate(-12deg) translateY(-18px); }
+}
+
+@keyframes floatLeafTwo {
+    0%, 100% { transform: rotate(155deg) translateY(0); }
+    50% { transform: rotate(170deg) translateY(16px); }
+}
+
+@keyframes floatFlowerOne {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-16px) rotate(12deg); }
+}
+
+@keyframes floatFlowerTwo {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(14px) rotate(-12deg); }
+}
 
 @keyframes leafDriftThree {
     0%, 100% { translate: 0 0; rotate: 0deg; }
@@ -787,14 +398,179 @@ a:focus-visible {
     50% { translate: 20px -18px; rotate: -12deg; }
 }
 
-/* =========================================
-   INCREASE FLOWER ANIMATION SPEED
-========================================= */
+/* TABLET */
 
-.flower-one {
-    animation-duration: 2.2s !important;
+@media (max-width: 700px) {
+    .signup-page {
+        padding: 55px 14px 25px;
+        align-items: flex-start;
+    }
+
+    .signup-card {
+        max-width: 500px;
+        padding: 25px 22px 20px;
+    }
 }
 
-.flower-two {
-    animation-duration: 2.8s !important;
+/* MOBILE — only overrides the desktop design */
+
+@media (max-width: 520px) {
+    .signup-page {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 43px 12px 24px;
+        align-items: flex-start;
+    }
+
+    .signup-card {
+        max-width: 420px;
+        padding: 19px 15px 16px;
+        border-width: 5px;
+        border-radius: 16px;
+    }
+
+    .roof {
+        height: 45px;
+        top: -38px;
+    }
+
+    .signup-header { margin-bottom: 13px; }
+
+    .logo {
+        width: 42px;
+        height: 42px;
+        font-size: 22px;
+    }
+
+    .brand {
+        font-size: 8px;
+        letter-spacing: 1.7px;
+    }
+
+    .signup-header h1 {
+        margin-top: 5px;
+        font-size: clamp(23px, 6.2vw, 27px);
+        line-height: 1.2;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .ornament {
+        margin-top: 6px;
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .full-width { grid-column: auto; }
+
+    .form-group label {
+        margin-bottom: 4px;
+        font-size: 12px;
+    }
+
+    .form-group input,
+    .form-group select {
+        height: 44px;
+        padding: 0 11px;
+        font-size: 14px;
+        border-radius: 9px;
+    }
+
+    .password-wrap input { padding-right: 58px; }
+
+    .toggle-password {
+        right: 11px;
+        min-height: 36px;
+        font-size: 12px;
+    }
+
+    .terms-row {
+        gap: 8px;
+        margin: 11px 0;
+        font-size: 11px;
+    }
+
+    .terms-row input {
+        width: 16px;
+        height: 16px;
+    }
+
+    .signup-button {
+        min-height: 45px;
+        font-size: 14px;
+    }
+
+    .signin-prompt {
+        margin-top: 10px;
+        font-size: 11px;
+    }
+
+    .footer-note {
+        margin-top: 9px;
+        padding-top: 7px;
+    }
+
+    .leaf {
+        width: 125px;
+        height: 66px;
+        opacity: 0.75;
+    }
+
+    .leaf-three,
+    .leaf-four,
+    .leaf-five,
+    .leaf-six { opacity: 0.45; }
+
+    .flower {
+        font-size: 34px;
+        opacity: 0.65;
+    }
+
+    .flower-one {
+        left: 2%;
+        bottom: 8%;
+    }
+
+    .flower-two {
+        right: 2%;
+        top: 7%;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+    .signup-page { padding: 40px 9px 20px; }
+
+    .signup-card { padding: 17px 12px 14px; }
+
+    .signup-header h1 { font-size: 23px; }
+
+    .brand {
+        font-size: 7px;
+        letter-spacing: 1.4px;
+    }
+
+    .ornament { letter-spacing: 1px; }
+
+    .form-grid { gap: 8px; }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
 }
