@@ -1,32 +1,11 @@
 
 /* =========================================================
-   POLAVARAM VILLAGE PORTAL — SIGN IN PAGE
-
-   DESKTOP:
-   Left  : Full-height village image
-   Right : Sign-in card with balanced outer spacing
-
-   MOBILE:
-   Top   : Portrait village image
-   Below : Sign-in form
-
-   Existing HTML classes and JavaScript functionality preserved.
+   POLAVARAM VILLAGE — SIGN IN PAGE
+   Desktop: Village image + form side by side
+   Mobile: Compact image banner + form below
 ========================================================= */
 
-:root {
-    --green: #176b37;
-    --green-dark: #104b29;
-    --ink: #203328;
-    --muted: #778078;
-    --line: #e0e6dc;
-    --cream: #f8f8f1;
-    --white: #ffffff;
-    --shadow: 0 20px 55px rgba(29, 67, 38, 0.10);
-}
-
-/* =========================================================
-   RESET
-========================================================= */
+/* RESET */
 
 * {
     margin: 0;
@@ -35,261 +14,217 @@
 }
 
 html {
-    width: 100%;
     min-height: 100%;
     scroll-behavior: smooth;
 }
 
 body {
-    width: 100%;
     min-height: 100vh;
-    min-height: 100dvh;
-
-    font-family: 'DM Sans', 'Noto Sans Telugu', Arial, sans-serif;
-    color: var(--ink);
-    background: var(--cream);
-
+    background: #f8f8f1;
+    color: #263b29;
+    font-family: Georgia, "Times New Roman", serif;
     overflow-x: hidden;
 }
 
-button,
-input {
-    font: inherit;
-}
-
-/* =========================================================
-   MAIN DESKTOP LAYOUT
-========================================================= */
+/* MAIN LAYOUT */
 
 .signin-page {
     width: 100%;
     min-height: 100vh;
-    min-height: 100dvh;
 
     display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
 
-    /* More space for the village image */
-    grid-template-columns: 54% 46%;
-
-    overflow: hidden;
+    background: #f8f8f1;
 }
 
 /* =========================================================
-   LEFT SIDE — DESKTOP VILLAGE IMAGE
+   VILLAGE IMAGE — DESKTOP
 ========================================================= */
 
 .village-side {
     position: relative;
+    min-height: 100vh;
 
-    width: 100%;
-    min-width: 0;
-    height: 100vh;
-    height: 100dvh;
-    min-height: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    padding: 55px 30px;
+
+    background-color: #dcebd4;
+
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.02) 35%,
+            rgba(0, 0, 0, 0.48) 100%
+        ),
+        url("../assets/polavaram-village-scene-desktop.jpg");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
 
     overflow: hidden;
+}
 
-    background-image: url('../assets/polavaram-village-scene-desktop.jpg');
+.village-overlay {
+    position: relative;
+    z-index: 1;
 
-    /*
-       Fill the complete panel height.
-       Keep the image proportional.
-       The centered crop preserves the central signboard.
-    */
+    width: min(100%, 560px);
+    padding: 25px 20px;
 
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
+    text-align: center;
+    color: #ffffff;
 
-    background-color: #f8f5e9;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.village-caption {
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.village-overlay h1 {
+    font-size: clamp(30px, 3.5vw, 48px);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.village-subtitle {
+    margin-top: 12px;
+    font-size: 23px;
+    color: #fff2b6;
 }
 
 /* =========================================================
-   RIGHT SIDE — FORM PANEL
+   FORM SIDE
 ========================================================= */
 
 .form-side {
     position: relative;
 
-    width: 100%;
-    min-width: 0;
     min-height: 100vh;
-    min-height: 100dvh;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    /*
-       Balanced spacing around the sign-in card
-    */
-
-    padding: 28px 32px;
+    padding: 45px 35px;
 
     background:
         radial-gradient(
-            circle at 90% 10%,
-            rgba(128, 174, 102, 0.12),
-            transparent 35%
+            circle at 85% 10%,
+            rgba(224, 237, 203, 0.65),
+            transparent 32%
         ),
-        linear-gradient(145deg, #fffef9, #f4f3e9);
-
-    overflow: hidden;
+        #f8f8f1;
 }
 
-/* DECORATIVE BACKGROUND */
-
-.form-side::before,
-.form-side::after {
-    content: "";
-
-    position: absolute;
-
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.form-side::before {
-    width: 280px;
-    height: 280px;
-
-    top: -150px;
-    right: -120px;
-
-    background: rgba(125, 170, 93, 0.09);
-}
-
-.form-side::after {
-    width: 240px;
-    height: 240px;
-
-    bottom: -130px;
-    left: -120px;
-
-    background: rgba(210, 190, 125, 0.12);
-}
-
-/* =========================================================
-   LOGIN CARD
-========================================================= */
+/* LOGIN CARD */
 
 .login-card {
     position: relative;
-    z-index: 2;
 
     width: 100%;
-    max-width: 440px;
-    min-width: 0;
+    max-width: 430px;
 
-    padding: 36px 36px 28px;
+    padding: 36px 34px;
 
-    background: var(--white);
+    background: rgba(255, 255, 255, 0.94);
 
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    border-radius: 25px;
+    border: 1px solid rgba(99, 133, 84, 0.16);
+    border-radius: 24px;
 
-    box-shadow: var(--shadow);
-
-    animation: fade-up 0.65s ease both;
+    box-shadow:
+        0 18px 55px rgba(49, 76, 43, 0.10),
+        0 3px 12px rgba(49, 76, 43, 0.04);
 }
 
-/* =========================================================
-   BRAND ICON
-========================================================= */
+/* BRAND */
 
 .leaf-mark {
-    width: 58px;
-    height: 58px;
+    width: 54px;
+    height: 54px;
 
-    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    display: grid;
-    place-items: center;
+    margin: 0 auto 16px;
 
-    border-radius: 18px;
+    border-radius: 50%;
 
-    color: white;
-    font-size: 31px;
+    background: #e9f1df;
+    color: #557b3e;
 
-    background: linear-gradient(145deg, #55a449, #17602f);
-
-    box-shadow: 0 9px 23px rgba(29, 100, 49, 0.20);
+    font-size: 35px;
 }
-
-/* BRAND LABEL */
 
 .card-kicker {
+    color: #71865c;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
     text-align: center;
-
-    color: #527354;
-
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2.5px;
 }
 
-/* HEADING */
-
 .login-card h2 {
-    margin-top: 8px;
+    margin-top: 12px;
 
+    color: #25452c;
+
+    font-size: 34px;
     text-align: center;
-
-    color: var(--green-dark);
-
-    font-family: Georgia, serif;
-    font-size: 43px;
-    font-weight: 700;
 }
 
 .intro {
-    margin: 8px 0 27px;
+    margin-top: 9px;
+    margin-bottom: 28px;
 
-    color: var(--muted);
+    color: #7a8275;
 
     font-size: 14px;
-    text-align: center;
     line-height: 1.6;
+    text-align: center;
 }
 
-/* =========================================================
-   SIGN IN FORM
-========================================================= */
+/* FORM */
 
-#signinForm {
-    width: 100%;
-    min-width: 0;
+.form-group {
+    margin-bottom: 20px;
 }
 
 .field-label {
     display: block;
 
-    margin: 0 0 8px;
+    margin-bottom: 9px;
 
-    color: #304638;
+    color: #344b35;
 
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
 }
 
-/* INPUT CONTAINER */
-
 .input-wrap {
+    position: relative;
+
     width: 100%;
-    min-width: 0;
-    min-height: 54px;
+    height: 54px;
 
     display: flex;
     align-items: center;
-    gap: 12px;
 
-    margin-bottom: 19px;
-    padding: 0 15px;
-
-    border: 1.5px solid var(--line);
+    border: 1px solid #dce4d5;
     border-radius: 12px;
 
-    background: #fff;
+    background: #ffffff;
 
     transition:
         border-color 0.2s ease,
@@ -297,118 +232,99 @@ input {
 }
 
 .input-wrap:focus-within {
-    border-color: #6b9d69;
+    border-color: #71965d;
 
-    box-shadow: 0 0 0 4px rgba(83, 143, 78, 0.11);
+    box-shadow:
+        0 0 0 3px rgba(113, 150, 93, 0.13);
 }
 
-/* FIELD ICON */
-
 .field-icon {
-    width: 23px;
+    width: 46px;
     flex-shrink: 0;
 
-    color: #6a9567;
+    color: #829477;
 
-    font-size: 19px;
+    font-size: 18px;
     text-align: center;
 }
 
-/* INPUT */
-
 .input-wrap input {
-    flex: 1;
-
     width: 100%;
     min-width: 0;
-    height: 50px;
+    height: 100%;
+
+    padding: 0 12px 0 0;
 
     border: none;
     outline: none;
 
     background: transparent;
 
-    color: #27392c;
-    font-size: 13px;
+    color: #2c3e2e;
+
+    font-family: inherit;
+    font-size: 14px;
 }
 
 .input-wrap input::placeholder {
-    color: #9aa29a;
-    opacity: 1;
+    color: #a6aea0;
 }
-
-/* =========================================================
-   SHOW PASSWORD
-========================================================= */
 
 .show-password {
     flex-shrink: 0;
 
-    padding: 7px 0 7px 7px;
+    margin-right: 12px;
+    padding: 7px 5px;
 
     border: none;
     background: transparent;
 
-    color: var(--green);
+    color: #63824e;
 
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
 
     cursor: pointer;
 }
 
-.show-password:hover {
-    color: var(--green-dark);
-}
-
-/* =========================================================
-   REMEMBER ME / FORGOT PASSWORD
-========================================================= */
+/* FORM OPTIONS */
 
 .form-options {
-    width: 100%;
-
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
 
+    flex-wrap: wrap;
     gap: 10px;
 
-    margin: 3px 0 23px;
+    margin: 4px 0 24px;
 
     font-size: 12px;
 }
 
 .remember {
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    gap: 7px;
 
-    gap: 8px;
+    color: #6d7768;
 
-    color: #637065;
     cursor: pointer;
 }
 
 .remember input {
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
 
-    flex-shrink: 0;
-
-    accent-color: var(--green);
-    cursor: pointer;
+    accent-color: #62864c;
 }
 
 .form-options a,
 .signup-prompt a {
-    color: var(--green);
+    color: #64854d;
 
     font-weight: 700;
     text-decoration: none;
-}
-
-.form-options a {
-    white-space: nowrap;
 }
 
 .form-options a:hover,
@@ -416,33 +332,36 @@ input {
     text-decoration: underline;
 }
 
-/* =========================================================
-   SIGN IN BUTTON
-========================================================= */
+/* SIGN IN BUTTON */
 
 .signin-button {
     width: 100%;
     min-height: 54px;
 
     display: flex;
-    justify-content: center;
     align-items: center;
-
+    justify-content: center;
     gap: 12px;
 
     border: none;
     border-radius: 12px;
 
-    background: linear-gradient(110deg, #12652f, #188441);
+    background: linear-gradient(
+        135deg,
+        #416b3e,
+        #719451
+    );
 
-    color: white;
+    color: #ffffff;
 
+    font-family: inherit;
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 700;
 
     cursor: pointer;
 
-    box-shadow: 0 9px 22px rgba(21, 91, 43, 0.19);
+    box-shadow:
+        0 8px 18px rgba(65, 107, 62, 0.20);
 
     transition:
         transform 0.2s ease,
@@ -452,177 +371,148 @@ input {
 .signin-button:hover {
     transform: translateY(-2px);
 
-    box-shadow: 0 13px 26px rgba(21, 91, 43, 0.25);
+    box-shadow:
+        0 11px 22px rgba(65, 107, 62, 0.25);
 }
 
-.signin-button:active {
-    transform: translateY(0);
+.button-arrow {
+    font-size: 21px;
 }
 
-/* =========================================================
-   CREATE ACCOUNT
-========================================================= */
+/* SIGN UP */
 
 .signup-prompt {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
     flex-wrap: wrap;
-    gap: 7px;
+    gap: 5px;
 
-    margin-top: 21px;
-    padding-top: 17px;
+    margin-top: 25px;
 
-    border-top: 1px solid #e9ede5;
-
-    color: #758076;
-    font-size: 12px;
+    color: #828a7c;
+    font-size: 13px;
 }
 
-.signup-prompt a {
-    font-size: 12px;
-}
-
-/* FOOTER NOTE */
+/* FOOTER */
 
 .secure-note {
-    margin-top: 17px;
+    margin-top: 28px;
 
-    color: #9aa397;
+    color: #9aa391;
 
-    font-size: 10px;
+    font-size: 12px;
     text-align: center;
 }
 
 .secure-note span {
+    color: #c49b42;
     margin-right: 5px;
-    color: #83a76b;
 }
 
 /* =========================================================
-   ANIMATION
+   TABLET
 ========================================================= */
 
-@keyframes fade-up {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* =========================================================
-   LARGE DESKTOP
-========================================================= */
-
-@media (min-width: 1500px) {
+@media screen and (min-width: 601px) and (max-width: 900px) {
 
     .signin-page {
-        grid-template-columns: 55% 45%;
+        grid-template-columns: 1fr 1fr;
     }
 
     .form-side {
-        padding: 35px 45px;
+        padding: 25px 20px;
     }
 
     .login-card {
-        max-width: 470px;
+        padding: 30px 23px;
+    }
+
+    .village-overlay h1 {
+        font-size: 32px;
     }
 }
 
 /* =========================================================
-   TABLET / SMALL LAPTOP
+   MOBILE
+   Compact banner keeps the form close to the top.
 ========================================================= */
 
-@media (max-width: 1050px) and (min-width: 761px) {
-
-    .signin-page {
-        grid-template-columns: 52% 48%;
-    }
-
-    .form-side {
-        padding: 24px 18px;
-    }
-
-    .login-card {
-        padding: 30px 25px 25px;
-    }
-
-    .login-card h2 {
-        font-size: 38px;
-    }
-}
-
-/* =========================================================
-   MOBILE — PORTRAIT IMAGE ABOVE FORM
-========================================================= */
-
-@media (max-width: 760px) {
+@media screen and (max-width: 600px) {
 
     html,
     body {
         width: 100%;
         min-height: 100%;
+    }
 
-        height: auto;
-
+    body {
         overflow-x: hidden;
         overflow-y: auto;
     }
 
     .signin-page {
-        width: 100%;
-
-        min-height: 100vh;
-        min-height: 100dvh;
-
-        height: auto;
-
         display: flex;
         flex-direction: column;
 
-        overflow: visible;
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
     }
 
-    /*
-       MOBILE PORTRAIT IMAGE
-
-       The aspect ratio follows the portrait artwork.
-       No stretching and no horizontal cropping.
-    */
+    /* COMPACT VILLAGE BANNER */
 
     .village-side {
         width: 100%;
 
-        height: auto;
         min-height: 0;
-
-        aspect-ratio: 489 / 840;
+        height: clamp(190px, 29vh, 250px);
 
         flex: 0 0 auto;
 
-        background-image: url('../assets/polavaram-village-scene-mobile.jpg');
+        padding: 15px;
 
-        background-size: 100% 100%;
-        background-position: center top;
-        background-repeat: no-repeat;
+        align-items: flex-end;
 
-        background-color: #f8f5e9;
+        background-image:
+            linear-gradient(
+                180deg,
+                rgba(0, 0, 0, 0.02) 30%,
+                rgba(0, 0, 0, 0.50) 100%
+            ),
+            url("../assets/polavaram-village-scene-mobile.jpg");
+
+        background-position: center 45%;
+        background-size: cover;
+    }
+
+    .village-overlay {
+        width: 100%;
+        padding: 10px 8px;
+    }
+
+    .village-caption {
+        font-size: 11px;
+        letter-spacing: 2px;
+        margin-bottom: 4px;
+    }
+
+    .village-overlay h1 {
+        font-size: 27px;
+        line-height: 1.15;
+    }
+
+    .village-subtitle {
+        margin-top: 5px;
+        font-size: 17px;
     }
 
     /* FORM BELOW IMAGE */
 
     .form-side {
         width: 100%;
-        min-width: 0;
-
         min-height: 0;
-        height: auto;
 
         flex: 1 0 auto;
 
@@ -630,224 +520,127 @@ input {
         align-items: flex-start;
         justify-content: center;
 
-        padding: 22px 15px 35px;
+        padding: 18px 16px 28px;
 
-        overflow: visible;
+        background: #f8f8f1;
     }
-
-    /* LOGIN CARD */
 
     .login-card {
         width: 100%;
         max-width: 430px;
-        min-width: 0;
 
-        padding: 27px 23px 23px;
+        padding: 23px 21px;
 
-        border-radius: 23px;
+        border-radius: 20px;
 
-        box-shadow: 0 12px 35px rgba(29, 67, 38, 0.09);
+        box-shadow:
+            0 8px 28px rgba(49, 76, 43, 0.09);
     }
 
-    /* BRAND ICON */
-
     .leaf-mark {
-        width: 49px;
-        height: 49px;
+        width: 42px;
+        height: 42px;
 
-        margin-bottom: 11px;
+        margin-bottom: 10px;
 
-        border-radius: 15px;
-        font-size: 27px;
+        font-size: 29px;
     }
 
     .card-kicker {
-        font-size: 9px;
-        letter-spacing: 2px;
+        font-size: 10px;
+        letter-spacing: 1.5px;
     }
 
-    /* HEADING */
-
     .login-card h2 {
-        margin-top: 5px;
-        font-size: 37px;
+        margin-top: 7px;
+        font-size: 28px;
     }
 
     .intro {
-        margin: 7px 0 21px;
-        font-size: 12px;
+        margin-top: 6px;
+        margin-bottom: 20px;
+        font-size: 13px;
     }
 
-    /* INPUTS */
+    .form-group {
+        margin-bottom: 15px;
+    }
 
     .field-label {
         margin-bottom: 7px;
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .input-wrap {
-        min-height: 49px;
-
-        padding: 0 11px;
-        gap: 9px;
-
-        border-radius: 11px;
-
-        margin-bottom: 16px;
-    }
-
-    .field-icon {
-        width: 21px;
-        font-size: 17px;
+        height: 49px;
+        border-radius: 10px;
     }
 
     .input-wrap input {
-        height: 46px;
-        font-size: 12px;
+        font-size: 14px;
     }
-
-    .show-password {
-        font-size: 11px;
-    }
-
-    /* FORM OPTIONS */
 
     .form-options {
-        margin: 2px 0 19px;
-
-        gap: 7px;
-
-        font-size: 10px;
+        margin: 2px 0 18px;
+        font-size: 11px;
     }
-
-    .remember {
-        gap: 6px;
-    }
-
-    .remember input {
-        width: 15px;
-        height: 15px;
-    }
-
-    .form-options a {
-        font-size: 10px;
-    }
-
-    /* SIGN IN BUTTON */
 
     .signin-button {
         min-height: 50px;
-
         font-size: 15px;
-
-        border-radius: 11px;
     }
-
-    /* CREATE ACCOUNT */
 
     .signup-prompt {
-        margin-top: 17px;
-        padding-top: 14px;
-
-        font-size: 11px;
-        gap: 6px;
+        margin-top: 19px;
+        font-size: 12px;
     }
-
-    .signup-prompt a {
-        font-size: 11px;
-    }
-
-    /* FOOTER */
 
     .secure-note {
-        margin-top: 13px;
-        font-size: 10px;
-    }
-
-    /* REMOVE DECORATIVE CIRCLES */
-
-    .form-side::before,
-    .form-side::after {
-        display: none;
-    }
-}
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
-@media (max-width: 380px) {
-
-    .login-card {
-        padding: 23px 17px 20px;
-    }
-
-    .login-card h2 {
-        font-size: 34px;
-    }
-
-    .intro {
+        margin-top: 19px;
         font-size: 11px;
     }
-
-    .form-options,
-    .form-options a {
-        font-size: 9px;
-    }
 }
 
-/* =========================================================
-   SHORT MOBILE SCREENS
-========================================================= */
+/* SHORT MOBILE SCREENS */
 
-@media (max-width: 760px) and (max-height: 650px) {
+@media screen and (max-width: 600px) and (max-height: 700px) {
 
-    .form-side {
-        padding-top: 14px;
-        padding-bottom: 20px;
+    .village-side {
+        height: 175px;
     }
 
     .login-card {
-        padding-top: 20px;
+        padding-top: 17px;
         padding-bottom: 18px;
     }
 
     .leaf-mark {
-        width: 43px;
-        height: 43px;
-        margin-bottom: 8px;
+        display: none;
     }
 
     .intro {
         margin-bottom: 15px;
     }
+
+    .form-group {
+        margin-bottom: 12px;
+    }
+
+    .secure-note {
+        margin-top: 14px;
+    }
 }
 
-/* =========================================================
-   ACCESSIBILITY
-========================================================= */
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-    outline: 3px solid rgba(42, 125, 62, 0.45);
-    outline-offset: 3px;
-}
-
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
 
     *,
     *::before,
     *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
-
-        transition-duration: 0.01ms !important;
-
-        scroll-behavior: auto !important;
     }
 }
