@@ -9,48 +9,47 @@
 
     <title>Sign In | Polavaram Village</title>
 
-    <link rel="stylesheet" href="css/signin.css?v=20261228-1">
+    <link rel="stylesheet" href="css/signin.css?v=20261228-2">
 </head>
 
 <body>
 
     <main class="signin-page">
 
-        <!-- VILLAGE IMAGE BANNER -->
-        <section
-            class="village-side"
-            aria-label="Polavaram Village scenery">
+        <!-- VILLAGE IMAGE -->
+        <section class="village-side" aria-label="Polavaram Village">
 
-            <div class="village-overlay">
-                <p class="village-caption">
-                    Welcome to
-                </p>
+            <picture class="village-picture">
 
-                <h1>
-                    Polavaram Village
-                </h1>
+                <!-- MOBILE PORTRAIT IMAGE -->
+                <source
+                    media="(max-width: 600px)"
+                    srcset="assets/polavaram-village-scene-mobile.jpg">
 
-                <p class="village-subtitle">
-                    మన పోలవరం గ్రామం
-                </p>
-            </div>
+                <!-- DESKTOP IMAGE -->
+                <img
+                    src="assets/polavaram-village-scene-desktop.jpg"
+                    class="village-image"
+                    alt="Beautiful view of Polavaram Village">
+
+            </picture>
 
         </section>
 
-        <!-- SIGN IN SECTION -->
+        <!-- SIGN IN FORM -->
         <section class="form-side">
 
             <div class="login-card">
 
                 <div class="leaf-mark" aria-hidden="true">
-                    <span>❧</span>
+                    ❧
                 </div>
 
                 <p class="card-kicker">
                     POLAVARAM VILLAGE PORTAL
                 </p>
 
-                <h2>Sign In</h2>
+                <h1>Sign In</h1>
 
                 <p class="intro">
                     Welcome back. Please sign in to continue.
@@ -61,7 +60,7 @@
                     <!-- EMAIL -->
                     <div class="form-group">
 
-                        <label class="field-label" for="email">
+                        <label for="email" class="field-label">
                             Email address
                         </label>
 
@@ -75,8 +74,7 @@
                                 type="email"
                                 placeholder="Enter your email address"
                                 autocomplete="email"
-                                required
-                            >
+                                required>
 
                         </div>
 
@@ -85,7 +83,7 @@
                     <!-- PASSWORD -->
                     <div class="form-group">
 
-                        <label class="field-label" for="password">
+                        <label for="password" class="field-label">
                             Password
                         </label>
 
@@ -99,8 +97,7 @@
                                 type="password"
                                 placeholder="Enter your password"
                                 autocomplete="current-password"
-                                required
-                            >
+                                required>
 
                             <button
                                 class="show-password"
@@ -115,7 +112,7 @@
 
                     </div>
 
-                    <!-- REMEMBER / FORGOT -->
+                    <!-- OPTIONS -->
                     <div class="form-options">
 
                         <label class="remember">
@@ -123,8 +120,7 @@
                             <input
                                 type="checkbox"
                                 id="remember"
-                                name="remember"
-                            >
+                                name="remember">
 
                             <span>Remember me</span>
 
@@ -136,20 +132,17 @@
 
                     </div>
 
-                    <!-- SIGN IN -->
+                    <!-- SUBMIT -->
                     <button class="signin-button" type="submit">
 
                         <span>Sign In</span>
-
-                        <span class="button-arrow" aria-hidden="true">
-                            →
-                        </span>
+                        <span class="button-arrow" aria-hidden="true">→</span>
 
                     </button>
 
                 </form>
 
-                <!-- CREATE ACCOUNT -->
+                <!-- SIGN UP -->
                 <div class="signup-prompt">
 
                     <span>New to Polavaram?</span>
@@ -172,7 +165,7 @@
 
     </main>
 
-    <!-- PASSWORD VISIBILITY AND FORM HANDLING -->
+    <!-- EXISTING PASSWORD AND FORM BEHAVIOUR -->
     <script>
 
         const passwordInput =
